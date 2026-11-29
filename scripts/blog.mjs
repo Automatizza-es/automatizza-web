@@ -23,7 +23,7 @@ try {
     if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || ["historico", "media"].includes(slug) || article) throw new Error("Indica un slug nuevo y válido.");
     const file = path.resolve("content/blog/actual", `${slug}.md`);
     mkdirSync(path.dirname(file), { recursive: true });
-    const template = { titulo: "Título del artículo", slug, meta_title: "Título SEO | Automatizza", meta_description: "Escribe aquí la descripción SEO.", summary: "Escribe aquí el resumen para el listado.", kind: "actual", draft: true, published: false, publishedAt: null, scheduledAt: null, updatedAt: null, migrationApproved: false, autoria: "María José López", categoria: "automatizacion", categoria_nombre: "Automatización", image: articles[0].image, imageAlt: "Sustituir por el texto alternativo de la nueva portada", services: ["/servicios/automatizacion-de-procesos"] };
+    const template = { titulo: "Título del artículo", slug, meta_title: "Título SEO | Automatizza", meta_description: "Escribe aquí la descripción SEO.", summary: "Escribe aquí el resumen para el listado.", kind: "actual", draft: true, published: false, publishedAt: null, scheduledAt: null, updatedAt: null, migrationApproved: false, autoria: "María José López", categoria: "automatizacion", categoria_nombre: "Automatización", image: articles.find(a => a.kind === "actual" && a.image)?.image, imageAlt: "Sustituir por el texto alternativo de la nueva portada", services: ["/servicios/automatizacion-de-procesos"] };
     writeFileSync(file, matter.stringify("\nEscribe aquí el artículo en Markdown.\n", template), { flag: "wx" });
     console.log(`Borrador creado en ${file}. Sustituye la portada con: npm run blog -- image ${slug} /ruta/portada.webp`);
   } else {

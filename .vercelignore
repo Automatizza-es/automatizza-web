@@ -1,0 +1,15 @@
+# Source packages, backups and private editorial references are not deployable assets.
+**/*.zip
+**/*.bundle
+**/*.tar
+**/*.tar.gz
+**/*respaldo*/**
+backups/
+.env*
+.vercel/
+docs/
+tests/
+GESTION_BLOG.md
+
+public/reference/
+**/.DS_Store
