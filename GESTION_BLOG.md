@@ -18,6 +18,16 @@ Cada Markdown contiene una cabecera YAML entre `---` y, debajo, el texto. Edita 
 
 Los campos `titulo`, `meta_title`, `meta_description`, `summary`, `categoria`, `categoria_nombre`, `autoria`, `image` e `imageAlt` controlan la ficha, SEO y presentación. `slug` debe coincidir con el nombre del archivo y no debe cambiar después de publicar. Las categorías se generan automáticamente a partir de los artículos visibles.
 
+Los históricos pueden tener `image: null` e `imageAlt: null` (o ambos campos ausentes). En ese caso se muestran título, autoría y fecha original en una cabecera tipográfica, sin hueco de portada ni imagen social ficticia. Si un histórico tiene portada, se exige su WebP y texto alternativo. Los artículos actuales siguen requiriendo ambos campos y una imagen existente.
+
+## Incorporación de 149 históricos
+
+Los 149 Markdown proceden del paquete local `migracion-automatizza-149.zip`. Se conservan el texto, los metadatos originales y las URL del mapa; solo se han actualizado los campos de publicación para preparar esta entrega. No se añaden imágenes. Los 13 históricos anteriores y los seis actuales permanecen intactos, incluido su calendario editorial. El catálogo reúne 168 artículos: 162 históricos preparados como publicados, CRM publicado y cinco modernos en borrador.
+
+Las URL definitivas son `/blog/historico/<slug>`, con canonical sin barra final. Los 114 enlaces internos convertidos apuntan a sus destinos publicados. En una publicación parcial, los destinos aún inéditos conservan su `url_actual` exacta de mjlopezz.com, incluidas las rutas con año y mes.
+
+El ZIP y los respaldos permanecen fuera de Git. `.vercelignore` y las exclusiones de trazado de Next.js mantienen fuera de los artefactos las referencias privadas, documentos de auditoría, ZIP, respaldos y archivos de entorno. La preparación no activa redirecciones ni publica en producción.
+
 ## Comandos básicos
 
 Desde la carpeta `automatizza-web`, con Node 24.22.3 o posterior de la línea 24 (ver README):
@@ -174,3 +184,11 @@ Son enlaces de la última preview de la rama, incluida la corrección de depende
 El blog usa la instalación existente de Google Analytics a través de GTM, solo después de aceptar las cookies analíticas. La lista de artículos medibles se genera automáticamente con cada compilación, usando únicamente los publicados. No es necesario tocar Analytics al publicar el próximo artículo. No se mide la revisión privada ni los borradores.
 
 Las visitas se consultan en GA4 en páginas y pantallas, filtrando las rutas `/blog`. Ver `docs/analytics.md` para los límites y pruebas. No se han añadido eventos de conversión ni seguimiento de scroll o clics.
+
+## Preparación de publicación de los 149 históricos
+
+Rama `codex/publicacion-historico-149`. Los 149 históricos nuevos quedan preparados con estado publicado y migración aprobada para revisar el resultado en Preview. La fecha de migración preparada es 2026-11-29 y deberá ajustarse al día real si se publica posteriormente. Sus fechas originales permanecen intactas. Producción no se ha desplegado. Los 13 históricos anteriores y los seis modernos no se modifican. El archivo ofrece nueve páginas de 18 artículos, con filtros de categoría. Las 21 correspondencias no confirmadas se conservan en `docs/blog/origenes-historicos-pendientes-21.csv`; no constituyen reglas de redirección ni deben convertirse automáticamente en 301.
+
+[Vista previa del archivo histórico](https://automatizza-kru7dyck7-mjlopezzs-projects.vercel.app/blog/historico), protegida con autenticación Vercel. Ver [validaciones y estado de publicación](docs/blog/PUBLICACION_HISTORICO_149.md) para el resultado final y los límites de la comprobación remota.
+
+Las **149 redirecciones desde mjlopezz.com quedan pendientes** y fuera de esta entrega. La incorporación se propone mediante una PR hacia `main`; la fusión y la publicación requieren autorización posterior. No se modifica el dominio original. Antes de una futura activación de redirecciones deben resolverse las 21 correspondencias aún no confirmadas.

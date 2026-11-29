@@ -29,3 +29,12 @@ public/reference/referencia-glideapps.png
 
 # TypeScript
 *.tsbuildinfo
+
+# Local migration packages and backups; never commit source archives.
+*.zip
+*.bundle
+*.tar
+*.tar.gz
+**/*respaldo*/
+backups/
+.vercel/

@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     "/api/blog-images/[image]": ["./content/blog/**/*"],
     "/sitemap.xml": ["./content/blog/**/*"],
   },
+  outputFileTracingExcludes: {
+    "/*": ["./**/*.zip", "./**/*.bundle", "./**/*.tar", "./**/*.tar.gz", "./**/*respaldo*/**", "./backups/**/*", "./.env*", "./.vercel/**/*", "./docs/**/*", "./tests/**/*", "./GESTION_BLOG.md"],
+  },
   allowedDevOrigins: ["127.0.0.1", ...localDevHosts],
   async headers() {
     return [{
