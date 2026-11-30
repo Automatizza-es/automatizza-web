@@ -4,9 +4,39 @@ import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-import { getArticles, publicArticles, isPublished, validateArticle, reviewEnabled, articleDate, articlePath, historicalHref, imagePath } from "../src/lib/blog/content.ts";
+import { getArticles, publicArticles, isPublished, validateArticle, reviewEnabled, articleDate, articlePath, historicalHref, imagePath, compareHistoricalArticles } from "../src/lib/blog/content.ts";
 import { archivePagination, archivePagePath } from "../src/lib/blog/pagination.ts";
 const articles = getArticles();
+test("ningún histórico sin portada precede a uno con portada en el orden global paginado", () => {
+  const historical = publicArticles().filter(a => a.kind === "historico").sort(compareHistoricalArticles);
+  assert.ok(historical.some(a => a.image) && historical.some(a => !a.image));
+  const globalOrder = [];
+  for (let page = 1; page <= archivePagination(historical.length).pages; page++) {
+    const { start, end } = archivePagination(historical.length, page);
+    globalOrder.push(...historical.slice(start, end));
+  }
+  assert.equal(new Set(globalOrder.map(a => a.slug)).size, historical.length);
+  let foundWithoutImage = false;
+  for (const article of globalOrder) {
+    if (!article.image) foundWithoutImage = true;
+    else assert.equal(foundWithoutImage, false, `Portada después de un artículo sin imagen: ${article.slug}`);
+  }
+  for (let i = 1; i < globalOrder.length; i++) {
+    const previous = globalOrder[i - 1], current = globalOrder[i];
+    if (Boolean(previous.image) === Boolean(current.image)) {
+      assert.ok(previous.fecha_original >= current.fecha_original, `Fecha fuera de orden: ${current.slug}`);
+    }
+  }
+});
+test("el histórico prioriza portada y fecha original, sin usar la fecha de migración", () => {
+  const fixture = [
+    { slug: "sin-reciente", image: null, fecha_original: "2022-01-01", publishedAt: "2026-11-24" },
+    { slug: "con-antiguo", image: "cover.webp", fecha_original: "2011-01-01", publishedAt: "2026-11-29" },
+    { slug: "sin-antiguo", fecha_original: "2010-01-01", publishedAt: "2026-11-29" },
+    { slug: "con-reciente", image: "cover.webp", fecha_original: "2013-01-01", publishedAt: "2026-11-24" },
+  ];
+  assert.deepEqual(fixture.sort(compareHistoricalArticles).map(a => a.slug), ["con-reciente", "con-antiguo", "sin-reciente", "sin-antiguo"]);
+});
 test("la paginación recorre 162 artículos sin duplicarlos y normaliza páginas inválidas", () => {
   const visited = [];
   for (let page = 1; page <= 9; page++) {
