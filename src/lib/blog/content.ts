@@ -70,6 +70,10 @@ export function articlePath(a: Pick<Article,"kind" | "slug">, review = false) {
   return `${review ? "/revision-blog" : "/blog"}${a.kind === "historico" ? "/historico" : ""}/${a.slug}`;
 }
 export function articleDate(a: Article) { return a.kind === "historico" ? a.fecha_original : a.publishedAt; }
+export function compareHistoricalArticles(a: Pick<Article, "image" | "fecha_original">, b: Pick<Article, "image" | "fecha_original">) {
+  return Number(Boolean(b.image)) - Number(Boolean(a.image)) ||
+    (b.fecha_original ?? "").localeCompare(a.fecha_original ?? "");
+}
 export function dateLabel(date?: string | null) {
   return date ? new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" }).format(new Date(date)) : "Pendiente de publicación";
 }

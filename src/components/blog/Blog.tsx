@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm";
 import { Container } from "@/components/layout/Container";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { articleDate, articlePath, dateLabel, getArticles, historicalHref, imagePath, isPublished, type Article } from "@/lib/blog/content";
+import { articleDate, articlePath, compareHistoricalArticles, dateLabel, getArticles, historicalHref, imagePath, isPublished, type Article } from "@/lib/blog/content";
 import { articleStructuredData } from "@/lib/blog/metadata";
 import { archivePagination, archivePagePath } from "@/lib/blog/pagination";
 import styles from "./Blog.module.css";
@@ -34,6 +34,8 @@ export function BlogIndex({ articles, historical = false, review = false, catego
   const items = articles.filter(a => a.kind === (historical ? "historico" : "actual"));
   if (!review) items.sort((a,b) => (articleDate(b) ?? "").localeCompare(articleDate(a) ?? ""));
   const categories = [...new Map(items.map(a => [a.categoria,a.categoria_nombre])).entries()];
+  // Keep category navigation unchanged; sort the complete archive before filtering and pagination.
+  if (historical) items.sort(compareHistoricalArticles);
   const filtered = category ? items.filter(a => a.categoria === category) : items;
   const { pages, current, start, end } = archivePagination(historical ? filtered.length : 0, page);
   const visible = historical ? filtered.slice(start, end) : filtered;
