@@ -612,9 +612,12 @@ test("published blog routes are consent gated and SPA page views are deduplicate
   assert.equal(b.reloads, 1);
 });
 
-test("drafts, private review, unknown blog URLs and query values cannot enter analytics", () => {
+test("drafts, private review, unknown blog URLs and query values cannot enter analytics", async () => {
+  const { getArticles, isPublished, articlePath } = await import("../src/lib/blog/content.ts");
+  const draftPaths = getArticles().filter(a => !isPublished(a)).map(a => articlePath(a));
+  assert.ok(draftPaths.length > 0);
   const b = browser();
-  for (const path of ["/revision-blog", "/revision-blog/crm-conectado-seguimiento-comercial", "/blog/desconocido", "/blog/automatizacion-preventiva-empresas", "/blog/historico/manual-de-google-analytics", "/blog?email=private@example.com", "/blog#private", "/blog/crm-conectado-seguimiento-comercial?secret=123"]) {
+  for (const path of ["/revision-blog", "/revision-blog/crm-conectado-seguimiento-comercial", "/blog/desconocido", ...draftPaths, "/blog?email=private@example.com", "/blog#private", "/blog/crm-conectado-seguimiento-comercial?secret=123"]) {
     assert.equal(analyticsPage(path), null);
     assert.equal(trackPage(ids, path, "granted"), false);
   }
