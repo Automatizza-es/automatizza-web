@@ -83,3 +83,12 @@
 /* The Silos photograph stays fixed; only its inset dashboard moves. */
 .section :global(.showcase-card-silos-spain .showcase-stage),
 .section :global(.showcase-card-silos-spain:hover .showcase-stage) { transform: none; transition: none; }
+
+.conta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; margin-top: clamp(3rem, 5vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--color-border); }
+.conta h3 { margin: 0 0 .75rem; color: var(--projects-night); font-family: var(--font-display), sans-serif; font-size: 1.25rem; font-weight: 500; }
+.conta p { max-width: 720px; margin: 0; color: var(--projects-graphite); font-size: .9375rem; line-height: 1.8; }
+.contaLinks { display: grid; gap: .5rem; min-width: 180px; }
+.contaLinks a { display: flex; justify-content: space-between; gap: 1.5rem; min-height: 44px; align-items: center; color: var(--projects-night); font-size: .8125rem; }
+.contaLinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contaLinks a:focus-visible { outline: 2px solid var(--projects-accent); outline-offset: 4px; }
+@media (max-width: 760px) { .conta { grid-template-columns: 1fr; gap: 1.25rem; } .contaLinks { justify-self: start; } }

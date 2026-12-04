@@ -22,3 +22,6 @@
 .contact { scroll-margin-top: 100px; }
 .contact > a { display: inline-flex; gap: 1rem; padding-block: .75rem; font-size: .875rem; }
 @media (max-width: 600px) { .page { padding-top: 2rem; } .facts > div { grid-template-columns: 1fr; gap: .35rem; } .page h2 { font-size: 1.3rem; } }
+
+.gmailSection h3 { margin: 2rem 0 1rem; color: var(--brand-night); font-size: 1.0625rem; font-weight: 550; line-height: 1.5; }
+.gmailSection code { font-size: .875em; overflow-wrap: anywhere; }
