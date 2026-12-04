@@ -15,7 +15,7 @@ const navigation = [
 ];
 
 export function Footer({ homeLinks = false }: { homeLinks?: boolean }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <footer className="site-footer">
       <Container className="footer-inner">
@@ -27,6 +27,7 @@ export function Footer({ homeLinks = false }: { homeLinks?: boolean }) {
           <span>© 2026 Automatizza</span>
           <Link href="/aviso-legal">{t("Aviso legal")}</Link>
           <Link href="/politica-de-privacidad">{t("Política de privacidad")}</Link>
+          {locale === "es" && <Link href="/privacidad-automatizza-conta">Privacidad de Conta</Link>}
           <Link href="/politica-de-cookies">{t("Política de cookies")}</Link>
           <span>{t("Soluciones digitales para procesos reales")}</span>
         </div>
