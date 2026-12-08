@@ -90,3 +90,4 @@
   .detail { gap: 1rem; letter-spacing: .06em; }
   .detail::before { flex-basis: 2rem; }
 }
+.localLink { text-decoration: underline; text-underline-offset: .25em; }

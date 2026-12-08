@@ -14,7 +14,8 @@ const legalMessages=legalModule.default ?? legalModule;
 test("published commercial routes resolve directly to their own language",()=>{
  const all=[];
  for(const id of indexableRoutes) for(const [locale,path] of Object.entries(equivalents(id))){assert.ok(path);all.push(path);assert.deepEqual(resolveRoute(path),{id,locale});}
- assert.equal(all.length,36);assert.equal(new Set(all).size,36);
+ assert.equal(all.length,37);assert.equal(new Set(all).size,37);
+ assert.deepEqual(equivalents("castelldefels"), { es: "/castelldefels" });
  assert.equal(equivalents("home").es,"/");assert.equal(languageInfo.pt.tag,"pt-PT");
  for(const path of ["/es","/en/contacto","/fr/contacto","/pt/contact","/en/services","/en/unknown","/fr/contact?email=private@example.test"])assert.equal(resolveRoute(path),null);
 });

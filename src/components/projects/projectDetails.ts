@@ -1,3 +1,31 @@
+import { localPresence } from "@/content/local-presence";
+
+const factoryProject = {
+  slug: "la-factory-coworking",
+  client: "La Factory Coworking",
+  seo: {
+    title: "La Factory Coworking | App de reservas de salas | Automatizza",
+    description: "Aplicación web para La Factory Coworking que reúne reservas de salas, usuarios y servicios para simplificar la gestión diaria del espacio.",
+  },
+  category: "Webapp de coworking",
+  title: "Un espacio compartido. Una gestión mucho más sencilla.",
+  introduction: "Una aplicación web que reúne reservas, usuarios y servicios del coworking en una experiencia digital sencilla.",
+  tags: ["Aplicación web", "Reservas", "Experiencia de usuario"],
+  challengeTitle: "Un espacio compartido, muchas tareas por coordinar.",
+  challenge: "Facilitar la organización diaria de un espacio de coworking y reducir la dispersión de tareas administrativas.",
+  solution: "Un entorno propio para gestionar reservas, miembros, calendarios y distintos servicios del espacio.",
+  focus: "La experiencia del espacio, también en digital.",
+  features: [
+    { label: "01 / Calendario y reservas", title: "Encontrar una sala. Reservar un momento.", text: "Consultar el calendario, elegir una sala y confirmar una reserva desde el móvil." },
+    { label: "02 / El espacio personal", title: "Una experiencia común, en cualquier pantalla.", text: "La información del coworker y sus reservas, reunidas en un espacio personal accesible desde el ordenador y el móvil." },
+  ],
+  video: "/videos/details/factory-app-recorrido.mp4",
+  poster: "/projects/details/factory-app-recorrido.jpg",
+  videoCaption: "",
+  visualNote: "Interfaces web y móvil · Datos de ejemplo.",
+  seoImage: "/projects/la-factory/meeting-room.jpg",
+} as const;
+
 export const projectDetails = [
   {
     slug: "silos-spain",
@@ -49,35 +77,23 @@ export const projectDetails = [
     visualNote: "Representación de la interfaz móvil con datos ficticios de demostración.",
     seoImage: "/projects/apc/hero.jpg",
   },
-  {
-    slug: "la-factory-coworking",
-    client: "La Factory Coworking",
-    seo: {
-      title: "La Factory Coworking | App de reservas de salas | Automatizza",
-      description: "Aplicación web para La Factory Coworking que reúne reservas de salas, usuarios y servicios para simplificar la gestión diaria del espacio.",
-    },
-    category: "Webapp de coworking",
-    title: "Un espacio compartido. Una gestión mucho más sencilla.",
-    introduction: "Una aplicación web que reúne reservas, usuarios y servicios del coworking en una experiencia digital sencilla.",
-    tags: ["Aplicación web", "Reservas", "Experiencia de usuario"],
-    challengeTitle: "Un espacio compartido, muchas tareas por coordinar.",
-    challenge: "Facilitar la organización diaria de un espacio de coworking y reducir la dispersión de tareas administrativas.",
-    solution: "Un entorno propio para gestionar reservas, miembros, calendarios y distintos servicios del espacio.",
-    focus: "La experiencia del espacio, también en digital.",
-    features: [
-      { label: "01 / Calendario y reservas", title: "Encontrar una sala. Reservar un momento.", text: "Consultar el calendario, elegir una sala y confirmar una reserva desde el móvil." },
-      { label: "02 / El espacio personal", title: "Una experiencia común, en cualquier pantalla.", text: "La información del coworker y sus reservas, reunidas en un espacio personal accesible desde el ordenador y el móvil." },
-    ],
-    video: "/videos/details/factory-app-recorrido.mp4",
-    poster: "/projects/details/factory-app-recorrido.jpg",
-    videoCaption: "",
-    visualNote: "Interfaces web y móvil · Datos de ejemplo.",
-    seoImage: "/projects/la-factory/meeting-room.jpg",
-  },
+  factoryProject,
 ] as const;
 
-export type ProjectDetail = (typeof projectDetails)[number];
+export type ProjectDetail = (typeof projectDetails)[number] | typeof factorySpanishDetails;
 
-export function findProject(slug: string) {
+export function findProject(slug: string, spanishDetails = false): ProjectDetail | undefined {
+  if (spanishDetails && slug === factorySpanishDetails.slug) return factorySpanishDetails;
   return projectDetails.find((project) => project.slug === slug);
 }
+
+export const factorySpanishDetails = {
+  ...factoryProject,
+  client: localPresence.name,
+  seo: {
+    title: "La Factory Coworking Castelldefels | App de reservas a medida | Automatizza",
+    description: "Aplicación web a medida para La Factory Coworking Castelldefels que centraliza reservas de salas, usuarios, calendarios y servicios para simplificar la gestión diaria del coworking.",
+  },
+  introduction: "La Factory Coworking es un espacio de coworking situado en Castelldefels. Desarrollamos una aplicación web a medida para centralizar la gestión de reservas, usuarios y servicios y reducir tareas administrativas del día a día.",
+  solution: "El proyecto combina software a medida y automatización de procesos para gestionar las salas, los calendarios y los servicios del espacio desde un único entorno.",
+};

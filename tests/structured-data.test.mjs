@@ -43,6 +43,18 @@ test("identity and registered office match the approved legal data without specu
   assert.equal(address["@type"], "PostalAddress");
   assert.equal(address.addressCountry, "ES");
   assert.equal(`${address.streetAddress}, ${address.postalCode} ${address.addressLocality}, España.`, privacyPolicy.address);
+  assert.deepEqual(organization.location, {
+    "@type": "Place",
+    name: "La Factory Coworking Castelldefels",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Av. Pineda, 2",
+      postalCode: "08860",
+      addressLocality: "Castelldefels",
+      addressRegion: "Barcelona",
+      addressCountry: "ES",
+    },
+  });
   const disallowed = ["founder", "foundingDate", "employee", "numberOfEmployees", "review", "aggregateRating", "award", "parentOrganization", "subOrganization", "telephone", "vatID", "areaServed", "potentialAction"];
   function inspect(value) {
     if (!value || typeof value !== "object") return;

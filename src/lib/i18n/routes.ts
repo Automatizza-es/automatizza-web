@@ -13,6 +13,7 @@ export const isLocale = (value: string): value is Locale => (locales as readonly
 // Aliases are never SEO equivalents.
 export const routes = {
   home: { es: "/", en: "/en", fr: "/fr", pt: "/pt" },
+  castelldefels: { es: "/castelldefels" },
   calculator: { es: "/calculadora", en: "/en/calculator", fr: "/fr/calculateur", pt: "/pt/calculadora" },
   contact: { es: "/contacto", en: "/en/contact", fr: "/fr/contact", pt: "/pt/contacto" },
   "process-automation": { es: "/servicios/automatizacion-de-procesos", en: "/en/services/process-automation", fr: "/fr/services/automatisation-des-processus", pt: "/pt/servicos/automatizacao-de-processos" },
@@ -26,7 +27,7 @@ export const routes = {
   legal: { es: "/aviso-legal", en: "/en/legal-notice", fr: "/fr/mentions-legales", pt: "/pt/aviso-legal" },
 } satisfies Record<string, Partial<Record<Locale, string>>>;
 export type RouteId = keyof typeof routes;
-export const indexableRoutes: RouteId[] = ["home", "calculator", "contact", "process-automation", "bespoke-software", "artificial-intelligence", "silos-spain", "apc", "la-factory-coworking"];
+export const indexableRoutes: RouteId[] = ["home", "castelldefels", "calculator", "contact", "process-automation", "bespoke-software", "artificial-intelligence", "silos-spain", "apc", "la-factory-coworking"];
 export const legalRoutes = ["privacy", "cookies", "legal"] as const;
 export const equivalents = (id: RouteId): Partial<Record<Locale, string>> => routes[id];
 export function resolveRoute(path: string): { id: RouteId; locale: Locale } | null {

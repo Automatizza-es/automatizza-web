@@ -24,6 +24,7 @@ const pageTitles: Record<string, string> = {
   ...blogPageTitles,
   "/": "Automatizza", "/proyectos": "Proyectos | Automatizza",
   "/contacto": "Contacto | Automatizza",
+  "/castelldefels": "Automatización y software a medida en Castelldefels | Automatizza",
   "/calculadora": "Calculadora de automatización | Automatizza",
   "/servicios/automatizacion-de-procesos": "Automatización de procesos para empresas | Automatizza",
   "/servicios/inteligencia-artificial-para-empresas": "Inteligencia artificial para empresas | Automatizza",

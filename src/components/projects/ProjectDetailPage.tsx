@@ -7,11 +7,12 @@ import Link from "@/components/i18n/LocaleLink";
 import { Header } from "@/components/layout/Header";
 import { Container } from "@/components/layout/Container";
 import { ApcVisual } from "./visuals/ApcVisual";
+import { localPresence } from "@/content/local-presence";
 import { LaFactoryVisual, WebHome } from "./visuals/LaFactoryVisual";
 import { CrmDashboard, SilosSpainVisual } from "./visuals/SilosSpainVisual";
 import { projectDetails, type ProjectDetail } from "./projectDetails";
 import { ContextualText } from "@/components/links/ContextualText";
-import { localizeHref } from "@/lib/i18n/routes";
+import { localizeHref, routes } from "@/lib/i18n/routes";
 import styles from "./ProjectDetailPage.module.css";
 
 function ProjectVisual({ slug }: { slug: ProjectDetail["slug"] }) {
@@ -75,7 +76,10 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
             <div className={styles.heroCopy}>
               <h1 id="project-title">{t(project.title)}</h1>
               <div className={styles.introduction}>
-                <p><ContextualText text={t(project.introduction)} links={project.slug === "la-factory-coworking" ? [{ phrase: t("Una aplicación web"), href: href(softwarePath) }] : []} /></p>
+                <p><ContextualText text={t(project.introduction)} links={project.slug === "la-factory-coworking" ? [{ phrase: t(locale === "es" ? "aplicación web a medida" : "Una aplicación web"), href: href(softwarePath) }] : []} /></p>
+                {locale === "es" && project.slug === "la-factory-coworking" && (
+                  <p><Link className={styles.localLink} href={routes.castelldefels.es}>{localPresence.linkText}</Link></p>
+                )}
                 <ul className={styles.tags} aria-label={t("Áreas del proyecto")}>
                   {project.tags.map((tag) => <li key={tag}>{project.slug === "silos-spain" && tagServices[tag] ? <Link href={tagServices[tag]}>{t(tag)}</Link> : t(tag)}</li>)}
                 </ul>

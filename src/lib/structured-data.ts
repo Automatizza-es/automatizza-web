@@ -1,4 +1,5 @@
 import { brandAssets } from "./brand-assets";
+import { localPresence } from "../content/local-presence";
 import { privacyPolicy } from "../content/privacy";
 import { languageInfo, locales } from "./i18n/routes";
 import { siteOrigin } from "./seo";
@@ -41,6 +42,11 @@ export function siteIdentityStructuredData() {
           postalCode: "14014",
           addressLocality: "Córdoba",
           addressCountry: "ES",
+        },
+        location: {
+          "@type": "Place",
+          name: localPresence.name,
+          address: { "@type": "PostalAddress", ...localPresence.address },
         },
         brand: { "@id": siteIdentityIds.brand },
         logo: { "@id": siteIdentityIds.logo },

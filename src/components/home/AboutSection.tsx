@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "@/components/i18n/LocaleLink";
+import { routes } from "@/lib/i18n/routes";
 import { useI18n } from "@/components/i18n/LocaleProvider";
 
 import headingStyles from "./SectionHeading.module.css";
@@ -8,7 +10,7 @@ import { Container } from "@/components/layout/Container";
 import styles from "./AboutSection.module.css";
 
 export function AboutSection() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section className={styles.section} id="sobre-automatizza" aria-labelledby="about-title">
       <Container className="editorial-container">
@@ -21,6 +23,9 @@ export function AboutSection() {
             </div>
             <div className={styles.copy}>
               <p className={styles.description}>{t("En Automatizza ayudamos a las pequeñas y medianas empresas a crecer con más capacidad y menos complejidad, poniendo a su alcance tecnología que les permita trabajar mejor, ser más competitivas y aprovechar mejor su tiempo.")}</p>
+              {locale === "es" && <p className={styles.description}>
+                Trabajamos desde Castelldefels. Conoce nuestros <Link className={styles.localLink} href={routes.castelldefels.es}>servicios para empresas de la zona</Link>.
+              </p>}
               <p className={styles.detail}>{t("Trabajar mejor. Vivir mejor.")}</p>
             </div>
           </div>

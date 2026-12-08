@@ -8,3 +8,9 @@
 .email:focus-visible { outline: 2px solid var(--color-focus-inverse); outline-offset: 5px; }
 @media (max-width: 900px) { .layout:global(.contact-layout) { grid-template-columns: minmax(0, 1fr); gap: 3rem; } .copy h1 { max-width: 650px; } }
 @media (max-width: 600px) { .copy h1 { font-size: 2.1rem; } .email { margin-top: 1.5rem; } }
+.location { margin-top: 2rem; line-height: 1.65; }
+.location h2 { margin: 0; font-size: 1.125rem; }
+.location p { margin: .25rem 0; color: var(--color-inverse-muted); }
+.location address { font-style: normal; }
+.localLink { display: inline-block; margin-top: .75rem; text-decoration: underline; text-underline-offset: .25em; }
+.location + .email { margin-top: 1rem; }
