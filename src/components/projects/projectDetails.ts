@@ -51,18 +51,18 @@ export const projectDetails = [
   },
   {
     slug: "la-factory-coworking",
-    client: "La Factory Coworking",
+    client: "La Factory Coworking Castelldefels",
     seo: {
-      title: "La Factory Coworking | App de reservas de salas | Automatizza",
-      description: "Aplicación web para La Factory Coworking que reúne reservas de salas, usuarios y servicios para simplificar la gestión diaria del espacio.",
+      title: "La Factory Coworking Castelldefels | App de reservas a medida | Automatizza",
+      description: "Aplicación web a medida para La Factory Coworking Castelldefels que centraliza reservas de salas, usuarios, calendarios y servicios para simplificar la gestión diaria del coworking.",
     },
     category: "Webapp de coworking",
     title: "Un espacio compartido. Una gestión mucho más sencilla.",
-    introduction: "Una aplicación web que reúne reservas, usuarios y servicios del coworking en una experiencia digital sencilla.",
+    introduction: "La Factory Coworking es un espacio de coworking situado en Castelldefels. Desarrollamos una aplicación web a medida para centralizar la gestión de reservas, usuarios y servicios y reducir tareas administrativas del día a día.",
     tags: ["Aplicación web", "Reservas", "Experiencia de usuario"],
     challengeTitle: "Un espacio compartido, muchas tareas por coordinar.",
     challenge: "Facilitar la organización diaria de un espacio de coworking y reducir la dispersión de tareas administrativas.",
-    solution: "Un entorno propio para gestionar reservas, miembros, calendarios y distintos servicios del espacio.",
+    solution: "Un entorno propio para gestionar reservas, miembros, calendarios y distintos servicios del espacio. El proyecto combina software a medida y automatización de procesos para facilitar la gestión de salas, reservas y servicios del espacio.",
     focus: "La experiencia del espacio, también en digital.",
     features: [
       { label: "01 / Calendario y reservas", title: "Encontrar una sala. Reservar un momento.", text: "Consultar el calendario, elegir una sala y confirmar una reserva desde el móvil." },

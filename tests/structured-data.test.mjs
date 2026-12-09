@@ -43,7 +43,7 @@ test("identity and registered office match the approved legal data without specu
   assert.equal(address["@type"], "PostalAddress");
   assert.equal(address.addressCountry, "ES");
   assert.equal(`${address.streetAddress}, ${address.postalCode} ${address.addressLocality}, España.`, privacyPolicy.address);
-  const disallowed = ["founder", "foundingDate", "employee", "numberOfEmployees", "review", "aggregateRating", "award", "parentOrganization", "subOrganization", "telephone", "vatID", "areaServed", "potentialAction"];
+  const disallowed = ["founder", "foundingDate", "employee", "numberOfEmployees", "review", "aggregateRating", "award", "parentOrganization", "subOrganization", "telephone", "vatID", "potentialAction"];
   function inspect(value) {
     if (!value || typeof value !== "object") return;
     for (const [key, child] of Object.entries(value)) { assert.ok(!disallowed.includes(key), `unconfirmed property: ${key}`); inspect(child); }
@@ -78,4 +78,14 @@ test("JSON-LD parses losslessly and cannot break out of its script element", () 
   const output = serializeStructuredData(input);
   assert.ok(!output.includes("<"));
   assert.deepEqual(JSON.parse(output), input);
+});
+
+test("operational location is separate from the unchanged legal address",()=>{
+ const organization = entity("Organization");
+ assert.equal(organization.location["@type"], "Place");
+ assert.equal(organization.location.name, "Automatizza · La Factory Coworking Castelldefels");
+ assert.deepEqual(organization.location.address, {"@type":"PostalAddress",streetAddress:"Av. Pineda, 2",postalCode:"08860",addressLocality:"Castelldefels",addressRegion:"Barcelona",addressCountry:"ES"});
+ assert.deepEqual(organization.areaServed, [{"@type":"City",name:"Castelldefels"},{"@type":"AdministrativeArea",name:"Baix Llobregat"},{"@type":"AdministrativeArea",name:"Barcelona"},{"@type":"Country",name:"España"}]);
+ assert.equal(organization.address.addressLocality, "Córdoba");
+ assert.ok(!JSON.stringify(graph).includes("LocalBusiness"));
 });

@@ -23,6 +23,7 @@ export function readConsent(raw: string | null, now = Date.now()): { analytics: 
 const pageTitles: Record<string, string> = {
   ...blogPageTitles,
   "/": "Automatizza", "/proyectos": "Proyectos | Automatizza",
+  "/castelldefels": "Automatización y software a medida en Castelldefels | Automatizza",
   "/contacto": "Contacto | Automatizza",
   "/calculadora": "Calculadora de automatización | Automatizza",
   "/servicios/automatizacion-de-procesos": "Automatización de procesos para empresas | Automatizza",

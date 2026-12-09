@@ -42,6 +42,25 @@ export function siteIdentityStructuredData() {
           addressLocality: "Córdoba",
           addressCountry: "ES",
         },
+        // Operational location of Automatizza, separate from the registered office.
+        location: {
+          "@type": "Place",
+          name: "Automatizza · La Factory Coworking Castelldefels",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Av. Pineda, 2",
+            postalCode: "08860",
+            addressLocality: "Castelldefels",
+            addressRegion: "Barcelona",
+            addressCountry: "ES",
+          },
+        },
+        areaServed: [
+          { "@type": "City", name: "Castelldefels" },
+          { "@type": "AdministrativeArea", name: "Baix Llobregat" },
+          { "@type": "AdministrativeArea", name: "Barcelona" },
+          { "@type": "Country", name: "España" },
+        ],
         brand: { "@id": siteIdentityIds.brand },
         logo: { "@id": siteIdentityIds.logo },
       },

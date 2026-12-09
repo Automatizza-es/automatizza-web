@@ -8,3 +8,10 @@
 .email:focus-visible { outline: 2px solid var(--color-focus-inverse); outline-offset: 5px; }
 @media (max-width: 900px) { .layout:global(.contact-layout) { grid-template-columns: minmax(0, 1fr); gap: 3rem; } .copy h1 { max-width: 650px; } }
 @media (max-width: 600px) { .copy h1 { font-size: 2.1rem; } .email { margin-top: 1.5rem; } }
+
+.location { margin-top: 2rem; color: var(--color-inverse-muted); font-size: .9375rem; line-height: 1.7; }
+.location p { margin: 0; }
+.location strong { color: var(--brand-paper); }
+.location address { margin-block: .75rem; font-style: normal; }
+.location a { color: var(--brand-paper); text-decoration: underline; text-underline-offset: .25em; }
+.location a:focus-visible { outline: 2px solid var(--color-focus-inverse); outline-offset: 5px; }
