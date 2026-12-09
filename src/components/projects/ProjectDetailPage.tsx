@@ -75,7 +75,7 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
             <div className={styles.heroCopy}>
               <h1 id="project-title">{t(project.title)}</h1>
               <div className={styles.introduction}>
-                <p><ContextualText text={t(project.introduction)} links={project.slug === "la-factory-coworking" ? [{ phrase: t("Una aplicación web"), href: href(softwarePath) }] : []} /></p>
+                <p><ContextualText text={t(project.introduction)} links={project.slug === "la-factory-coworking" ? [{ phrase: locale === "es" ? "una aplicación web a medida" : t("Una aplicación web"), href: href(softwarePath) }] : []} /></p>
                 <ul className={styles.tags} aria-label={t("Áreas del proyecto")}>
                   {project.tags.map((tag) => <li key={tag}>{project.slug === "silos-spain" && tagServices[tag] ? <Link href={tagServices[tag]}>{t(tag)}</Link> : t(tag)}</li>)}
                 </ul>
@@ -120,6 +120,8 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
               </article>
             ))}
           </section>
+
+          {project.slug === "la-factory-coworking" && locale === "es" && <p><Link className={styles.contactLink} href="/castelldefels">Automatización y software a medida en Castelldefels</Link></p>}
 
           <section className={styles.contact} id="contacto" aria-labelledby="detail-contact-title">
             <p className={styles.eyebrow}>{t("Tu próximo proyecto")}</p>

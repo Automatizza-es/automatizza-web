@@ -1496,12 +1496,12 @@ const messages: Record<string, readonly [string, string, string]> = {
     "Représentation de l'interface mobile avec des données fictives de démonstration.",
     "Representação da interface móvel com dados fictícios de demonstração."
   ],
-  "La Factory Coworking | App de reservas de salas | Automatizza": [
+  "La Factory Coworking Castelldefels | App de reservas a medida | Automatizza": [
     "La Factory Coworking | Room booking app | Automatizza",
     "La Factory Coworking | Application de réservation de salles | Automatizza",
     "La Factory Coworking | Aplicação de reservas de salas | Automatizza"
   ],
-  "Aplicación web para La Factory Coworking que reúne reservas de salas, usuarios y servicios para simplificar la gestión diaria del espacio.": [
+  "Aplicación web a medida para La Factory Coworking Castelldefels que centraliza reservas de salas, usuarios, calendarios y servicios para simplificar la gestión diaria del coworking.": [
     "A web application for La Factory Coworking that brings room bookings, users and services together to simplify daily management of the space.",
     "Une application web pour La Factory Coworking qui réunit réservations de salles, utilisateurs et services pour simplifier la gestion quotidienne de l'espace.",
     "Aplicação web para a La Factory Coworking que reúne reservas de salas, utilizadores e serviços para simplificar a gestão diária do espaço."
@@ -1516,7 +1516,7 @@ const messages: Record<string, readonly [string, string, string]> = {
     "Un espace partagé. Une gestion bien plus simple.",
     "Um espaço partilhado. Uma gestão muito mais simples."
   ],
-  "Una aplicación web que reúne reservas, usuarios y servicios del coworking en una experiencia digital sencilla.": [
+  "La Factory Coworking es un espacio de coworking situado en Castelldefels. Desarrollamos una aplicación web a medida para centralizar la gestión de reservas, usuarios y servicios y reducir tareas administrativas del día a día.": [
     "A web application that brings coworking bookings, users and services together in a simple digital experience.",
     "Une application web qui réunit réservations, utilisateurs et services du coworking dans une expérience numérique simple.",
     "Uma aplicação web que reúne reservas, utilizadores e serviços do coworking numa experiência digital simples."
@@ -1541,7 +1541,7 @@ const messages: Record<string, readonly [string, string, string]> = {
     "Faciliter l'organisation quotidienne d'un espace de coworking et réduire la dispersion des tâches administratives.",
     "Facilitar a organização diária de um espaço de coworking e reduzir a dispersão das tarefas administrativas."
   ],
-  "Un entorno propio para gestionar reservas, miembros, calendarios y distintos servicios del espacio.": [
+  "Un entorno propio para gestionar reservas, miembros, calendarios y distintos servicios del espacio. El proyecto combina software a medida y automatización de procesos para facilitar la gestión de salas, reservas y servicios del espacio.": [
     "A dedicated environment for managing bookings, members, calendars and the space's various services.",
     "Un environnement dédié pour gérer les réservations, les membres, les calendriers et les différents services de l'espace.",
     "Um ambiente próprio para gerir reservas, membros, calendários e os vários serviços do espaço."

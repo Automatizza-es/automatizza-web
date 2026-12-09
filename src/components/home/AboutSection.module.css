@@ -90,3 +90,7 @@
   .detail { gap: 1rem; letter-spacing: .06em; }
   .detail::before { flex-basis: 2rem; }
 }
+
+.location { margin: 1rem 0 0; color: var(--heading-slate); font-size: .9375rem; line-height: 1.75; }
+.location a { color: var(--color-navy); text-decoration: underline; text-underline-offset: .25em; }
+.location a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; }

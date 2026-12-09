@@ -31,12 +31,13 @@ const pages = [
   ["/pt/calculadora", "Calculadora de automatização | Automatizza"],
   ["/", "Automatizza | Automatización de procesos e IA para empresas"],
   ["/contacto", "Contacto | Automatizza"],
+  ["/castelldefels", "Automatización y software a medida en Castelldefels | Automatizza"],
   ...automationPaths.map((path,i)=>[path,automationTitles[i]]),
   ...softwarePaths.map((path,i)=>[path,softwareTitles[i]]),
   ...aiPaths.map((path,i)=>[path,aiTitles[i]]),
   ["/proyectos/silos-spain", "Silos Spain | CRM y gestión comercial a medida | Automatizza"],
   ["/proyectos/apc", "APC Europe | App para logística y recogidas | Automatizza"],
-  ["/proyectos/la-factory-coworking", "La Factory Coworking | App de reservas de salas | Automatizza"],
+  ["/proyectos/la-factory-coworking", "La Factory Coworking Castelldefels | App de reservas a medida | Automatizza"],
 
   ["/en", "Automatizza | Process automation and AI for businesses"],
   ["/fr", "Automatizza | Automatisation des processus et IA pour les entreprises"],
@@ -159,7 +160,8 @@ async function verify(environment) {
     assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
     assert.equal(unescape(html.match(/<title>(.*?)<\/title>/s)?.[1] ?? ""), title, path);
     const description = unescape(html.match(/<meta name="description" content="([^"]*)"/s)?.[1] ?? "");
-    assert.ok(description.length > 70 && description.length < 170, `specific description: ${path}`);
+    if (path === "/proyectos/la-factory-coworking") assert.equal(description, "Aplicación web a medida para La Factory Coworking Castelldefels que centraliza reservas de salas, usuarios, calendarios y servicios para simplificar la gestión diaria del coworking.");
+    else assert.ok(description.length > 70 && description.length < 170, `specific description: ${path}`);
     assert.ok(!descriptions.has(description), `duplicate description: ${path}`);
     descriptions.add(description);
     if (path === "/") assert.equal(description, "Automatizamos tareas repetitivas, conectamos herramientas y desarrollamos soluciones a medida para que tu empresa trabaje mejor.");
@@ -243,16 +245,28 @@ async function verify(environment) {
     }
     const alternateLinks = [...head.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)];
     const spanishService = path === "/servicios/automatizacion-de-procesos";
-    assert.deepEqual(alternateLinks.map(m => m[1]).sort(), ["en", "es", "fr", "pt-PT", "x-default"].sort(), `hreflang set: ${path}`);
-    const group = calculatorPaths.includes(path) ? calculatorPaths : automationPaths.includes(path) ? automationPaths : softwarePaths.includes(path) ? softwarePaths : aiPaths.includes(path) ? aiPaths : path.includes("silos-spain") ? ["/proyectos/silos-spain","/en/projects/silos-spain","/fr/projets/silos-spain","/pt/projetos/silos-spain"]
+    assert.deepEqual(alternateLinks.map(m => m[1]).sort(), (path === "/castelldefels" ? ["es", "x-default"] : ["en", "es", "fr", "pt-PT", "x-default"]).sort(), `hreflang set: ${path}`);
+    const group = path === "/castelldefels" ? ["/castelldefels"] : calculatorPaths.includes(path) ? calculatorPaths : automationPaths.includes(path) ? automationPaths : softwarePaths.includes(path) ? softwarePaths : aiPaths.includes(path) ? aiPaths : path.includes("silos-spain") ? ["/proyectos/silos-spain","/en/projects/silos-spain","/fr/projets/silos-spain","/pt/projetos/silos-spain"]
       : path.includes("/apc") ? ["/proyectos/apc","/en/projects/apc","/fr/projets/apc","/pt/projetos/apc"]
       : path.includes("la-factory-coworking") ? ["/proyectos/la-factory-coworking","/en/projects/la-factory-coworking","/fr/projets/la-factory-coworking","/pt/projetos/la-factory-coworking"]
       : /contact/.test(path) ? ["/contacto","/en/contact","/fr/contact","/pt/contacto"] : ["/","/en","/fr","/pt"];
-    const tags = ["es","en","fr","pt-PT","x-default"];
+    const tags = path === "/castelldefels" ? ["es", "x-default"] : ["es","en","fr","pt-PT","x-default"];
     for (let i=0;i<tags.length;i++) assert.equal(alternateLinks.find(m=>m[1]===tags[i])?.[2],pageUrl(group[tags[i]==="x-default"?0:i]), `reciprocal equivalent: ${path} ${tags[i]}`);
     const selector = html.match(/<details[^>]*class="[^"]*LanguageSelector[\s\S]*?<\/details>/)?.[0];
     assert.ok(selector, `language selector: ${path}`);
     for (const target of group) assert.ok(selector.includes(`href="${target}"`), `real equivalent link: ${path} → ${target}`);
+    if (path === "/castelldefels") {
+      assert.equal(count(selector, /<a\b/g), 1, "only the real Spanish equivalent appears");
+      assert.deepEqual(headings.filter(([level]) => level === "h1").map(([, text]) => text), ["Automatización y software a medida para empresas en Castelldefels"]);
+      assert.equal(description, "Automatización de procesos, software a medida e inteligencia artificial para empresas de Castelldefels y el Baix Llobregat. Soluciones adaptadas a procesos reales.");
+      const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+      for (const target of [automationPaths[0], softwarePaths[0], aiPaths[0], "/proyectos/la-factory-coworking", "/contacto"]) assert.ok(main.includes(`href="${target}"`));
+      assert.equal(count(main, /<details\b/g), 4, "crawlable FAQ answers in initial HTML");
+      assert.ok(!html.includes("FAQPage"));
+    }
+    if (["/", "/contacto", "/proyectos/la-factory-coworking"].includes(path)) {
+      assert.ok(html.match(/<main\b[\s\S]*?<\/main>/)?.[0].includes('href="/castelldefels"'), `contextual local link: ${path}`);
+    }
     if (automationPaths.includes(path)) {
       const main = unescape(html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "");
       const i = automationPaths.indexOf(path);
@@ -394,7 +408,7 @@ async function verify(environment) {
     assertInternalServiceLinks(html, path);
     checks++;
   }
-  for (const path of ["/no-existe-seo-audit", "/proyectos/no-existe-seo-audit", "/es", "/es/contacto", "/en/contacto", "/fr/contacto", "/pt/contact", "/en/politica-de-privacidad", "/en/services", "/es/servicios/automatizacion-de-procesos", "/en/servicios/automatizacion-de-procesos", "/fr/servicios/automatizacion-de-procesos", "/pt/servicios/automatizacion-de-procesos", "/servicios", "/automatizacion-de-procesos"]) {
+  for (const path of ["/en/castelldefels", "/fr/castelldefels", "/pt/castelldefels", "/no-existe-seo-audit", "/proyectos/no-existe-seo-audit", "/es", "/es/contacto", "/en/contacto", "/fr/contacto", "/pt/contact", "/en/politica-de-privacidad", "/en/services", "/es/servicios/automatizacion-de-procesos", "/en/servicios/automatizacion-de-procesos", "/fr/servicios/automatizacion-de-procesos", "/pt/servicios/automatizacion-de-procesos", "/servicios", "/automatizacion-de-procesos"]) {
     const { response, html } = await get(path);
     assert.equal(response.status, 404, path);
     assert.ok(html.includes('content="noindex'), path);
@@ -431,7 +445,7 @@ async function verify(environment) {
   assert.match(sitemap.response.headers.get("content-type"), /(?:application|text)\/xml/);
   const urls = [...sitemap.html.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
   assert.deepEqual(urls.sort(), production ? [...pages.map(([path]) => pageUrl(path)), pageUrl("/blog"), pageUrl("/blog/historico"), ...publicArticles().map(a => pageUrl(articlePath(a)))].sort() : []);
-  assert.equal(count(sitemap.html, /<xhtml:link\b/g), production ? pages.length * 5 : 0, "only published multilingual sitemap alternatives");
+  assert.equal(count(sitemap.html, /<xhtml:link\b/g), production ? (pages.length - 1) * 5 + 2 : 0, "only published multilingual sitemap alternatives");
   checks += 2;
   for (const host of ["www.automatizza.es", "automatizza-web.vercel.app"]) {
     const { response } = await get("/contacto?utm_source=seo-test", host);
