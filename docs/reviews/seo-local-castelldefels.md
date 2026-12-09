@@ -1,6 +1,6 @@
 # SEO local de Castelldefels
 
-Revisión: 9 de diciembre de 2026. Rama: `codex/seo-local-castelldefels`.
+Revisión: 9 de diciembre de 2026. Rama: `codex/seo-local-castelldefels-20261209`.
 
 ## Cambios
 
