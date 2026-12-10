@@ -297,3 +297,13 @@ Se transcriben las tarjetas y el desglose tal como los presenta Search Console, 
 Producción permanece en `cca570f028da07ef1273875a98f1320b75e56d50` (PR #18). Este cierre añade exclusivamente pruebas y documentación en la rama `codex/production-consent-validation`, sin cambios en `src`, sin modificar el banner ni rediseñar los pies de proyectos. La parada anterior queda cerrada por la validación del consentimiento y las cinco solicitudes confirmadas. Las 25 alertas originales del validador ad hoc permanecen conservadas con su análisis; no se presenta esa ejecución como verde.
 
 El procedimiento semanal descrito arriba continúa vigente, con rechazo explícito de cookies opcionales en la batería de navegación. Comparar periodos equivalentes y registrar siempre la última fecha disponible. No se ha creado ninguna automatización o solicitud recurrente.
+
+
+## Cierre aprobado y mejoras residuales no bloqueantes
+
+La titular da por cerrada la fase de optimización SEO y autoriza integrar las pruebas y documentación definitivas tras comprobar el PR. Se mantienen pendientes, como **mejoras no bloqueantes**, sin implementación en este cierre:
+
+- **Enlaces sociales en proyectos:** valorar en una actuación futura expresamente autorizada si conviene extender los perfiles oficiales a los pies propios de proyectos. La ausencia actual conserva el diseño previo; no implica enlaces rotos ni regresión del PR #18.
+- **Validador robots:** si se reutiliza el script ad hoc, contrastar sus resultados con un intérprete compatible con la prioridad de reglas de Google. No modificar robots.txt ni sustituir comprobaciones efectivas por búsquedas textuales para conseguir un resultado satisfactorio.
+
+Las 25 alertas originales y su causa permanecen documentadas íntegramente. Los TXT y JSON incluidos son evidencias seleccionadas del informe; no se incorporan archivos temporales de ejecución, capturas, trazas, credenciales ni docs/.Rhistory. No se realizan nuevas solicitudes de indexación ni modificaciones SEO.
