@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { canonicalUrl, isProductionDeployment, pageMetadata } from "../seo";
 import { articleDate, articlePath, imagePath, isPublished, type Article } from "./content";
+import { organizationIdentity } from "../structured-data";
 export function blogMetadata(a?: Article, historical = false, review = false): Metadata {
   const path = a ? articlePath(a) : historical ? "/blog/historico" : "/blog";
   const title = a?.meta_title ?? (historical ? "Archivo histórico | Automatizza" : "Blog de automatización y tecnología | Automatizza");
@@ -22,7 +23,7 @@ export function articleStructuredData(a: Article) {
   if (!isPublished(a)) return null;
   return { "@context": "https://schema.org", "@type": "BlogPosting", "@id": `${canonicalUrl(articlePath(a))}#article`, headline: a.titulo, description: a.meta_description,
     mainEntityOfPage: canonicalUrl(articlePath(a)), url: canonicalUrl(articlePath(a)), ...(a.image ? { image: canonicalUrl(imagePath(a)) } : {}), datePublished: articleDate(a), dateModified: a.updatedAt ?? articleDate(a),
-    author: { "@type": "Person", name: a.autoria }, publisher: { "@id": "https://automatizza.es/#organization", "@type": "Organization", name: "Automatizza" }, inLanguage: "es", articleSection: a.categoria_nombre,
+    author: { "@type": "Person", name: a.autoria }, publisher: organizationIdentity(), inLanguage: "es", articleSection: a.categoria_nombre,
     ...(a.kind === "historico" ? { isBasedOn: a.url_actual } : {}),
   };
 }

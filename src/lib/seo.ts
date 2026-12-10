@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { resolveRoute, equivalents, indexableRoutes, languageInfo, type Locale } from "./i18n/routes";
+import { brandName } from "./brand";
 
 // Canonicals always identify the real site, including in local/preview builds.
 // Do not derive them from the request host or a Vercel deployment URL.
@@ -22,7 +23,11 @@ export function pageMetadata(path: string, title: string, description: string): 
   return {
     title,
     description,
+    robots: isProductionDeployment() ? { index: true, follow: true } : { index: false, follow: false },
     alternates: { canonical: canonicalUrl(path), ...(languages ? { languages } : {}) },
-    openGraph: { title, description, url: canonicalUrl(path), siteName: "Automatizza", locale: languageInfo[route?.locale ?? "es"].og, type: "website" },
+    openGraph: { title, description, url: canonicalUrl(path), siteName: brandName, locale: languageInfo[route?.locale ?? "es"].og, type: "website",
+      images: [{ url: canonicalUrl("/opengraph-image"), width: 1200, height: 630, alt: "Automatizza · automatizza.es" }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [canonicalUrl("/opengraph-image")] },
   };
 }

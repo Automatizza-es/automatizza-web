@@ -2,6 +2,7 @@ import { brandAssets } from "./brand-assets";
 import { privacyPolicy } from "../content/privacy";
 import { languageInfo, locales } from "./i18n/routes";
 import { siteOrigin } from "./seo";
+import { brandName, brandAlternateName, officialProfiles } from "./brand";
 
 // One identity for the whole domain, shared by all language homepages.
 // Do not derive these IDs or the public logo from request/preview hosts.
@@ -12,6 +13,42 @@ export const siteIdentityIds = {
   logo: `${siteOrigin}/#logo`,
 } as const;
 
+// Reused by the homepage graph, article publisher and service provider. Postal
+// addresses are deliberately not propagated to articles or service pages.
+export function organizationIdentity() {
+  return {
+    "@type": "Organization",
+    "@id": siteIdentityIds.organization,
+    name: brandName,
+    alternateName: brandAlternateName,
+    legalName: privacyPolicy.legalName,
+    url: siteOrigin,
+    logo: { "@id": siteIdentityIds.logo },
+    sameAs: officialProfiles.map(profile => profile.url),
+  };
+}
+
+export function breadcrumbStructuredData(items: readonly { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${items.at(-1)!.url}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem", position: index + 1, name: item.name, item: item.url,
+    })),
+  };
+}
+
+export function serviceStructuredData(path: string, name: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${new URL(path, siteOrigin)}#service`,
+    name, description, url: new URL(path, siteOrigin).toString(),
+    provider: organizationIdentity(),
+  };
+}
+
 export function siteIdentityStructuredData() {
   return {
     "@context": "https://schema.org",
@@ -19,42 +56,19 @@ export function siteIdentityStructuredData() {
       {
         "@type": "WebSite",
         "@id": siteIdentityIds.website,
-        name: "Automatizza",
+        name: brandName,
+        alternateName: brandAlternateName,
         url: siteOrigin,
         inLanguage: locales.map(locale => languageInfo[locale].tag),
         publisher: { "@id": siteIdentityIds.organization },
         about: { "@id": siteIdentityIds.brand },
       },
       {
-        "@type": "Organization",
-        "@id": siteIdentityIds.organization,
-        name: privacyPolicy.legalName,
-        legalName: privacyPolicy.legalName,
-        url: siteOrigin,
+        ...organizationIdentity(),
         email: privacyPolicy.rightsEmail,
         taxID: privacyPolicy.taxId,
-        // Registered office supplied by the owner and published in the legal
-        // notice; the test checks it against the approved full address.
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Calle Párroco Bartolomé Blanco, 46",
-          postalCode: "14014",
-          addressLocality: "Córdoba",
-          addressCountry: "ES",
-        },
-        // Operational location of Automatizza, separate from the registered office.
-        location: {
-          "@type": "Place",
-          name: "Automatizza · La Factory Coworking Castelldefels",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Av. Pineda, 2",
-            postalCode: "08860",
-            addressLocality: "Castelldefels",
-            addressRegion: "Barcelona",
-            addressCountry: "ES",
-          },
-        },
+        // Service-area business: no public establishment or postal address.
+        // The legal notice keeps its separately authorized registered office.
         areaServed: [
           { "@type": "City", name: "Castelldefels" },
           { "@type": "AdministrativeArea", name: "Baix Llobregat" },
@@ -67,10 +81,11 @@ export function siteIdentityStructuredData() {
       {
         "@type": "Brand",
         "@id": siteIdentityIds.brand,
-        name: "Automatizza",
+        name: brandName,
+        alternateName: brandAlternateName,
         url: siteOrigin,
         // Corporate brand profile explicitly confirmed by the owner.
-        sameAs: ["https://www.linkedin.com/company/automatizza-es/"],
+        sameAs: officialProfiles.map(profile => profile.url),
         logo: { "@id": siteIdentityIds.logo },
       },
       {

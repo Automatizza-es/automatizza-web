@@ -3,8 +3,10 @@ import calculatorPhaseOneMessages from "./calculatorPhaseOneMessages";
 import linkMessages from "./linkMessages";
 import aiMessages from "./aiMessages";
 import serviceMessages from "./serviceMessages";
+import brandMessages from "./brandMessages";
 
 const messages: Record<string, readonly [string, string, string]> = {
+  ...brandMessages,
   ...linkMessages,
   ...calculatorPhaseOneMessages,
   ...calculatorV3Messages,

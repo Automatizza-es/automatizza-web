@@ -11,6 +11,7 @@
     "test:contact": "node scripts/test-contact.mjs",
     "test:analytics": "node scripts/test-analytics.mjs",
     "test:seo": "node scripts/test-seo.mjs",
+    "test:navigation": "node scripts/check-node-runtime.mjs && node scripts/test-navigation.mjs",
     "test:i18n": "node scripts/test-i18n.mjs",
     "test:structured-data": "node scripts/test-structured-data.mjs",
     "test:security": "node scripts/test-security.mjs",
@@ -35,6 +36,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.20.3",
     "@types/react": "^19.3.0",

@@ -9,6 +9,8 @@ import { articleDate, articlePath, compareHistoricalArticles, dateLabel, getArti
 import { articleStructuredData } from "@/lib/blog/metadata";
 import { archivePagination, archivePagePath } from "@/lib/blog/pagination";
 import styles from "./Blog.module.css";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { canonicalUrl } from "@/lib/seo";
 
 function ReviewNotice() {
   return <aside className={styles.notice}><strong>Revisión editorial privada</strong><p>Estos contenidos están en preparación. Esta vista no publica artículos ni cambia sus fechas. Los históricos siguen pendientes de autorización para su migración.</p><Link href="/blog">Comprobar el blog público</Link></aside>;
@@ -57,6 +59,10 @@ export function BlogArticle({ article: a, articles, review = false }: { article:
   const body = a.body.replace(/<\/?span(?: class="no-disponible")?>/g, "").replace(/<p class="nota-editorial">([\s\S]*?)<\/p>/g, "\n\n> $1\n\n");
   const catalogue = review ? articles : getArticles();
   return <Shell review={review}>{structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g,"\\u003c") }} />}
+    {!review && <PageStructuredData path={articlePath(a)} name={a.titulo} parents={[
+      { name: "Blog", url: canonicalUrl("/blog") },
+      ...(a.kind === "historico" ? [{ name: "Archivo histórico", url: canonicalUrl("/blog/historico") }] : []),
+    ]} />}
     <article><header className={`${styles.articleHead}${!a.image ? ` ${styles.textHead}` : ""}`}><Link className={styles.back} href={a.kind === "historico" ? `${base}/historico` : base}>{a.kind === "historico" ? "Archivo histórico" : "Volver al blog"}</Link><div className={styles.meta}><span className={styles.category}>{a.categoria_nombre}</span>{a.kind === "historico" && <span>Archivo histórico</span>}</div><h1>{a.titulo}</h1><div className={styles.meta}><span>Por {a.autoria}</span>{date ? <time dateTime={date}>{a.kind === "historico" ? "Publicación original: " : ""}{dateLabel(date)}</time> : <span>Pendiente de publicación en Automatizza</span>}{a.updatedAt && <span>Actualizado: {dateLabel(a.updatedAt)}</span>}</div></header>
     {a.image && <div className={styles.articleCover}><Cover article={a} review={review} priority /></div>}<div className={styles.prose}>
       {a.kind === "historico" && <aside className={styles.notice}><strong>Sobre este artículo histórico</strong><p>{a.nota_historica}</p>{a.notas_archivo?.map(note => <p key={note}>{note}</p>)}</aside>}

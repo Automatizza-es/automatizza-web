@@ -6,7 +6,11 @@ export default function robots(): MetadataRoute.Robots {
   // Disallowing everything would prevent them from seeing that directive.
   if (!isProductionDeployment()) return { rules: { userAgent: "*", allow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    rules: {
+      userAgent: "*",
+      allow: ["/", "/api/blog-images/"],
+      disallow: ["/api/", "/api/blog-images/*?*review="],
+    },
     sitemap: canonicalUrl("/sitemap.xml"),
   };
 }

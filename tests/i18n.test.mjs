@@ -11,6 +11,19 @@ const {legalTranslator}=await compiled("lib/i18n/legal.js");
 const {default:legalModule}=await compiled("lib/i18n/legalMessages.js");
 const legalMessages=legalModule.default ?? legalModule;
 
+test("commercial identity and service links have real translations in every homepage language", () => {
+ const company = "Grain Store Technology, S.L.";
+ const source = "Automatizza es la marca comercial de {company}. Nuestro sitio oficial es automatizza.es.";
+ const services = "Desarrollamos software a medida, automatización de procesos e inteligencia artificial para empresas.";
+ for (const locale of locales) {
+  const t = translator(locale);
+  assert.ok(t(source, { company }).includes(company));
+  assert.ok(t(source, { company }).includes("automatizza.es"));
+  for (const phrase of ["software a medida", "automatización de procesos", "inteligencia artificial"]) assert.ok(t(services).includes(t(phrase)), `${locale}: contextual anchor text must exist`);
+  if (locale !== "es") assert.notEqual(t(source), source, `${locale}: no Spanish fallback`);
+ }
+});
+
 test("published commercial routes resolve directly to their own language",()=>{
  const all=[];
  for(const id of indexableRoutes) for(const [locale,path] of Object.entries(equivalents(id))){assert.ok(path);all.push(path);assert.deepEqual(resolveRoute(path),{id,locale});}

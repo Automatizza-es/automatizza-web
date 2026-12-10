@@ -61,6 +61,8 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
   const softwarePath = "/servicios/software-a-medida";
   const tagServices: Record<string, string> = {
     "Software a medida": softwarePath,
+    "Aplicación web": softwarePath,
+    "CRM": softwarePath,
     "Automatización": "/servicios/automatizacion-de-procesos",
   };
   const featureText = (text: string) => <ContextualText text={t(text)} links={project.slug === "silos-spain" ? [{ phrase: t("IA"), href: href("/servicios/inteligencia-artificial-para-empresas") }] : []} />;
@@ -77,7 +79,7 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
               <div className={styles.introduction}>
                 <p><ContextualText text={t(project.introduction)} links={project.slug === "la-factory-coworking" ? [{ phrase: locale === "es" ? "una aplicación web a medida" : t("Una aplicación web"), href: href(softwarePath) }] : []} /></p>
                 <ul className={styles.tags} aria-label={t("Áreas del proyecto")}>
-                  {project.tags.map((tag) => <li key={tag}>{project.slug === "silos-spain" && tagServices[tag] ? <Link href={tagServices[tag]}>{t(tag)}</Link> : t(tag)}</li>)}
+                  {project.tags.map((tag) => <li key={tag}>{tagServices[tag] ? <Link href={tagServices[tag]}>{t(tag)}</Link> : t(tag)}</li>)}
                 </ul>
               </div>
             </div>

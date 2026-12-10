@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ProjectDetailPage } from "@/components/projects/ProjectDetailPage";
 import { findProject, projectDetails } from "@/components/projects/projectDetails";
 import { pageMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -30,5 +31,5 @@ export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = findProject(slug);
   if (!project) notFound();
-  return <ProjectDetailPage project={project} />;
+  return <><PageStructuredData path={`/proyectos/${project.slug}`} name={project.client} /><ProjectDetailPage project={project} /></>;
 }

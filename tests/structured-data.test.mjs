@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const compiled = path => import(pathToFileURL(join(process.env.STRUCTURED_DATA_TEST_BUILD, path)));
-const { siteIdentityStructuredData, siteIdentityIds, serializeStructuredData } = await compiled("lib/structured-data.js");
+const { siteIdentityStructuredData, siteIdentityIds, serializeStructuredData, organizationIdentity, breadcrumbStructuredData, serviceStructuredData } = await compiled("lib/structured-data.js");
 const { privacyPolicy } = await compiled("content/privacy.js");
 const graph = siteIdentityStructuredData();
 const entity = type => graph["@graph"].find(node => node["@type"] === type);
@@ -33,16 +33,15 @@ test("one website and legal organization describe one brand, with stable resolve
   assert.deepEqual(siteIdentityStructuredData(), graph, "no per-language or request-dependent entities");
 });
 
-test("identity and registered office match the approved legal data without speculative claims", () => {
+test("commercial identity matches the legal owner without exposing a registered office", () => {
   const organization = entity("Organization");
-  assert.equal(organization.name, privacyPolicy.legalName);
+  assert.equal(organization.name, "Automatizza");
+  assert.equal(organization.alternateName, "automatizza.es");
   assert.equal(organization.legalName, privacyPolicy.legalName);
   assert.equal(organization.email, privacyPolicy.rightsEmail);
   assert.equal(organization.taxID, privacyPolicy.taxId);
-  const address = organization.address;
-  assert.equal(address["@type"], "PostalAddress");
-  assert.equal(address.addressCountry, "ES");
-  assert.equal(`${address.streetAddress}, ${address.postalCode} ${address.addressLocality}, España.`, privacyPolicy.address);
+  assert.ok(!("address" in organization) && !("location" in organization));
+  assert.ok(privacyPolicy.address.includes("Córdoba"), "legal address is preserved separately");
   const disallowed = ["founder", "foundingDate", "employee", "numberOfEmployees", "review", "aggregateRating", "award", "parentOrganization", "subOrganization", "telephone", "vatID", "potentialAction"];
   function inspect(value) {
     if (!value || typeof value !== "object") return;
@@ -51,14 +50,47 @@ test("identity and registered office match the approved legal data without specu
   inspect(graph);
 });
 
-test("the confirmed clean LinkedIn URL identifies only the Automatizza brand", () => {
+test("the confirmed clean LinkedIn URL identifies the commercial organization and brand", () => {
   const brand = entity("Brand");
-  assert.deepEqual(brand.sameAs, ["https://www.linkedin.com/company/automatizza-es/"]);
+  assert.deepEqual(brand.sameAs, ["https://www.linkedin.com/company/automatizza-es/", "https://maps.app.goo.gl/65nDauz6TSzmt5Km8"]);
   const profile = new URL(brand.sameAs[0]);
   assert.equal(profile.pathname, "/company/automatizza-es/");
   assert.equal(profile.search, "");
   assert.equal(profile.hash, "");
-  for (const node of graph["@graph"]) if (node !== brand) assert.ok(!Object.hasOwn(node, "sameAs"), `profile attributed to ${node["@type"]}`);
+  assert.deepEqual(entity("Organization").sameAs, brand.sameAs);
+  for (const type of ["WebSite", "ImageObject"]) assert.ok(!Object.hasOwn(entity(type), "sameAs"));
+});
+
+test("publishers and providers share the homepage's commercial identity without spreading postal addresses", () => {
+  const identity = organizationIdentity();
+  for (const key of Object.keys(identity)) assert.deepEqual(identity[key], entity("Organization")[key]);
+  assert.equal(identity.name, "Automatizza");
+  assert.equal(identity.legalName, privacyPolicy.legalName);
+  assert.ok(!("address" in identity) && !("location" in identity));
+});
+
+test("services and breadcrumbs use stable canonical IDs, real destinations and ordered items", () => {
+  for (const [locale, path, title] of [
+    ["es", "/servicios/software-a-medida", "Desarrollo de software a medida para empresas"],
+    ["en", "/en/services/bespoke-software", "Bespoke software for businesses"],
+    ["fr", "/fr/services/logiciel-sur-mesure", "Logiciels sur mesure pour les entreprises"],
+    ["pt", "/pt/servicos/software-a-medida", "Software à medida para empresas"],
+  ]) {
+    const url = `https://automatizza.es${path}`;
+    const service = serviceStructuredData(path, title, "A description of the visible service.");
+    assert.equal(service["@type"], "Service");
+    assert.equal(service["@id"], `${url}#service`);
+    assert.equal(service.url, url);
+    assert.deepEqual(service.provider, organizationIdentity());
+    assert.ok(!JSON.stringify(service).includes("LocalBusiness"));
+    const home = `https://automatizza.es${locale === "es" ? "" : `/${locale}`}`;
+    const breadcrumb = breadcrumbStructuredData([{ name: "Home", url: home }, { name: title, url }]);
+    assert.equal(breadcrumb["@type"], "BreadcrumbList");
+    assert.equal(breadcrumb["@id"], `${url}#breadcrumb`);
+    assert.deepEqual(breadcrumb.itemListElement.map(item => item.position), [1, 2]);
+    assert.equal(breadcrumb.itemListElement[1].item, url);
+    assert.deepEqual(JSON.parse(serializeStructuredData(service)), service);
+  }
 });
 
 test("the public logo is the current brand PNG with its real dimensions", () => {
@@ -80,12 +112,10 @@ test("JSON-LD parses losslessly and cannot break out of its script element", () 
   assert.deepEqual(JSON.parse(output), input);
 });
 
-test("operational location is separate from the unchanged legal address",()=>{
+test("service areas describe general geography without identifying a client as an office",()=>{
  const organization = entity("Organization");
- assert.equal(organization.location["@type"], "Place");
- assert.equal(organization.location.name, "Automatizza · La Factory Coworking Castelldefels");
- assert.deepEqual(organization.location.address, {"@type":"PostalAddress",streetAddress:"Av. Pineda, 2",postalCode:"08860",addressLocality:"Castelldefels",addressRegion:"Barcelona",addressCountry:"ES"});
  assert.deepEqual(organization.areaServed, [{"@type":"City",name:"Castelldefels"},{"@type":"AdministrativeArea",name:"Baix Llobregat"},{"@type":"AdministrativeArea",name:"Barcelona"},{"@type":"Country",name:"España"}]);
- assert.equal(organization.address.addressLocality, "Córdoba");
+ assert.ok(!("address" in organization) && !("location" in organization));
+ for (const value of ["Párroco", "Pineda", "14014", "08860", "La Factory"]) assert.ok(!JSON.stringify(graph).includes(value));
  assert.ok(!JSON.stringify(graph).includes("LocalBusiness"));
 });

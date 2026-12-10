@@ -11,6 +11,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import styles from "./ProcessAutomationPage.module.css";
 import { ProcessAutomationMotion } from "./ProcessAutomationMotion";
+import { ServiceStructuredData } from "@/components/seo/PageStructuredData";
 
 // Approved Spanish copy; translations are rendered on the server.
 export const automationExamples = [
@@ -60,6 +61,7 @@ export default function ProcessAutomationPage({ locale = "es" }: { locale?: Loca
   };
   const rootId = locale === "es" ? "process-automation-content" : `process-automation-content-${locale}`;
   return <>
+    <ServiceStructuredData id="process-automation" locale={locale} />
     <Header redesign homeLinks />
     <ProcessAutomationMotion rootId={rootId} />
     <main id={rootId} className={styles.page}>
@@ -100,6 +102,7 @@ export default function ProcessAutomationPage({ locale = "es" }: { locale?: Loca
             <p><ContextualText text={content.caseFirst} links={[{ phrase: t("una plataforma"), href: href("/servicios/software-a-medida") }]} /></p>
             <p><ContextualText text={content.caseSecond} links={content.caseSecondLinks} /></p>
             {content.caseReference && <p><ContextualText text={content.caseReference} links={content.caseReferenceLinks} /></p>}
+            {locale === "es" && <p><Link className={styles.textLink} href="/blog/crm-conectado-seguimiento-comercial">Cómo conectar el CRM y automatizar el seguimiento comercial</Link></p>}
             <Link className={styles.textLink} href={href("/proyectos/silos-spain")}>{t("Ver el proyecto de Silos Spain ")}<span aria-hidden="true">→</span></Link>
           </div>
         </Container>

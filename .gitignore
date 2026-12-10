@@ -30,6 +30,10 @@ public/reference/referencia-glideapps.png
 # TypeScript
 *.tsbuildinfo
 
+# Browser test artifacts can contain session and diagnostic data.
+test-results/
+playwright-report/
+
 # Local migration packages and backups; never commit source archives.
 *.zip
 *.bundle

@@ -7,6 +7,7 @@ import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { ProcessAutomationMotion } from "./ProcessAutomationMotion";
 import styles from "./ProcessAutomationPage.module.css";
 import local from "./CastelldefelsPage.module.css";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 
 const services = [
   {
@@ -38,6 +39,7 @@ const questions = [
 
 export default function CastelldefelsPage() {
   return <>
+    <PageStructuredData path="/castelldefels" name="Automatización y software a medida en Castelldefels" />
     <Header redesign homeLinks />
     <ProcessAutomationMotion rootId="castelldefels-content" />
     <main id="castelldefels-content" className={styles.page}>
@@ -86,7 +88,7 @@ export default function CastelldefelsPage() {
         <Container className={`editorial-container ${styles.split}`} data-service-reveal>
           <h2 id="local-area-title">Desde Castelldefels, para empresas de dentro y fuera de Barcelona</h2>
           <div className={styles.copy}>
-            <p>Automatizza opera desde La Factory Coworking Castelldefels, en Av. Pineda, 2. Trabajamos con empresas del Baix Llobregat, Barcelona y de otras ubicaciones y sectores.</p>
+            <p>Trabajamos desde Castelldefels con empresas del Baix Llobregat, Barcelona y de otras ubicaciones y sectores. Prestamos servicios sin establecimiento abierto al público.</p>
             <p>Podemos desarrollar proyectos de forma presencial o remota según las necesidades de cada empresa.</p>
           </div>
         </Container>
