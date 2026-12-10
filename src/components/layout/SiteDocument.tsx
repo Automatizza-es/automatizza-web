@@ -20,7 +20,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: "Automatizza",
   description: "Automatización de procesos, inteligencia artificial y software a medida para empresas.",
-  robots: isProductionDeployment() ? { index: true, follow: true } : { index: false, follow: false },
+  // Valid pages opt in through pageMetadata. Unknown URLs must inherit only
+  // Next's noindex, never a conflicting index directive from this layout.
+  robots: isProductionDeployment() ? undefined : { index: false, follow: false },
 };
 
 export function SiteDocument({ children, locale }: Readonly<{ children: React.ReactNode; locale: Locale }>) {

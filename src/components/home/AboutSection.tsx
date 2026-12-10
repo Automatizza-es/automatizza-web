@@ -8,8 +8,10 @@ import headingStyles from "./SectionHeading.module.css";
 
 import { Container } from "@/components/layout/Container";
 import styles from "./AboutSection.module.css";
+import { ContextualText } from "@/components/links/ContextualText";
+import { localizeHref } from "@/lib/i18n/routes";
 
-export function AboutSection() {
+export function AboutSection({ companyName }: { companyName: string }) {
   const { t, locale } = useI18n();
   return (
     <section className={styles.section} id="sobre-automatizza" aria-labelledby="about-title">
@@ -23,6 +25,14 @@ export function AboutSection() {
             </div>
             <div className={styles.copy}>
               <p className={styles.description}>{t("En Automatizza ayudamos a las pequeñas y medianas empresas a crecer con más capacidad y menos complejidad, poniendo a su alcance tecnología que les permita trabajar mejor, ser más competitivas y aprovechar mejor su tiempo.")}</p>
+              <p className={styles.location}>{t("Automatizza es la marca comercial de {company}. Nuestro sitio oficial es automatizza.es.", { company: companyName.replace(/\.$/, "") })}</p>
+              <p className={styles.location}><ContextualText
+                text={t("Desarrollamos software a medida, automatización de procesos e inteligencia artificial para empresas.")}
+                links={[
+                  { phrase: t("software a medida"), href: localizeHref("/servicios/software-a-medida", locale) },
+                  { phrase: t("automatización de procesos"), href: localizeHref("/servicios/automatizacion-de-procesos", locale) },
+                  { phrase: t("inteligencia artificial"), href: localizeHref("/servicios/inteligencia-artificial-para-empresas", locale) },
+                ]} /></p>
               {locale === "es" && <p className={styles.location}>Trabajamos desde Castelldefels, con empresas de distintas ubicaciones. <Link href="/castelldefels">Automatización y software a medida en Castelldefels</Link>.</p>}
               <p className={styles.detail}>{t("Trabajar mejor. Vivir mejor.")}</p>
             </div>

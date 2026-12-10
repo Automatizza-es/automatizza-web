@@ -17,6 +17,7 @@ import CookiePolicyPage from "@/components/legal/CookiePolicyPage";
 import LegalNoticePage from "@/components/legal/LegalNoticePage";
 import { legalPageMetadata } from "@/components/legal/metadata";
 import { legalRoutes } from "@/lib/i18n/routes";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 
 type Props = { params: Promise<{ locale: string; slug?: string[] }> };
 // Unknown paths still run the strict registry lookup and return a real 404.
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props) {
   return project ? {...metadata, openGraph:{...metadata.openGraph, images:[{url:project.seoImage,alt:project.client}]}} : metadata;
 }
 export default async function Page({ params }: Props) {
-  const { id, locale } = await routeFor(params);
+  const { id, locale, path } = await routeFor(params);
   if (id === "home") return <HomePage />;
   if (id === "calculator") return <CalculatorPage locale={locale} />;
   if (id === "process-automation") return <ProcessAutomationPage locale={locale} />;
@@ -58,5 +59,5 @@ export default async function Page({ params }: Props) {
   if (id === "legal") return <LegalNoticePage locale={locale} />;
   const project = findProject(id);
   if (!project) notFound();
-  return <ProjectDetailPage project={project} />;
+  return <><PageStructuredData path={path} name={project.client} locale={locale} /><ProjectDetailPage project={project} /></>;
 }

@@ -5,8 +5,26 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { getArticles, publicArticles, isPublished, validateArticle, reviewEnabled, articleDate, articlePath, historicalHref, imagePath, compareHistoricalArticles } from "../src/lib/blog/content.ts";
-import { archivePagination, archivePagePath } from "../src/lib/blog/pagination.ts";
+import { archivePagination, archivePagePath, resolveBlogListing } from "../src/lib/blog/pagination.ts";
 const articles = getArticles();
+test("public listings reject unknown or repeated categories and normalize invalid pagination", () => {
+  const items = Array.from({ length: 40 }, () => ({ kind: "historico", categoria: "recursos" })).concat([{ kind: "actual", categoria: "crm" }]);
+  for (const historical of [true, false]) {
+    assert.equal(resolveBlogListing(items, historical, { categoria: "no-existe" }), null);
+    assert.equal(resolveBlogListing(items, historical, { categoria: ["recursos", "crm"] }), null);
+    assert.equal(resolveBlogListing(items, historical, { pagina: ["1", "2"] }), null);
+  }
+  for (const pagina of ["0", "-1", "1.5", "NaN", "Infinity", "texto", "", "1", "01", "9007199254740992"]) {
+    assert.equal(resolveBlogListing(items, true, { pagina }).redirect, "/blog/historico", pagina);
+  }
+  assert.equal(resolveBlogListing(items, true, { pagina: "999" }).redirect, "/blog/historico?pagina=3");
+  assert.equal(resolveBlogListing(items, true, { pagina: "02" }).redirect, "/blog/historico?pagina=2");
+  assert.equal(resolveBlogListing(items, true, { pagina: "2" }).redirect, undefined);
+  assert.equal(resolveBlogListing(items, true, { categoria: "recursos", pagina: "2" }).canonicalPath, "/blog/historico?categoria=recursos&pagina=2");
+  assert.equal(resolveBlogListing(items, true, { categoria: "", pagina: "1", utm_source: "newsletter" }).redirect, "/blog/historico?utm_source=newsletter");
+  assert.equal(resolveBlogListing(items, false, { categoria: "crm", pagina: "2" }).redirect, "/blog?categoria=crm");
+  assert.equal(resolveBlogListing(items, false, { categoria: "crm" }).canonicalPath, "/blog?categoria=crm");
+});
 test("ningún histórico sin portada precede a uno con portada en el orden global paginado", () => {
   const historical = publicArticles().filter(a => a.kind === "historico").sort(compareHistoricalArticles);
   assert.ok(historical.some(a => a.image) && historical.some(a => !a.image));

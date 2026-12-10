@@ -11,6 +11,7 @@ import { ServicesSection } from "@/components/home/ServicesSection";
 import { Header } from "@/components/layout/Header";
 import { LegacyContactRedirect } from "@/components/contact/LegacyContactRedirect";
 import { SiteIdentityStructuredData } from "@/components/seo/SiteIdentityStructuredData";
+import { privacyPolicy } from "@/content/privacy";
 
 // Cambiar a true para recuperar la sección, conservada con sus estilos y animaciones.
 const showProcessSection = false;
@@ -29,7 +30,7 @@ export default function Home() {
         <ServicesSection />
         {showProcessSection && <ProcessSection />}
         <CalculatorSection />
-        <AboutSection />
+        <AboutSection companyName={privacyPolicy.legalName} />
         <FaqSection />
       </main>
       <ContactSection />

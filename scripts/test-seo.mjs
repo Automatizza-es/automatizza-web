@@ -228,12 +228,42 @@ async function verify(environment) {
       assert.equal(identity["@context"], "https://schema.org");
       assert.deepEqual(identity["@graph"].map(node => node["@type"]).sort(), ["Brand", "ImageObject", "Organization", "WebSite"]);
       assert.equal(new Set(identity["@graph"].map(node => node["@id"])).size, 4);
-      assert.deepEqual(identity["@graph"].find(node => node["@type"] === "Brand").sameAs, ["https://www.linkedin.com/company/automatizza-es/"]);
-      assert.ok(!Object.hasOwn(identity["@graph"].find(node => node["@type"] === "Organization"), "sameAs"), "LinkedIn belongs to the brand, not the legal owner");
+      assert.deepEqual(identity["@graph"].find(node => node["@type"] === "Brand").sameAs, ["https://www.linkedin.com/company/automatizza-es/", "https://maps.app.goo.gl/65nDauz6TSzmt5Km8"]);
+      const organization = identity["@graph"].find(node => node["@type"] === "Organization");
+      assert.equal(organization.name, "Automatizza");
+      assert.equal(organization.legalName, "Grain Store Technology, S.L.");
+      assert.equal(organization.alternateName, "automatizza.es");
+      assert.deepEqual(organization.sameAs, ["https://www.linkedin.com/company/automatizza-es/", "https://maps.app.goo.gl/65nDauz6TSzmt5Km8"]);
+      assert.ok(html.includes('href="https://www.linkedin.com/company/automatizza-es/"'), "official profile is visible and crawlable");
+      assert.ok(html.includes('href="https://maps.app.goo.gl/65nDauz6TSzmt5Km8"'), "owner-confirmed Google profile is visible");
+      assert.ok(html.includes("automatizza.es."), "official domain is associated with the commercial name in visible copy");
+      assert.ok(!html.includes("S.L.."), "legal abbreviation does not duplicate sentence punctuation");
       if (!homepageIdentity) homepageIdentity = identity;
       else assert.deepEqual(identity, homepageIdentity, `same entities across language homepages: ${path}`);
       for (const node of identity["@graph"]) assert.ok(node["@id"].startsWith(`${canonical}/#`), "never identify entities by the preview host");
-    } else assert.equal(jsonLd.length, 0, `no redundant homepage identity block on inner pages: ${path}`);
+    } else {
+      const nodes = jsonLd.map(match => JSON.parse(match[1]));
+      const service = [...automationPaths, ...softwarePaths, ...aiPaths].includes(path);
+      const breadcrumbs = service || path.includes("/proyectos/") || path.includes("/projects/") || path.includes("/projets/") || path.includes("/projetos/") || path === "/castelldefels";
+      assert.deepEqual(nodes.map(node => node["@type"]).sort(), [...(breadcrumbs ? ["BreadcrumbList"] : []), ...(service ? ["Service"] : [])].sort(), `page-specific schema: ${path}`);
+      if (breadcrumbs) {
+        const breadcrumb = nodes.find(node => node["@type"] === "BreadcrumbList");
+        assert.equal(breadcrumb.itemListElement.at(-1).item, pageUrl(path));
+        assert.deepEqual(breadcrumb.itemListElement.map(item => item.position), [1, 2]);
+      }
+      if (service) {
+        const node = nodes.find(node => node["@type"] === "Service");
+        assert.equal(node.url, pageUrl(path));
+        assert.equal(node.description, description);
+        assert.equal(node.provider["@id"], `${canonical}/#organization`);
+        assert.equal(node.provider.name, "Automatizza");
+        assert.equal(node.provider.legalName, "Grain Store Technology, S.L.");
+      }
+    }
+    const ogImages = [...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)];
+    for (const value of ["Párroco", "Pineda", "14014", "08860"]) assert.ok(!html.includes(value), `commercial page does not publish a postal address: ${path}`);
+    assert.ok(ogImages.length > 0, `social image: ${path}`);
+    if (!/\/(?:proyectos|projects|projets|projetos)\//.test(path)) assert.ok(ogImages.some(match => match[1].startsWith(`${canonical}/opengraph-image`)), `corporate social image: ${path}`);
     if (["/en", "/fr", "/pt"].includes(path)) {
       const firstQuestion = { "/en": "Which processes can an SME automate?", "/fr": "Quels processus d'une PME peut-on automatiser ?", "/pt": "Que processos de uma PME podem ser automatizados?" }[path];
       const faq = unescape(html.match(/<section[^>]*aria-labelledby="faq-title"[\s\S]*?<\/section>/)?.[0] ?? "");
@@ -412,6 +442,7 @@ async function verify(environment) {
     const { response, html } = await get(path);
     assert.equal(response.status, 404, path);
     assert.ok(html.includes('content="noindex'), path);
+    assert.ok(!/<meta name="robots" content="index(?:,|\")/.test(html), `no conflicting index directive on 404: ${path}`);
     assert.ok(!html.includes('<link rel="canonical"'), "404 must not canonicalize to the home");
     checks++;
   }
@@ -440,6 +471,26 @@ async function verify(environment) {
   assert.match(robots.html, /^Allow: \/$/m);
   assert.ok(!/^Disallow: \/$/m.test(robots.html), "crawlers must be able to read noindex");
   assert.equal(robots.html.includes(`Sitemap: ${canonical}/sitemap.xml`), production);
+  if (production) {
+    const rules = [...robots.html.matchAll(/^(Allow|Disallow): (.+)$/gm)].map(([, kind, path]) => ({ kind, path }));
+    const permitted = path => {
+      const matches = rules.filter(rule => new RegExp(`^${rule.path.split("*").map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*")}`).test(path))
+        .sort((a, b) => b.path.length - a.path.length || (a.kind === "Allow" ? -1 : 1));
+      return !matches.length || matches[0].kind === "Allow";
+    };
+    assert.equal(permitted("/api/blog-images/b0d31063091e694a4806.webp"), true);
+    assert.equal(permitted("/api/blog-images/b0d31063091e694a4806.webp?review=1"), false);
+    assert.equal(permitted("/api/blog-images/b0d31063091e694a4806.webp?x=1&review=1"), false);
+    assert.equal(permitted("/api/contacto"), false);
+    assert.equal(permitted("/api/csp-report"), false);
+  }
+  const socialImage = await fetch(`${origin}/opengraph-image`);
+  assert.equal(socialImage.status, 200);
+  assert.match(socialImage.headers.get("content-type"), /image\/png/);
+  const png = Buffer.from(await socialImage.arrayBuffer());
+  assert.equal(png.subarray(1, 4).toString(), "PNG");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
   const sitemap = await get("/sitemap.xml");
   assert.equal(sitemap.response.status, 200);
   assert.match(sitemap.response.headers.get("content-type"), /(?:application|text)\/xml/);
@@ -473,10 +524,45 @@ async function verify(environment) {
     assert.equal(slash.response.headers.get("location"),`/${lang}`);
     checks += 2;
   }
+  const blogDescriptions = new Set();
   for (const path of ["/privacidad-automatizza-conta", "/blog", "/blog/historico", ...publicArticles().map(a => articlePath(a))]) {
     const { response, html } = await get(path);
     assert.equal(response.status, 200, path);
+    if (path !== "/privacidad-automatizza-conta") {
+      assert.ok(html.includes(`name="robots" content="${production ? "index, follow" : "noindex, nofollow"}"`), `blog indexability: ${path}`);
+      assert.ok(html.includes(`rel="canonical" href="${pageUrl(path)}"`));
+    }
+    if (publicArticles().some(article => articlePath(article) === path)) {
+      const nodes = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+      const article = nodes.find(node => node["@type"] === "BlogPosting");
+      assert.equal(article.publisher.name, "Automatizza");
+      assert.equal(article.publisher.legalName, "Grain Store Technology, S.L.");
+      assert.equal(article.publisher["@id"], `${canonical}/#organization`);
+      assert.equal(nodes.find(node => node["@type"] === "BreadcrumbList").itemListElement.at(-1).item, pageUrl(path));
+      const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+      assert.ok(description && !blogDescriptions.has(description), `unique article description: ${path}`);
+      blogDescriptions.add(description);
+    }
     documents.set(path, html);
+  }
+  for (const path of ["/blog?categoria=no-existe", "/blog/historico?categoria=no-existe", "/blog/historico?categoria=crm&categoria=otra", "/blog/historico?pagina=1&pagina=2", "/blog/no-existe"]) {
+    const { response, html } = await get(path);
+    assert.equal(response.status, 404, path);
+    assert.ok(!/<meta name="robots" content="index(?:,|\")/.test(html), path);
+    checks++;
+  }
+  const last = Math.ceil(publicArticles().filter(article => article.kind === "historico").length / 18);
+  for (const [path, destination] of [
+    ["/blog/historico?pagina=999", `/blog/historico?pagina=${last}`],
+    ...["0", "-1", "1.5", "texto", "1", ""].map(page => [`/blog/historico?pagina=${page}`, "/blog/historico"]),
+    ["/blog/historico?pagina=02", "/blog/historico?pagina=2"],
+    ["/blog/historico?pagina=0&utm_source=seo", "/blog/historico?utm_source=seo"],
+    ["/blog?pagina=2", "/blog"],
+  ]) {
+    const { response } = await get(path);
+    assert.equal(response.status, 308, path);
+    assert.equal(response.headers.get("location"), destination, path);
+    checks++;
   }
   for (const html of documents.values()) {
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {

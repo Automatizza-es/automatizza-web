@@ -24,7 +24,7 @@ image: 29fcca99ddc34a07d5b6.webp
 imageAlt: Libros y guías digitales
 migrationApproved: true
 meta_title: 44 libros, guías y manuales gratuitos sobre marketing y medios sociales | Archivo histórico de Automatizza
-meta_description: Una pequeña selección de libros, guías y manuales gratuitos (y recomendables) sobre marketing, con especial hincapié en las publicaciones que nos pueden ayudar a optimizar nuestra presencia en los…
+meta_description: Recopilación de 44 libros, guías y manuales sobre marketing y medios sociales publicada en 2011. Conservada en el archivo histórico de María José López.
 summary: Una pequeña selección de libros, guías y manuales gratuitos (y recomendables) sobre marketing, con especial hincapié en las publicaciones que nos pueden ayudar a optimizar nuestra presencia en los…
 ---
 

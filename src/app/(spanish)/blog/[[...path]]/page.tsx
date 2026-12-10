@@ -1,25 +1,30 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BlogArticle, BlogIndex } from "@/components/blog/Blog";
 import { resolveBlogRoute } from "@/lib/blog/route";
 import { blogMetadata } from "@/lib/blog/metadata";
-import { archivePagination, archivePagePath } from "@/lib/blog/pagination";
-type Props = { params: Promise<{ path?: string[] }>; searchParams: Promise<{ categoria?: string; pagina?: string }> };
-export async function generateMetadata({ params, searchParams }: Props) {
+import { resolveBlogListing, type BlogSearchParams } from "@/lib/blog/pagination";
+type Props = { params: Promise<{ path?: string[] }>; searchParams: Promise<BlogSearchParams> };
+
+async function publicRequest({ params, searchParams }: Props) {
   const route = resolveBlogRoute((await params).path);
   if (!route) notFound();
+  const listing = route.article ? undefined : resolveBlogListing(route.articles, route.historical, await searchParams);
+  if (listing === null) notFound();
+  if (listing?.redirect) permanentRedirect(listing.redirect);
+  return { route, listing };
+}
+
+export async function generateMetadata(props: Props) {
+  const { route, listing } = await publicRequest(props);
   const metadata = blogMetadata(route.article, route.historical);
-  if (!route.article && route.historical) {
-    const { categoria, pagina } = await searchParams;
-    const total = route.articles.filter(a => a.kind === "historico" && (!categoria || a.categoria === categoria)).length;
-    const { current } = archivePagination(total, Number(pagina ?? 1));
-    const canonical = `https://automatizza.es${archivePagePath(current, categoria)}`;
+  if (listing) {
+    const canonical = `https://automatizza.es${listing.canonicalPath}`;
     metadata.alternates = { canonical };
     metadata.openGraph = { ...metadata.openGraph, url: canonical };
   }
   return metadata;
 }
-export default async function BlogPage({ params, searchParams }: Props) {
-  const route = resolveBlogRoute((await params).path);
-  if (!route) notFound();
-  return route.article ? <BlogArticle article={route.article} articles={route.articles} /> : <BlogIndex articles={route.articles} historical={route.historical} category={(await searchParams).categoria} page={Number((await searchParams).pagina ?? 1)} />;
+export default async function BlogPage(props: Props) {
+  const { route, listing } = await publicRequest(props);
+  return route.article ? <BlogArticle article={route.article} articles={route.articles} /> : <BlogIndex articles={route.articles} historical={route.historical} category={listing?.category} page={listing?.page} />;
 }

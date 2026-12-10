@@ -11,6 +11,7 @@ import { translator } from "@/lib/i18n/translate";
 import { ProcessAutomationMotion } from "./ProcessAutomationMotion";
 import styles from "./ProcessAutomationPage.module.css";
 import ai from "./AiServicePage.module.css";
+import { ServiceStructuredData } from "@/components/seo/PageStructuredData";
 
 export const aiExamples = [
   ["Documentos y correos", "Extraer información y organizarla para su revisión."],
@@ -37,6 +38,7 @@ export default function AiServicePage({ locale = "es" }: { locale?: Locale }) {
   const href = (path: string) => localizeHref(path, locale);
   const rootId = `ai-service-content-${locale}`;
   return <>
+    <ServiceStructuredData id="artificial-intelligence" locale={locale} />
     <Header redesign homeLinks />
     <ProcessAutomationMotion rootId={rootId} />
     <main id={rootId} className={styles.page}>

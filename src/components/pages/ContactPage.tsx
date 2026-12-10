@@ -25,8 +25,8 @@ export default function ContactPage({ locale = "es" }: { locale?: Locale }) {
               <p>{t("No necesitas tenerlo todo definido. ")}<strong>{t("Cuéntanos cómo trabajáis ahora y qué te gustaría mejorar. Te ayudamos a encontrar la mejor forma de resolverlo.")}</strong>
               </p>
               {locale === "es" && <div className={styles.location}>
-                <p><strong>Automatizza</strong><br />Ubicación operativa</p>
-                <address>La Factory Coworking Castelldefels<br />Av. Pineda, 2<br />08860 Castelldefels, Barcelona</address>
+                <p><strong>Automatizza</strong><br />Castelldefels, Barcelona</p>
+                <p>Servicios para empresas, sin establecimiento abierto al público.</p>
                 <Link href="/castelldefels">Automatización y software a medida en Castelldefels</Link>
               </div>}
               <Link className={styles.email} href="mailto:info@automatizza.es">info@automatizza.es</Link>

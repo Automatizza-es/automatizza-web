@@ -11,6 +11,7 @@ import { translator } from "@/lib/i18n/translate";
 import { ProcessAutomationMotion } from "./ProcessAutomationMotion";
 import styles from "./ProcessAutomationPage.module.css";
 import software from "./SoftwareServicePage.module.css";
+import { ServiceStructuredData } from "@/components/seo/PageStructuredData";
 
 export const softwareNeeds = [
   ["El trabajo acaba fuera del programa.", "Utilizas una herramienta, pero terminas completando cada gestión con hojas de cálculo, correos y documentos aparte."],
@@ -64,6 +65,7 @@ export default function SoftwareServicePage({ locale = "es" }: { locale?: Locale
   };
   const rootId = `software-service-content-${locale}`;
   return <>
+    <ServiceStructuredData id="bespoke-software" locale={locale} />
     <Header redesign homeLinks />
     <ProcessAutomationMotion rootId={rootId} />
     <main id={rootId} className={styles.page}>
@@ -123,6 +125,7 @@ export default function SoftwareServicePage({ locale = "es" }: { locale?: Locale
           <h2 id="service-contact-title">{content.closingTitle}</h2>
           <div className={styles.copy}>
             <p>{content.closingText}</p>
+            {locale === "es" && <p><Link className={styles.textLink} href="/blog/crm-conectado-seguimiento-comercial">CRM conectado: cómo centralizar clientes y organizar el seguimiento comercial</Link></p>}
             <Link className={`button ${styles.button} ${styles.contactButton}`} href={href("/contacto")}>{t("Hablemos de tu proyecto")}<span aria-hidden="true">→</span></Link>
           </div>
         </Container>
