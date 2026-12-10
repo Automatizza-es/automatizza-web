@@ -11,6 +11,7 @@
     "test:contact": "node scripts/test-contact.mjs",
     "test:analytics": "node scripts/test-analytics.mjs",
     "test:seo": "node scripts/test-seo.mjs",
+    "test:consent": "playwright test -c playwright.consent.config.ts",
     "test:navigation": "node scripts/check-node-runtime.mjs && node scripts/test-navigation.mjs",
     "test:i18n": "node scripts/test-i18n.mjs",
     "test:structured-data": "node scripts/test-structured-data.mjs",

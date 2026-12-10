@@ -1,0 +1,17 @@
+
+> automatizza-web@0.1.0 test:consent
+> playwright test -c playwright.consent.config.ts
+
+
+Running 4 tests using 1 worker
+
+(node:84946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/consent/consent.spec.ts:6:2 › real consent denied: first visit, keyboard, persistence, projects, withdrawal (1.4s)
+  ✓  2 [desktop] › tests/consent/consent.spec.ts:6:2 › real consent granted: first visit, keyboard, persistence, projects, withdrawal (2.2s)
+(node:85016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [mobile] › tests/consent/consent.spec.ts:6:2 › real consent denied: first visit, keyboard, persistence, projects, withdrawal (3.2s)
+  ✓  4 [mobile] › tests/consent/consent.spec.ts:6:2 › real consent granted: first visit, keyboard, persistence, projects, withdrawal (2.7s)
+
+  4 passed (11.1s)

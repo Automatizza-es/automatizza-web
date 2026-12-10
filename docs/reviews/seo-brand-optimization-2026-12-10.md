@@ -157,3 +157,143 @@ Después de un despliegue expresamente aprobado:
 6. Revisar mjlopezz.com cuando exista acceso a su propiedad para completar el seguimiento de la migración. Mantener el histórico y las redirecciones existentes.
 
 La ausencia de enlaces externos en Search Console es una señal de contexto, no una prueba de inexistencia absoluta de referencias. La falta de datos de Core Web Vitals sigue sin permitir afirmar que las métricas de campo sean buenas o malas.
+
+## Integración y producción — 10 de diciembre de 2026
+
+La titular autorizó integrar PR #18 con head `ed3b41ad06df8da2b31bf807c9b31b31c87a52ff`. Se comprobaron Vercel success y Vercel Preview Comments completed/success; no existían workflows de GitHub Actions asociados. Main remoto seguía en `c4bbb2add0d5089b2609372bc327f32678b8aa16`, y GitHub confirmó ausencia de conflictos.
+
+- PR: https://github.com/Automatizza-es/automatizza-web/pull/18 (fusionado mediante merge, sin reescribir historial).
+- Commit final: `cca570f028da07ef1273875a98f1320b75e56d50`.
+- Vercel Production: despliegue `8437661197`, asociado al commit final; estado success.
+- Panel Vercel: https://vercel.com/mjlopezzs-projects/automatizza-web/2bmeXsQeR9cozWjmJDBSk4jxYoue .
+- Las nuevas pruebas de navegador permanecen integradas. `docs/.Rhistory` no se incluyó.
+
+### Comprobaciones de producción realizadas
+
+Lectura de las 202 URLs del sitemap: todas responden 200, canonical propio, un H1 y sin directivas noindex. Hreflang apunta a URLs publicadas y se verificó reciprocidad. Las cuatro portadas mantienen su atributo lang y el grafo Organization/Brand/WebSite con nombre Automatizza, razón social y @id coherentes. Se revisó ausencia de streetAddress/postalCode/PostalAddress en JSON-LD y de las direcciones identificadas en las 37 páginas comerciales. Castelldefels se comprobó también visualmente en Chrome, perfil Automatizza.
+
+Imagen pública del blog: 200. Open Graph: PNG 1200×630. Revisión privada, recurso de imagen inexistente, categoría inexistente y acceso al informe desde la web pública: 404. Los 13 textos legales comparados por hash de texto visible antes/después coinciden exactamente.
+
+La configuración pública de analytics sigue en enabled=true, preview=false, tagAssistant=false, con G-1Y94M3HZRB y GTM-59RBDRPH. El formulario informa enabled=true, testMode=false, privacyReady=true y conserva policyVersion. Los módulos de analytics/contacto/consentimiento y next.config.ts no difieren respecto a la base aprobada. No se enviaron formularios ni se cambiaron variables de Vercel.
+
+El rastreo inicial conservado en `/tmp/automatizza-production-validation.json` devuelve 25 alertas de comprobación, que NO se borraron: 24 exigen enlaces sociales en los 12 proyectos (dos enlaces por proyecto), y una procede de urllib.robotparser. La revisión del código muestra que los proyectos conservan su pie propio anterior, sin esos enlaces; los enlaces oficiales están en las páginas con Footer compartido (portadas, servicios, contacto y Castelldefels). Esto no constituye una eliminación de enlaces por el despliegue. Google aplica la regla de robots más específica: /api/ está restringida, /api/blog-images/ permitida y las variantes con review restringidas; urllib.robotparser aplica una evaluación que no representa esa prioridad. Fuente: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec . No se presenta la ejecución inicial como una batería completamente verde.
+
+La revisión automática rechazó modificar el validador para omitir esas alertas por riesgo de ocultar incidencias. Se conservó su salida y se documentó por separado la evidencia de alcance y de semántica. No se alteró robots.txt ni el pie de proyectos.
+
+### Incidencia que detiene la validación
+
+La prueba real de navegador en producción encontró un bloqueo de clic en móvil, navegando entre proyectos. El caso `project navigation commits the corresponding content` alcanzó APC y no pudo pulsar el enlace a La Factory: el banner `Preferencias de cookies` intercepta eventos de puntero. La traza registra el elemento del banner y su botón Configurar como interceptores, hasta agotar 45 segundos.
+
+Resultados registrados antes de detener la ejecución: 22 casos correctos, un caso fallido, una omisión intencionada de menú móvil en escritorio y dos casos restantes sin validación final. Los recorridos verificados incluyen servicios, acceso directo, recargas, proyectos en escritorio, idiomas en escritorio y la transición RSC retenida. No se declara que la batería completa de producción haya pasado ni que el menú móvil esté definitivamente validado. La prueba se interrumpió por la instrucción de detener el proceso ante una incidencia relevante.
+
+Evidencias locales (no publicadas en GitHub):
+
+- `/tmp/automatizza-production-browser.log`.
+- `/tmp/automatizza-production-browser/navigation-project-navigat-88411-s-the-corresponding-content-mobile/error-context.md`.
+- Captura y trace.zip en ese mismo directorio.
+- `/tmp/automatizza-production-validation.json`.
+
+El banner de consentimiento no cambió en este PR. Las pruebas previas aisladas ejecutaban analytics deshabilitado, por lo que no cubrían este estado real con banner visible. Esto explica la diferencia de cobertura; falta comprobar el flujo después de rechazar las cookies para distinguir una precondición de prueba omitida de un problema adicional de usabilidad. No se ha modificado la aplicación ni ocultado el fallo.
+
+### Search Console: actuaciones no realizadas
+
+No se han solicitado indexaciones ni pruebas de URL publicada después del despliegue, ni se ha modificado la configuración. Las cinco solicitudes autorizadas (portada, Castelldefels y tres servicios) quedan pendientes hasta cerrar la validación de producción. No se han enviado solicitudes individuales para artículos históricos.
+
+No se capturaron nuevas métricas de Search Console después del despliegue. La auditoría previa del 10 de diciembre es una referencia anterior, no una nueva línea base: últimos 28 días, 7 clics / 395 impresiones / CTR 1,8% / posición 66,2; tres meses, 26 / 484 / 5,4% / 61,1. No atribuir variaciones al despliegue hasta repetir la extracción con las mismas fechas y filtros.
+
+### Procedimiento semanal sencillo (manual, sin programación automática)
+
+1. Anotar fecha/hora de revisión y última fecha disponible en Search Console. Usar propiedad de dominio automatizza.es y búsqueda Web. Comparar últimos 7 días completos con los 7 anteriores, y últimos 28 con los 28 anteriores; mantener los filtros iguales.
+2. Exportar clics, impresiones, CTR y posición del sitio. Repetir para consulta exacta `automatizza`, con y sin filtro España, y guardar el desglose de páginas (portadas ES/EN/FR/PT).
+3. Revisar individualmente portada ES, Castelldefels y los tres servicios: métricas y consultas; agrupar aparte proyectos y blog histórico. Registrar cada URL y periodo en una tabla, sin sumar posiciones ni promediar CTR sin ponderación.
+4. Inspeccionar indexación, última fecha de rastreo y canonical de esas cinco URLs. Comprobar sitemap y motivos de exclusión. Las inspecciones semanales son de lectura; no repetir solicitudes de indexación de forma rutinaria.
+5. Ejecutar `NAVIGATION_BASE_URL=https://automatizza.es npx playwright test`, atendiendo al consentimiento real mediante la interfaz cuando corresponda, sin envíos del formulario. Revisar robots, sitemap, canonicals, hreflang, imágenes y JSON-LD. Conservar capturas/trazas solo en carpetas ignoradas.
+6. Registrar cambios de contenido/despliegues/incidencias de la semana. Revisar cualquier caída de indexabilidad o fallo de navegación antes de efectuar nuevas acciones. Las fluctuaciones de pocos datos de marca requieren comparar varias semanas.
+
+La siguiente decisión pendiente es resolver la condición de cookies en la validación móvil y repetir los casos pendientes. Este apéndice documenta el despliegue realizado y la parada; no autoriza cambios adicionales ni nuevas actuaciones de Search Console con la producción aún pendiente de validación completa.
+
+## Detalle de las alertas conservadas y revisión automática
+
+Estas alertas proceden de un script ad hoc de validación de producción, no de Google Search Console ni de Schema.org. Se conservan el código original (`seo-production-validation-2026-12-10/original-validator-source.txt`) y su salida (`original-validator-findings.json`), sin borrar ni reclasificar las alertas para obtener un resultado verde.
+
+| Comprobación | Mensaje exacto | Causa y alcance | Impacto real y recomendación |
+| --- | --- | --- | --- |
+| Python HTMLParser: exigir ambos perfiles oficiales en todas las páginas comerciales | `linkedin https://automatizza.es/proyectos/silos-spain` y `maps https://automatizza.es/proyectos/silos-spain`; mismo formato para los otros dos proyectos y sus cuatro idiomas (24 mensajes en total, listados íntegros en el JSON) | El script exige enlaces sociales en cada URL comercial. Los proyectos usan un pie propio, diferente de Footer compartido, y ya carecían de estos enlaces antes del PR #18. El requisito aprobado era incorporar enlaces oficiales visibles, sin rediseñar todos los pies. Existen en las portadas, servicios, contacto y Castelldefels. | No hay enlaces oficiales rotos ni eliminados por el despliegue. La alerta señala una diferencia real respecto al criterio más amplio del script, no un fallo de navegación. Conservarla como observación de cobertura; no ampliar ahora el pie de proyectos fuera del alcance. |
+| Python urllib.robotparser: comprobar que `/api/contacto` no sea rastreable | `API robots` | El parser aplica la primera regla coincidente: `Allow: /` antes de `Disallow: /api/`. Google aplica la regla coincidente más específica. El script utiliza un intérprete inadecuado para afirmar el comportamiento de Google ante estas reglas. | Para Google, `/api/` sigue restringida; `/api/blog-images/` tiene una excepción más específica y las variantes `review=` vuelven a estar restringidas. Robots no es control de acceso: las rutas privadas se comprueban también por HTTP. Conservar la alerta original y contrastar con un parser compatible con Google si se reutiliza el validador; no sustituir la prueba efectiva por una búsqueda textual ni cambiar robots para satisfacer urllib. |
+
+Referencia de prioridad de reglas: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec .
+
+La acción propuesta anteriormente, y rechazada, era cambiar el criterio de enlaces para excluir los proyectos y sustituir la comprobación de urllib por buscar literalmente `Disallow: /api/`. El mensaje exacto de la revisión automática fue:
+
+> La orden modifica la validación para ignorar enlaces oficiales ausentes en páginas de proyectos y sustituye una comprobación efectiva de robots por una mera búsqueda textual, ocultando potenciales incidencias en vez de detenerse ante ellas.
+
+La acción no se ejecutó. No se modificaron ni robots.txt ni los pies de proyectos, ni se alteró la salida de 25 alertas. Esta documentación separa la observación original de su análisis, sin presentar ese validador como completamente satisfactorio.
+
+
+## Cierre funcional del consentimiento — 10 de diciembre de 2026
+
+La instrucción posterior de la titular autorizó comprobar explícitamente aceptación/rechazo y continuar con Search Console si la validación resultaba satisfactoria. Este apartado actualiza la parada documentada anteriormente.
+
+La causa del fallo de navegación móvil fue una **precondición omitida en la prueba**: intentaba pulsar un enlace cubierto por el banner sin gestionar la elección. Cuatro contextos nuevos (escritorio/móvil × aceptación/rechazo) verifican el flujo real en producción. Los botones tienen nombres accesibles, están habilitados, reciben foco y se activan con Enter. Configurar abre el diálogo; analítica comienza desmarcada, Escape lo cierra y la elección se conserva tras dos cambios de proyecto y una recarga. Los botones medidos tienen al menos 44 px de ancho y 40 px de alto. Esta comprobación funcional no equivale a una auditoría WCAG completa.
+
+Antes de la elección no se observan peticiones a GTM/GA ni cookies _ga. El rechazo no carga esos recursos. La aceptación explícita carga GTM, registra eventos de página y crea _ga. La retirada desde Configurar cookies guarda denied, recarga el documento y elimina script y cookies. Las peticiones se observan de verdad; no se simula la respuesta de Google ni se fuerza el clic. No se envían formularios ni se cambia la política.
+
+Se adapta únicamente el test de navegación para pulsar **Rechazar cookies** mediante la interfaz de la primera visita en producción. No se inyecta consentimiento en localStorage, no se acepta implícitamente y no se modifica el banner. Las pruebas específicas conservan la cobertura de aceptación y retirada autorizadas por la titular.
+
+Resultados definitivos sobre https://automatizza.es: **25 pruebas de navegación correctas**, una omisión intencionada del caso de menú móvil en escritorio, **4 pruebas de consentimiento correctas**, analytics 39/39, i18n 14/14, lint y TypeScript sin errores. Los archivos navigation-results.txt y consent-results.txt conservan las ejecuciones; la omisión no se contabiliza como prueba pasada. La aplicación de producción sigue en el merge cca570f, sin cambios funcionales posteriores.
+
+Archivos del cierre: tests/navigation/navigation.spec.ts, tests/consent/consent.spec.ts, playwright.consent.config.ts, package.json (solo comando de pruebas), este informe y evidencias públicas de la carpeta seo-production-validation-2026-12-10. Las trazas/capturas con contexto de sesión de Google se conservan fuera del repositorio. docs/.Rhistory queda excluido.
+
+Para repetir las comprobaciones:
+
+```sh
+NAVIGATION_BASE_URL=https://automatizza.es npx playwright test
+npm run test:consent
+```
+
+La segunda orden realiza elecciones explícitas en sesiones sintéticas nuevas y, en los casos de aceptación, genera tráfico real de analytics. Para la auditoría semanal ordinaria basta la primera orden, que rechaza las cookies opcionales. No programar ni ejecutar recurrentemente la aceptación sin necesidad.
+
+## Search Console: actuaciones completadas tras validar producción
+
+Sesión autenticada: perfil Chrome Automatizza; propiedad de dominio `automatizza.es`. Las siguientes actuaciones se realizaron el 10 de diciembre de 2026, después de superar la batería de navegación y consentimiento. Cada solicitud se contabiliza únicamente tras observar «Se ha solicitado la indexación» y la incorporación a una cola de rastreo prioritaria. Esto no garantiza fecha de rastreo, indexación ni posición.
+
+| URL | Prueba publicada (hora mostrada por Search Console) | Resultado | Solicitud |
+| --- | --- | --- | --- |
+| https://automatizza.es/ | 11:28 | Disponible para Google; se puede indexar | Confirmada |
+| https://automatizza.es/castelldefels | 11:31 | Disponible para Google; se puede indexar. Antes de solicitarla, Google aún no reconocía la URL en el índice | Confirmada |
+| https://automatizza.es/servicios/software-a-medida | 11:33 | Disponible para Google; se puede indexar; ruta de exploración válida | Confirmada |
+| https://automatizza.es/servicios/automatizacion-de-procesos | 11:37 | Disponible para Google; se puede indexar | Confirmada |
+| https://automatizza.es/servicios/inteligencia-artificial-para-empresas | 11:39 | Disponible para Google; se puede indexar | Confirmada |
+
+Sitemap: `https://automatizza.es/sitemap.xml`, estado **Correcto**, enviado el 12 de noviembre, última lectura registrada el 5 de diciembre, **201 páginas descubiertas**. La web actual sirve **202 URLs**: Search Console todavía no refleja una lectura posterior al despliegue. No se reenvió ni modificó el sitemap. No se solicitó indexación de artículos históricos ni se cambió la configuración de Search Console.
+
+Las capturas de confirmación están fuera del repositorio (`/tmp/gsc-*-request-confirmed.png`), por contener contexto de la sesión. La documentación publica únicamente los resultados de negocio autorizados.
+
+### Línea base leída después del despliegue
+
+Búsqueda Web, todos los países y dispositivos. Fecha de consulta: 10 de diciembre de 2026. La última fecha disponible en los gráficos sigue siendo el 7 de diciembre: **las métricas preceden al despliegue**, aunque se hayan consultado después. No medir efecto SEO de hoy a partir de estos valores.
+
+| Alcance | Periodo efectivo | Clics | Impresiones | CTR | Posición |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Sitio completo, selector 3 meses | 20 oct–7 dic 2026 | 26 | 484 | 5,4% | 61,1 |
+| Sitio completo, 28 días | 10 nov–7 dic 2026 | 7 | 395 | 1,8% | 66,2 |
+| Consulta exacta `automatizza`, 3 meses | 20 oct–7 dic 2026 | 7 | 30 | 23,3% | 13,6 |
+| Consulta exacta `automatizza`, 28 días | 10 nov–7 dic 2026 | 0 | 11 | 0% | 25,5 |
+
+Desglose de páginas del sitio, sin filtro de consulta, 28 días (10 nov–7 dic):
+
+| Página | Clics | Impresiones | CTR | Posición |
+| --- | ---: | ---: | ---: | ---: |
+| Portada española | 5 | 39 | 12,8% | 45,4 |
+| Software a medida | 1 | 250 | 0,4% | 83,0 |
+| Automatización de procesos | 1 | 9 | 11,1% | 40,6 |
+| Inteligencia artificial | 0 | 2 | 0% | 8,5 |
+| Castelldefels | Sin fila en el listado completo de 36 páginas | — | — | — |
+
+Se transcriben las tarjetas y el desglose tal como los presenta Search Console, sin sumar filas para reemplazar el total del sitio ni recalcular métricas con agregaciones diferentes. La ausencia de fila no se interpreta como una posición cero ni como prueba de exclusión.
+
+### Estado de entrega
+
+Producción permanece en `cca570f028da07ef1273875a98f1320b75e56d50` (PR #18). Este cierre añade exclusivamente pruebas y documentación en la rama `codex/production-consent-validation`, sin cambios en `src`, sin modificar el banner ni rediseñar los pies de proyectos. La parada anterior queda cerrada por la validación del consentimiento y las cinco solicitudes confirmadas. Las 25 alertas originales del validador ad hoc permanecen conservadas con su análisis; no se presenta esa ejecución como verde.
+
+El procedimiento semanal descrito arriba continúa vigente, con rechazo explícito de cookies opcionales en la batería de navegación. Comparar periodos equivalentes y registrar siempre la última fecha disponible. No se ha creado ninguna automatización o solicitud recurrente.

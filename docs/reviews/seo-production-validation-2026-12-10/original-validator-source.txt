@@ -1,0 +1,62 @@
+import urllib.request,urllib.error,xml.etree.ElementTree as ET,json,re,concurrent.futures,hashlib,struct
+from html.parser import HTMLParser
+from urllib.robotparser import RobotFileParser
+base='https://automatizza.es'
+class Doc(HTMLParser):
+ def __init__(self):super().__init__();self.canonical=[];self.alt={};self.robots=[];self.ld=[];self.buf=None;self.links=[];self.main=0;self.text=[];self.lang='';self.h1=0;self.images=[]
+ def handle_starttag(self,t,a):
+  a=dict(a)
+  if t=='html':self.lang=a.get('lang')
+  if t=='main':self.main+=1
+  if t=='h1':self.h1+=1
+  if t=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+  if t=='link' and a.get('rel')=='alternate' and a.get('hreflang'):self.alt[a['hreflang']]=a.get('href')
+  if t=='meta' and a.get('name')=='robots':self.robots.append(a.get('content',''))
+  if t=='script' and a.get('type')=='application/ld+json':self.buf=''
+  if t=='a':self.links.append(a.get('href',''))
+  if t=='img':self.images.append(a.get('src',''))
+ def handle_endtag(self,t):
+  if t=='script' and self.buf is not None:self.ld.append(json.loads(self.buf));self.buf=None
+  if t=='main':self.main-=1
+ def handle_data(self,d):
+  if self.buf is not None:self.buf+=d
+  if self.main:self.text.append(d)
+def get(url):
+ try:
+  r=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Automatizza-authorized-validation/1.0'}),timeout=30)
+  return r.status,dict(r.headers),r.read(),r.url
+ except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read(),e.url
+def parse(url):
+ status,h,b,final=get(url);d=Doc();d.feed(b.decode());return url,status,h,d,b.decode(),final
+errors=[]
+def check(ok,msg):
+ if not ok:errors.append(msg)
+s,h,b,_=get(base+'/sitemap.xml');check(s==200,'sitemap HTTP');root=ET.fromstring(b);ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};urls=[x.text for x in root.findall('s:url/s:loc',ns)];check(len(urls)==202,'sitemap count '+str(len(urls)))
+rows=list(concurrent.futures.ThreadPoolExecutor(max_workers=5).map(parse,urls)); docs={u:d for u,s,h,d,b,f in rows}
+for u,s,h,d,b,f in rows:
+ check(s==200,'HTTP '+str(s)+' '+u);check(f==u,'redirect '+u);check(d.canonical==[u],'canonical '+u+str(d.canonical));check(d.h1==1,'h1 '+u);check(not any('noindex' in x for x in d.robots),'robots '+u);check('noindex' not in h.get('X-Robots-Tag',''),'header robots '+u)
+ for lang,target in d.alt.items():
+  check(target in docs,'alternate target '+u)
+  if target in docs and lang!='x-default':check(u in docs[target].alt.values(),'reciprocal '+u+' '+target)
+ for ld in d.ld:
+  st=json.dumps(ld);check(not any(x in st for x in ['streetAddress','postalCode','PostalAddress']),'postal schema '+u)
+commercial=[r for r in rows if '/blog/' not in r[0] and not r[0].endswith('/blog')]
+for u,s,h,d,b,f in commercial:
+ check('https://www.linkedin.com/company/automatizza-es/' in d.links,'linkedin '+u)
+ check('https://maps.app.goo.gl/65nDauz6TSzmt5Km8' in d.links,'maps '+u)
+ text=' '.join(d.text);check(not re.search(r'(?:Pineda.{0,12}2|Escultor|08860|140\d\d)',text,re.I),'postal commercial '+u)
+for path,lang in [('/','es'),('/en','en'),('/fr','fr'),('/pt','pt-PT')]:
+ d=docs[base+('' if path=='/' else path)] if base+('' if path=='/' else path) in docs else parse(base+path)[3]
+ check(d.lang==lang,'lang '+path);graph=next((x.get('@graph') for x in d.ld if '@graph' in x),[]);org=next((x for x in graph if x.get('@type')=='Organization'),{});check(org.get('name')=='Automatizza','organization '+path);check(org.get('@id')==base+'/#organization','org id '+path);check(org.get('legalName')=='Grain Store Technology, S.L.','legalName '+path)
+rs,rh,rb,_=get(base+'/robots.txt');robots=rb.decode();rp=RobotFileParser();rp.parse(robots.splitlines());check(rs==200,'robots HTTP');check(rp.can_fetch('Googlebot',base+'/api/blog-images/b0d31063091e694a4806.webp'),'public images robots');check(not rp.can_fetch('Googlebot',base+'/api/contacto'),'API robots')
+is_,ih,ib,_=get(base+'/api/blog-images/b0d31063091e694a4806.webp');check(is_==200 and ih.get('Content-Type','').startswith('image/'),'blog image')
+os,oh,ob,_=get(base+'/opengraph-image');check(os==200 and ob[:8]==b'\x89PNG\r\n\x1a\n','OG PNG');check(struct.unpack('>II',ob[16:24])==(1200,630),'OG dimensions')
+for path in ['/revision-blog','/api/blog-images/nonexistent.webp','/blog/categoria/inexistente','/docs/reviews/seo-brand-optimization-2026-12-10.md']:
+ ps,ph,pb,_=get(base+path);check(ps==404,'private/invalid '+path+' '+str(ps))
+legal=json.load(open('/tmp/automatizza-legal-approved-baseline.json'))
+for path,sha in legal.items():
+ u,s,h,d,b,f=parse(base+path);text=' '.join(' '.join(d.text).split());check(hashlib.sha256(text.encode()).hexdigest()==sha,'legal changed '+path)
+cu,cs,ch,cd,cb,cf=parse(base+'/contacto');check('G-1Y94M3HZRB' in cb and 'GTM-59RBDRPH' in cb,'analytics IDs');open('/tmp/automatizza-contact-production.html','w').write(cb)
+report={'sitemap_urls':len(urls),'public_200':sum(r[1]==200 for r in rows),'commercial_pages':len(commercial),'legal_unchanged':len(legal),'blog_image_status':is_,'og_dimensions':[1200,630],'robots':robots,'errors':errors,'pages':[{'url':u,'status':s,'lang':d.lang,'canonical':d.canonical,'alternates':d.alt,'robots':d.robots,'schema_types':[x.get('@type','graph') for x in d.ld]} for u,s,h,d,b,f in rows]}
+open('/tmp/automatizza-production-validation.json','w').write(json.dumps(report,ensure_ascii=False,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ['pages','robots']},ensure_ascii=False,indent=2))
+raise SystemExit(bool(errors))

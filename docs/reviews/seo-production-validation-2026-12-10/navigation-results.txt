@@ -1,0 +1,36 @@
+
+Running 26 tests using 1 worker
+
+(node:84775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /servicios/automatizacion-de-procesos (1.1s)
+  ✓   2 [desktop] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /servicios/software-a-medida (568ms)
+  ✓   3 [desktop] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /servicios/inteligencia-artificial-para-empresas (636ms)
+  ✓   4 [desktop] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /proyectos/silos-spain (619ms)
+  ✓   5 [desktop] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /proyectos/apc (926ms)
+  ✓   6 [desktop] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /proyectos/la-factory-coworking (880ms)
+  ✓   7 [desktop] › tests/navigation/navigation.spec.ts:73:3 › homepage → service → back → forward: /servicios/automatizacion-de-procesos (2.0s)
+  ✓   8 [desktop] › tests/navigation/navigation.spec.ts:73:3 › homepage → service → back → forward: /servicios/software-a-medida (1.8s)
+  ✓   9 [desktop] › tests/navigation/navigation.spec.ts:73:3 › homepage → service → back → forward: /servicios/inteligencia-artificial-para-empresas (1.0s)
+  ✓  10 [desktop] › tests/navigation/navigation.spec.ts:86:1 › project navigation commits the corresponding content (791ms)
+  ✓  11 [desktop] › tests/navigation/navigation.spec.ts:99:1 › an in-flight RSC transition is awaited until the service is visible (1.9s)
+  ✓  12 [desktop] › tests/navigation/navigation.spec.ts:128:1 › language selection renders all four homepages (1.9s)
+  -  13 [desktop] › tests/navigation/navigation.spec.ts:147:1 › mobile menu opens, navigates and closes
+(node:84809) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [mobile] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /servicios/automatizacion-de-procesos (737ms)
+  ✓  15 [mobile] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /servicios/software-a-medida (700ms)
+  ✓  16 [mobile] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /servicios/inteligencia-artificial-para-empresas (587ms)
+  ✓  17 [mobile] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /proyectos/silos-spain (764ms)
+  ✓  18 [mobile] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /proyectos/apc (810ms)
+  ✓  19 [mobile] › tests/navigation/navigation.spec.ts:64:3 › direct access and reload: /proyectos/la-factory-coworking (787ms)
+  ✓  20 [mobile] › tests/navigation/navigation.spec.ts:73:3 › homepage → service → back → forward: /servicios/automatizacion-de-procesos (1.8s)
+  ✓  21 [mobile] › tests/navigation/navigation.spec.ts:73:3 › homepage → service → back → forward: /servicios/software-a-medida (1.7s)
+  ✓  22 [mobile] › tests/navigation/navigation.spec.ts:73:3 › homepage → service → back → forward: /servicios/inteligencia-artificial-para-empresas (898ms)
+  ✓  23 [mobile] › tests/navigation/navigation.spec.ts:86:1 › project navigation commits the corresponding content (903ms)
+  ✓  24 [mobile] › tests/navigation/navigation.spec.ts:99:1 › an in-flight RSC transition is awaited until the service is visible (1.6s)
+  ✓  25 [mobile] › tests/navigation/navigation.spec.ts:128:1 › language selection renders all four homepages (1.9s)
+  ✓  26 [mobile] › tests/navigation/navigation.spec.ts:147:1 › mobile menu opens, navigates and closes (618ms)
+
+  1 skipped
+  25 passed (29.9s)

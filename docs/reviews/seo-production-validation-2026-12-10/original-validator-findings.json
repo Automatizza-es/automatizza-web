@@ -1,0 +1,3445 @@
+{
+  "sitemap_urls": 202,
+  "public_200": 202,
+  "commercial_pages": 37,
+  "legal_unchanged": 13,
+  "blog_image_status": 200,
+  "og_dimensions": [
+    1200,
+    630
+  ],
+  "robots": "User-Agent: *\nAllow: /\nAllow: /api/blog-images/\nDisallow: /api/\nDisallow: /api/blog-images/*?*review=\n\nSitemap: https://automatizza.es/sitemap.xml\n",
+  "errors": [
+    "linkedin https://automatizza.es/proyectos/silos-spain",
+    "maps https://automatizza.es/proyectos/silos-spain",
+    "linkedin https://automatizza.es/en/projects/silos-spain",
+    "maps https://automatizza.es/en/projects/silos-spain",
+    "linkedin https://automatizza.es/fr/projets/silos-spain",
+    "maps https://automatizza.es/fr/projets/silos-spain",
+    "linkedin https://automatizza.es/pt/projetos/silos-spain",
+    "maps https://automatizza.es/pt/projetos/silos-spain",
+    "linkedin https://automatizza.es/proyectos/apc",
+    "maps https://automatizza.es/proyectos/apc",
+    "linkedin https://automatizza.es/en/projects/apc",
+    "maps https://automatizza.es/en/projects/apc",
+    "linkedin https://automatizza.es/fr/projets/apc",
+    "maps https://automatizza.es/fr/projets/apc",
+    "linkedin https://automatizza.es/pt/projetos/apc",
+    "maps https://automatizza.es/pt/projetos/apc",
+    "linkedin https://automatizza.es/proyectos/la-factory-coworking",
+    "maps https://automatizza.es/proyectos/la-factory-coworking",
+    "linkedin https://automatizza.es/en/projects/la-factory-coworking",
+    "maps https://automatizza.es/en/projects/la-factory-coworking",
+    "linkedin https://automatizza.es/fr/projets/la-factory-coworking",
+    "maps https://automatizza.es/fr/projets/la-factory-coworking",
+    "linkedin https://automatizza.es/pt/projetos/la-factory-coworking",
+    "maps https://automatizza.es/pt/projetos/la-factory-coworking",
+    "API robots"
+  ],
+  "pages": [
+    {
+      "url": "https://automatizza.es",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es",
+        "en": "https://automatizza.es/en",
+        "fr": "https://automatizza.es/fr",
+        "pt-PT": "https://automatizza.es/pt",
+        "x-default": "https://automatizza.es"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "graph"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es",
+        "en": "https://automatizza.es/en",
+        "fr": "https://automatizza.es/fr",
+        "pt-PT": "https://automatizza.es/pt",
+        "x-default": "https://automatizza.es"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "graph"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es",
+        "en": "https://automatizza.es/en",
+        "fr": "https://automatizza.es/fr",
+        "pt-PT": "https://automatizza.es/pt",
+        "x-default": "https://automatizza.es"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "graph"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es",
+        "en": "https://automatizza.es/en",
+        "fr": "https://automatizza.es/fr",
+        "pt-PT": "https://automatizza.es/pt",
+        "x-default": "https://automatizza.es"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "graph"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/castelldefels",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/castelldefels"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/castelldefels",
+        "x-default": "https://automatizza.es/castelldefels"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/calculadora",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/calculadora"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/calculadora",
+        "en": "https://automatizza.es/en/calculator",
+        "fr": "https://automatizza.es/fr/calculateur",
+        "pt-PT": "https://automatizza.es/pt/calculadora",
+        "x-default": "https://automatizza.es/calculadora"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/en/calculator",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/calculator"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/calculadora",
+        "en": "https://automatizza.es/en/calculator",
+        "fr": "https://automatizza.es/fr/calculateur",
+        "pt-PT": "https://automatizza.es/pt/calculadora",
+        "x-default": "https://automatizza.es/calculadora"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/fr/calculateur",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/calculateur"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/calculadora",
+        "en": "https://automatizza.es/en/calculator",
+        "fr": "https://automatizza.es/fr/calculateur",
+        "pt-PT": "https://automatizza.es/pt/calculadora",
+        "x-default": "https://automatizza.es/calculadora"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/pt/calculadora",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/calculadora"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/calculadora",
+        "en": "https://automatizza.es/en/calculator",
+        "fr": "https://automatizza.es/fr/calculateur",
+        "pt-PT": "https://automatizza.es/pt/calculadora",
+        "x-default": "https://automatizza.es/calculadora"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/contacto",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/contacto"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/contacto",
+        "en": "https://automatizza.es/en/contact",
+        "fr": "https://automatizza.es/fr/contact",
+        "pt-PT": "https://automatizza.es/pt/contacto",
+        "x-default": "https://automatizza.es/contacto"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/en/contact",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/contact"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/contacto",
+        "en": "https://automatizza.es/en/contact",
+        "fr": "https://automatizza.es/fr/contact",
+        "pt-PT": "https://automatizza.es/pt/contacto",
+        "x-default": "https://automatizza.es/contacto"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/fr/contact",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/contact"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/contacto",
+        "en": "https://automatizza.es/en/contact",
+        "fr": "https://automatizza.es/fr/contact",
+        "pt-PT": "https://automatizza.es/pt/contacto",
+        "x-default": "https://automatizza.es/contacto"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/pt/contacto",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/contacto"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/contacto",
+        "en": "https://automatizza.es/en/contact",
+        "fr": "https://automatizza.es/fr/contact",
+        "pt-PT": "https://automatizza.es/pt/contacto",
+        "x-default": "https://automatizza.es/contacto"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/servicios/automatizacion-de-procesos",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/servicios/automatizacion-de-procesos"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/automatizacion-de-procesos",
+        "en": "https://automatizza.es/en/services/process-automation",
+        "fr": "https://automatizza.es/fr/services/automatisation-des-processus",
+        "pt-PT": "https://automatizza.es/pt/servicos/automatizacao-de-processos",
+        "x-default": "https://automatizza.es/servicios/automatizacion-de-procesos"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en/services/process-automation",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/services/process-automation"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/automatizacion-de-procesos",
+        "en": "https://automatizza.es/en/services/process-automation",
+        "fr": "https://automatizza.es/fr/services/automatisation-des-processus",
+        "pt-PT": "https://automatizza.es/pt/servicos/automatizacao-de-processos",
+        "x-default": "https://automatizza.es/servicios/automatizacion-de-procesos"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr/services/automatisation-des-processus",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/services/automatisation-des-processus"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/automatizacion-de-procesos",
+        "en": "https://automatizza.es/en/services/process-automation",
+        "fr": "https://automatizza.es/fr/services/automatisation-des-processus",
+        "pt-PT": "https://automatizza.es/pt/servicos/automatizacao-de-processos",
+        "x-default": "https://automatizza.es/servicios/automatizacion-de-procesos"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt/servicos/automatizacao-de-processos",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/servicos/automatizacao-de-processos"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/automatizacion-de-procesos",
+        "en": "https://automatizza.es/en/services/process-automation",
+        "fr": "https://automatizza.es/fr/services/automatisation-des-processus",
+        "pt-PT": "https://automatizza.es/pt/servicos/automatizacao-de-processos",
+        "x-default": "https://automatizza.es/servicios/automatizacion-de-procesos"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/servicios/software-a-medida",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/servicios/software-a-medida"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/software-a-medida",
+        "en": "https://automatizza.es/en/services/bespoke-software",
+        "fr": "https://automatizza.es/fr/services/logiciel-sur-mesure",
+        "pt-PT": "https://automatizza.es/pt/servicos/software-a-medida",
+        "x-default": "https://automatizza.es/servicios/software-a-medida"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en/services/bespoke-software",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/services/bespoke-software"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/software-a-medida",
+        "en": "https://automatizza.es/en/services/bespoke-software",
+        "fr": "https://automatizza.es/fr/services/logiciel-sur-mesure",
+        "pt-PT": "https://automatizza.es/pt/servicos/software-a-medida",
+        "x-default": "https://automatizza.es/servicios/software-a-medida"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr/services/logiciel-sur-mesure",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/services/logiciel-sur-mesure"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/software-a-medida",
+        "en": "https://automatizza.es/en/services/bespoke-software",
+        "fr": "https://automatizza.es/fr/services/logiciel-sur-mesure",
+        "pt-PT": "https://automatizza.es/pt/servicos/software-a-medida",
+        "x-default": "https://automatizza.es/servicios/software-a-medida"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt/servicos/software-a-medida",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/servicos/software-a-medida"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/software-a-medida",
+        "en": "https://automatizza.es/en/services/bespoke-software",
+        "fr": "https://automatizza.es/fr/services/logiciel-sur-mesure",
+        "pt-PT": "https://automatizza.es/pt/servicos/software-a-medida",
+        "x-default": "https://automatizza.es/servicios/software-a-medida"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/servicios/inteligencia-artificial-para-empresas"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas",
+        "en": "https://automatizza.es/en/services/artificial-intelligence-for-businesses",
+        "fr": "https://automatizza.es/fr/services/intelligence-artificielle-pour-les-entreprises",
+        "pt-PT": "https://automatizza.es/pt/servicos/inteligencia-artificial-para-empresas",
+        "x-default": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en/services/artificial-intelligence-for-businesses",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/services/artificial-intelligence-for-businesses"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas",
+        "en": "https://automatizza.es/en/services/artificial-intelligence-for-businesses",
+        "fr": "https://automatizza.es/fr/services/intelligence-artificielle-pour-les-entreprises",
+        "pt-PT": "https://automatizza.es/pt/servicos/inteligencia-artificial-para-empresas",
+        "x-default": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr/services/intelligence-artificielle-pour-les-entreprises",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/services/intelligence-artificielle-pour-les-entreprises"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas",
+        "en": "https://automatizza.es/en/services/artificial-intelligence-for-businesses",
+        "fr": "https://automatizza.es/fr/services/intelligence-artificielle-pour-les-entreprises",
+        "pt-PT": "https://automatizza.es/pt/servicos/inteligencia-artificial-para-empresas",
+        "x-default": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt/servicos/inteligencia-artificial-para-empresas",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/servicos/inteligencia-artificial-para-empresas"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas",
+        "en": "https://automatizza.es/en/services/artificial-intelligence-for-businesses",
+        "fr": "https://automatizza.es/fr/services/intelligence-artificielle-pour-les-entreprises",
+        "pt-PT": "https://automatizza.es/pt/servicos/inteligencia-artificial-para-empresas",
+        "x-default": "https://automatizza.es/servicios/inteligencia-artificial-para-empresas"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/proyectos/silos-spain",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/proyectos/silos-spain"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/silos-spain",
+        "en": "https://automatizza.es/en/projects/silos-spain",
+        "fr": "https://automatizza.es/fr/projets/silos-spain",
+        "pt-PT": "https://automatizza.es/pt/projetos/silos-spain",
+        "x-default": "https://automatizza.es/proyectos/silos-spain"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en/projects/silos-spain",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/projects/silos-spain"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/silos-spain",
+        "en": "https://automatizza.es/en/projects/silos-spain",
+        "fr": "https://automatizza.es/fr/projets/silos-spain",
+        "pt-PT": "https://automatizza.es/pt/projetos/silos-spain",
+        "x-default": "https://automatizza.es/proyectos/silos-spain"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr/projets/silos-spain",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/projets/silos-spain"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/silos-spain",
+        "en": "https://automatizza.es/en/projects/silos-spain",
+        "fr": "https://automatizza.es/fr/projets/silos-spain",
+        "pt-PT": "https://automatizza.es/pt/projetos/silos-spain",
+        "x-default": "https://automatizza.es/proyectos/silos-spain"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt/projetos/silos-spain",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/projetos/silos-spain"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/silos-spain",
+        "en": "https://automatizza.es/en/projects/silos-spain",
+        "fr": "https://automatizza.es/fr/projets/silos-spain",
+        "pt-PT": "https://automatizza.es/pt/projetos/silos-spain",
+        "x-default": "https://automatizza.es/proyectos/silos-spain"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/proyectos/apc",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/proyectos/apc"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/apc",
+        "en": "https://automatizza.es/en/projects/apc",
+        "fr": "https://automatizza.es/fr/projets/apc",
+        "pt-PT": "https://automatizza.es/pt/projetos/apc",
+        "x-default": "https://automatizza.es/proyectos/apc"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en/projects/apc",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/projects/apc"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/apc",
+        "en": "https://automatizza.es/en/projects/apc",
+        "fr": "https://automatizza.es/fr/projets/apc",
+        "pt-PT": "https://automatizza.es/pt/projetos/apc",
+        "x-default": "https://automatizza.es/proyectos/apc"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr/projets/apc",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/projets/apc"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/apc",
+        "en": "https://automatizza.es/en/projects/apc",
+        "fr": "https://automatizza.es/fr/projets/apc",
+        "pt-PT": "https://automatizza.es/pt/projetos/apc",
+        "x-default": "https://automatizza.es/proyectos/apc"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt/projetos/apc",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/projetos/apc"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/apc",
+        "en": "https://automatizza.es/en/projects/apc",
+        "fr": "https://automatizza.es/fr/projets/apc",
+        "pt-PT": "https://automatizza.es/pt/projetos/apc",
+        "x-default": "https://automatizza.es/proyectos/apc"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/proyectos/la-factory-coworking",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/proyectos/la-factory-coworking"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/la-factory-coworking",
+        "en": "https://automatizza.es/en/projects/la-factory-coworking",
+        "fr": "https://automatizza.es/fr/projets/la-factory-coworking",
+        "pt-PT": "https://automatizza.es/pt/projetos/la-factory-coworking",
+        "x-default": "https://automatizza.es/proyectos/la-factory-coworking"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/en/projects/la-factory-coworking",
+      "status": 200,
+      "lang": "en",
+      "canonical": [
+        "https://automatizza.es/en/projects/la-factory-coworking"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/la-factory-coworking",
+        "en": "https://automatizza.es/en/projects/la-factory-coworking",
+        "fr": "https://automatizza.es/fr/projets/la-factory-coworking",
+        "pt-PT": "https://automatizza.es/pt/projetos/la-factory-coworking",
+        "x-default": "https://automatizza.es/proyectos/la-factory-coworking"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/fr/projets/la-factory-coworking",
+      "status": 200,
+      "lang": "fr",
+      "canonical": [
+        "https://automatizza.es/fr/projets/la-factory-coworking"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/la-factory-coworking",
+        "en": "https://automatizza.es/en/projects/la-factory-coworking",
+        "fr": "https://automatizza.es/fr/projets/la-factory-coworking",
+        "pt-PT": "https://automatizza.es/pt/projetos/la-factory-coworking",
+        "x-default": "https://automatizza.es/proyectos/la-factory-coworking"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/pt/projetos/la-factory-coworking",
+      "status": 200,
+      "lang": "pt-PT",
+      "canonical": [
+        "https://automatizza.es/pt/projetos/la-factory-coworking"
+      ],
+      "alternates": {
+        "es": "https://automatizza.es/proyectos/la-factory-coworking",
+        "en": "https://automatizza.es/en/projects/la-factory-coworking",
+        "fr": "https://automatizza.es/fr/projets/la-factory-coworking",
+        "pt-PT": "https://automatizza.es/pt/projetos/la-factory-coworking",
+        "x-default": "https://automatizza.es/proyectos/la-factory-coworking"
+      },
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/blog/historico",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": []
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/que-es-una-aplicacion-web-progresiva-pwa-y-que-ventajas-tiene",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/que-es-una-aplicacion-web-progresiva-pwa-y-que-ventajas-tiene"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-anual-de-redes-sociales-2020-del-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-anual-de-redes-sociales-2020-del-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/upstream-como-resolver-problemas-antes-de-que-ocurran",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/upstream-como-resolver-problemas-antes-de-que-ocurran"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-analizar-y-sacar-provecho-del-big-data-para-mejorar-nuestro-negocio",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-analizar-y-sacar-provecho-del-big-data-para-mejorar-nuestro-negocio"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-movil-desbanca-al-resto-de-equipos-en-la-conexion-a-internet",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-movil-desbanca-al-resto-de-equipos-en-la-conexion-a-internet"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-ideas-mas-contagiosas-del-ano-most-contagious-2013",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-ideas-mas-contagiosas-del-ano-most-contagious-2013"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/ventajas-del-marketing-de-contenidos-y-como-poner-la-maquina-en-marcha",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/ventajas-del-marketing-de-contenidos-y-como-poner-la-maquina-en-marcha"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-vender-en-internet-sin-tener-ni-idea-y-desde-un-pueblo-de-teruel",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-vender-en-internet-sin-tener-ni-idea-y-desde-un-pueblo-de-teruel"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/solo-el-20-de-las-marcas-tienen-un-impacto-positivo-en-la-vida-de-las-personas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/solo-el-20-de-las-marcas-tienen-un-impacto-positivo-en-la-vida-de-las-personas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/14-libros-guias-y-manuales-gratis-sobre-marketing-y-social-media",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/14-libros-guias-y-manuales-gratis-sobre-marketing-y-social-media"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-mercado-digital-espanol-2013-de-comscore",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-mercado-digital-espanol-2013-de-comscore"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/16-estudios-e-informes-sobre-tendencias-de-consumo-marketing-y-social-media",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/16-estudios-e-informes-sobre-tendencias-de-consumo-marketing-y-social-media"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/iv-estudio-anual-sobre-redes-sociales-del-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/iv-estudio-anual-sobre-redes-sociales-del-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/70-estudios-informes-sobre-tendencias-de-consumo-marketing-social-media-2012",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/70-estudios-informes-sobre-tendencias-de-consumo-marketing-social-media-2012"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/principales-tendencias-predicciones-2013",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/principales-tendencias-predicciones-2013"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/39-libros-guias-y-manuales-gratis-marketing-social-media",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/39-libros-guias-y-manuales-gratis-marketing-social-media"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/14-charlas-imperdibles-sobre-marketing-y-social-media",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/14-charlas-imperdibles-sobre-marketing-y-social-media"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-estado-del-marketing-de-contenidos-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-estado-del-marketing-de-contenidos-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-anual-digital-signage-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-anual-digital-signage-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/herramientas-para-analitica-web-cualitativa-mas-alla-de-google-analytics",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/herramientas-para-analitica-web-cualitativa-mas-alla-de-google-analytics"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/goodpurpose-estudio-sobre-la-actitud-frente-a-las-marcas-comprometidas-socialmente",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/goodpurpose-estudio-sobre-la-actitud-frente-a-las-marcas-comprometidas-socialmente"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-tasa-de-apertura-de-email-marketing-en-moviles-se-ha-duplicado-en-un-ano",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-tasa-de-apertura-de-email-marketing-en-moviles-se-ha-duplicado-en-un-ano"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/barometro-social-commerce-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/barometro-social-commerce-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/3-formas-efectivas-de-perder-el-control-de-tu-marca",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/3-formas-efectivas-de-perder-el-control-de-tu-marca"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-roi-segun-la-curva-de-adopcion-de-los-medios-sociales",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-roi-segun-la-curva-de-adopcion-de-los-medios-sociales"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-sobre-las-apps-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-sobre-las-apps-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/guia-de-escaneo-movil-para-marketing-y-publicidad-del-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/guia-de-escaneo-movil-para-marketing-y-publicidad-del-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-tendencias-digitales-en-los-proximos-5-anos-en-el-inspirationday-de-womenalia",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-tendencias-digitales-en-los-proximos-5-anos-en-el-inspirationday-de-womenalia"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-mobile-life-de-tns",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-mobile-life-de-tns"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-poder-del-me-gusta-2",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-poder-del-me-gusta-2"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/customer-experience-la-unica-forma-de-diferenciarnos-flor-esteban-en-hoy-es-marketing",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/customer-experience-la-unica-forma-de-diferenciarnos-flor-esteban-en-hoy-es-marketing"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-economia-del-muchas-gracias-gary-vaynerchuk",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-economia-del-muchas-gracias-gary-vaynerchuk"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-la-tecnologia-cambiara-nuestra-vida-en-los-proximos-10-anos",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-la-tecnologia-cambiara-nuestra-vida-en-los-proximos-10-anos"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-uso-de-twitter-en-espana-2012",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-uso-de-twitter-en-espana-2012"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/tendencias-del-consumidor-digital-en-la-compra-y-consumo-de-viajes",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/tendencias-del-consumidor-digital-en-la-compra-y-consumo-de-viajes"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/observatorio-de-compra-online-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/observatorio-de-compra-online-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-la-tecnologia-esta-cambiando-al-consumidor-maria-garana-presidenta-ms",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-la-tecnologia-esta-cambiando-al-consumidor-maria-garana-presidenta-ms"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/habitos-y-usos-de-webs-de-compra-flash-sales-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/habitos-y-usos-de-webs-de-compra-flash-sales-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/radiografia-de-la-distribucion-espanola-y-su-comprador",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/radiografia-de-la-distribucion-espanola-y-su-comprador"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/marketing-de-atraccion-2-0-ebook",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/marketing-de-atraccion-2-0-ebook"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/observatorio-de-redes-sociales-en-espana-2012",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/observatorio-de-redes-sociales-en-espana-2012"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-batalla-de-las-nuevas-redes-sociales-google-plus-vs-pinterest",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-batalla-de-las-nuevas-redes-sociales-google-plus-vs-pinterest"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/5-lecturas-recomendadas-sobre-social-media",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/5-lecturas-recomendadas-sobre-social-media"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-futuro-de-los-negocios-es-compartir-lisa-gansky",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-futuro-de-los-negocios-es-compartir-lisa-gansky"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-integrar-solomo-en-nuestras-estrategias-de-marketing-joost-van-nispen",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-integrar-solomo-en-nuestras-estrategias-de-marketing-joost-van-nispen"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/presencia-del-e-commerce-entre-las-pymes-espanolas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/presencia-del-e-commerce-entre-las-pymes-espanolas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-sobre-los-nuevos-consumidores-sociales-en-europa",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-sobre-los-nuevos-consumidores-sociales-en-europa"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/the-end-of-business-as-usual-brian-solis",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/the-end-of-business-as-usual-brian-solis"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/manual-de-google-analytics",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/manual-de-google-analytics"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/razones-por-las-que-un-video-se-convierte-en-viral",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/razones-por-las-que-un-video-se-convierte-en-viral"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/sencilla-metodologia-para-utilizar-los-medios-sociales-como-parte-de-la-estrategia-de-marketing-online",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/sencilla-metodologia-para-utilizar-los-medios-sociales-como-parte-de-la-estrategia-de-marketing-online"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-mundial-sobre-el-uso-de-los-smartphones",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-mundial-sobre-el-uso-de-los-smartphones"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/los-elementos-clave-del-community-management",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/los-elementos-clave-del-community-management"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/claves-para-saber-crecer-en-gran-consumo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/claves-para-saber-crecer-en-gran-consumo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-comercio-electronico-2012",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-comercio-electronico-2012"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/ior-las-relaciones-como-moneda-de-rentabilidad",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/ior-las-relaciones-como-moneda-de-rentabilidad"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/pinterest-y-su-contribucion-a-la-evolucion-de-la-web-social",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/pinterest-y-su-contribucion-a-la-evolucion-de-la-web-social"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-oportunidades-favorecen-a-la-mentes-conectadas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-oportunidades-favorecen-a-la-mentes-conectadas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/solo-1-de-cada-10-responsables-de-seleccion-no-utiliza-las-redes-sociales-en-los-procesos-de-reclutamiento",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/solo-1-de-cada-10-responsables-de-seleccion-no-utiliza-las-redes-sociales-en-los-procesos-de-reclutamiento"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/digital-life-retrato-del-consumidor-digital-mundial",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/digital-life-retrato-del-consumidor-digital-mundial"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/63-estudios-e-informes-sobre-tendencias-de-consumo-marketing-y-social-media-de-2011",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/63-estudios-e-informes-sobre-tendencias-de-consumo-marketing-y-social-media-de-2011"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/31-libros-guias-y-manuales-gratuitos",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/31-libros-guias-y-manuales-gratuitos"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/35-charlas-imperdibles",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/35-charlas-imperdibles"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/lecturas-recomendadas-sobre-marketing-social-media-y-motivacion",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/lecturas-recomendadas-sobre-marketing-social-media-y-motivacion"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-sobre-el-uso-de-linkedin-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-sobre-el-uso-de-linkedin-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-sobre-el-conocimiento-y-uso-de-las-redes-sociales-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-sobre-el-conocimiento-y-uso-de-las-redes-sociales-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/cambia-el-chip-como-afrontar-los-cambios-que-parecen-imposibles",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/cambia-el-chip-como-afrontar-los-cambios-que-parecen-imposibles"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-tabletas-comen-terreno-al-consumo-de-television-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-tabletas-comen-terreno-al-consumo-de-television-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/3-de-cada-4-internautas-espanoles-utiliza-al-menos-una-red-social-informe-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/3-de-cada-4-internautas-espanoles-utiliza-al-menos-una-red-social-informe-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/que-ha-hecho-starbucks-para-liderar-los-medios-sociales-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/que-ha-hecho-starbucks-para-liderar-los-medios-sociales-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/nunca-hemos-vivido-en-una-epoca-en-la-que-hacer-lo-correcto-fuera-tan-rentable",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/nunca-hemos-vivido-en-una-epoca-en-la-que-hacer-lo-correcto-fuera-tan-rentable"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/de-la-web-2-0-a-la-inteligencia-colectiva-aumentada-tim-oreilly-en-ficod",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/de-la-web-2-0-a-la-inteligencia-colectiva-aumentada-tim-oreilly-en-ficod"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-futuro-de-la-innovacion-y-la-comunicacion-la-realidad-aumentada",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-futuro-de-la-innovacion-y-la-comunicacion-la-realidad-aumentada"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/que-viene-despues-de-la-web-2-0",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/que-viene-despues-de-la-web-2-0"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-cambiara-el-futuro-del-marketing-shytech-outernet-gamification",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-cambiara-el-futuro-del-marketing-shytech-outernet-gamification"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/6-de-cada-10-pymes-espanolas-que-aun-no-utilizan-redes-sociales-piensan-hacerlo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/6-de-cada-10-pymes-espanolas-que-aun-no-utilizan-redes-sociales-piensan-hacerlo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-search-principal-fuente-de-influencia-en-la-web-el-contenido-el-ingrediente-esencial",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-search-principal-fuente-de-influencia-en-la-web-el-contenido-el-ingrediente-esencial"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/por-que-el-marketing-de-contenidos-es-el-rey-para-las-empresas-b2b",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/por-que-el-marketing-de-contenidos-es-el-rey-para-las-empresas-b2b"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/que-cosas-antiguas-podrian-volver-a-ser-novedad",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/que-cosas-antiguas-podrian-volver-a-ser-novedad"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estar-por-estar-es-tonteria",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estar-por-estar-es-tonteria"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/los-internautas-espanoles-los-que-mas-tiempo-pasan-en-redes-sociales",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/los-internautas-espanoles-los-que-mas-tiempo-pasan-en-redes-sociales"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-futuro-del-e-commerce",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-futuro-del-e-commerce"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/podriamos-ser-mas-felices-con-menos-cosas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/podriamos-ser-mas-felices-con-menos-cosas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/perfil-habitos-e-inquietudes-del-videojugador-espanol",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/perfil-habitos-e-inquietudes-del-videojugador-espanol"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-arte-de-cautivar-como-se-cambian-los-corazones-las-mentes-y-las-acciones",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-arte-de-cautivar-como-se-cambian-los-corazones-las-mentes-y-las-acciones"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/tendencias-y-comportamientos-de-los-usuarios-de-moviles-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/tendencias-y-comportamientos-de-los-usuarios-de-moviles-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-forrester-sobre-el-estado-del-online-retail-en-europa",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-forrester-sobre-el-estado-del-online-retail-en-europa"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/televidente-2-0-evolucion-del-consumo-de-contenidos-audiovisuales",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/televidente-2-0-evolucion-del-consumo-de-contenidos-audiovisuales"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-magia-de-la-verdad-y-la-mentira-y-los-ipods-en-tedxmadrid",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-magia-de-la-verdad-y-la-mentira-y-los-ipods-en-tedxmadrid"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/percibir-la-realidad-desde-una-perspectiva-interesada-otra-debilidad-humana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/percibir-la-realidad-desde-una-perspectiva-interesada-otra-debilidad-humana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-ultimo-social-media-report-de-nielsen",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-ultimo-social-media-report-de-nielsen"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-sobre-video-marketing-y-publicidad-en-video-online-del-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-sobre-video-marketing-y-publicidad-en-video-online-del-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-sobre-el-comercio-electronico-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-sobre-el-comercio-electronico-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/reputacion-online-para-todos-ebook",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/reputacion-online-para-todos-ebook"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-internet-de-las-cosas-infografia",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-internet-de-las-cosas-infografia"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-arte-del-engagement-segun-brian-solis",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-arte-del-engagement-segun-brian-solis"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/ted-talks-reinventando-el-marketing-rohit-bhargava",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/ted-talks-reinventando-el-marketing-rohit-bhargava"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-zen-del-social-media-marketing",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-zen-del-social-media-marketing"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/razones-por-las-que-la-gente-sigue-a-una-marca-infografia",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/razones-por-las-que-la-gente-sigue-a-una-marca-infografia"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-revolucion-del-pago-movil-infografia",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-revolucion-del-pago-movil-infografia"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/libro-blanco-del-digital-signage-del-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/libro-blanco-del-digital-signage-del-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/hipersociedad-optimizacion-de-nuestros-mensajes-en-los-social-media-congresodesm",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/hipersociedad-optimizacion-de-nuestros-mensajes-en-los-social-media-congresodesm"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/guia-para-la-comercializacion-de-medios-online-en-espana-del-iab",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/guia-para-la-comercializacion-de-medios-online-en-espana-del-iab"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-malla-el-futuro-de-los-negocios-es-compartir",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-malla-el-futuro-de-los-negocios-es-compartir"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/es-internet-un-canal-mas-towhisper",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/es-internet-un-canal-mas-towhisper"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/observatorio-del-mercado-laboral-de-los-profesionales-del-marketing",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/observatorio-del-mercado-laboral-de-los-profesionales-del-marketing"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/tedxesade-emprender-es-una-actitud",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/tedxesade-emprender-es-una-actitud"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/perspectivas-del-consumo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/perspectivas-del-consumo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/primeros-pasos-de-las-marcas-en-social-media-tctalks",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/primeros-pasos-de-las-marcas-en-social-media-tctalks"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/horizon-report-2011-tendencias-tecnologicas-y-educativas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/horizon-report-2011-tendencias-tecnologicas-y-educativas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-presente-es-digital-el-futuro-es-movil",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-presente-es-digital-el-futuro-es-movil"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-futuro-de-los-blogs-como-soporte-publicitario-infografia",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-futuro-de-los-blogs-como-soporte-publicitario-infografia"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/mi-resumen-sobre-hoy-es-marketing-2011-barcelona",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/mi-resumen-sobre-hoy-es-marketing-2011-barcelona"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-que-quiere-cambiar-siempre-encuentra-una-razon-y-el-que-no-siempre-tiene-una-excusa",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-que-quiere-cambiar-siempre-encuentra-una-razon-y-el-que-no-siempre-tiene-una-excusa"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/daniel-pink-invitado-virtual-en-tedxmoncloa",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/daniel-pink-invitado-virtual-en-tedxmoncloa"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-historia-es-la-herramienta-de-comunicacion-mas-potente-internet-es-tuyo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-historia-es-la-herramienta-de-comunicacion-mas-potente-internet-es-tuyo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/recomendaciones-para-despejar-el-humo-en-social-media-internet-es-tuyo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/recomendaciones-para-despejar-el-humo-en-social-media-internet-es-tuyo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/10-cosas-que-estan-cambiando-en-internet-internet-es-tuyo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/10-cosas-que-estan-cambiando-en-internet-internet-es-tuyo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-parte-positiva-de-nuestra-irracionalidad",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-parte-positiva-de-nuestra-irracionalidad"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/los-medios-sociales-y-las-mujeres-van-a-ayudar-a-eliminar-los-estereotipos-de-genero",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/los-medios-sociales-y-las-mujeres-van-a-ayudar-a-eliminar-los-estereotipos-de-genero"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/somos-supersociales-y-cotillas-por-naturaleza",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/somos-supersociales-y-cotillas-por-naturaleza"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-busquedas-personalizadas-podrian-estar-limitando-nuestra-vision-del-mundo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-busquedas-personalizadas-podrian-estar-limitando-nuestra-vision-del-mundo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-europeo-sobre-habitos-actitudes-y-percepcion-del-medio-exterior",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-europeo-sobre-habitos-actitudes-y-percepcion-del-medio-exterior"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/cognitive-surplus-el-valor-de-la-generosidad-y-la-creatividad-en-un-mundo-conectado-por-clay-shirky",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/cognitive-surplus-el-valor-de-la-generosidad-y-la-creatividad-en-un-mundo-conectado-por-clay-shirky"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-influencia-de-las-marcas-en-la-sociedad-digital",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-influencia-de-las-marcas-en-la-sociedad-digital"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-sobre-el-uso-de-facebook-por-parte-de-las-empresas-espanolas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-sobre-el-uso-de-facebook-por-parte-de-las-empresas-espanolas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/seminario-hsm-sobre-estrategias-en-redes-sociales",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/seminario-hsm-sobre-estrategias-en-redes-sociales"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-e-commerce-en-el-mundo-como-gastamos-el-dinero-infografia",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-e-commerce-en-el-mundo-como-gastamos-el-dinero-infografia"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-redes-sociales-logran-lo-que-una-persona-no-puede-hacer-en-solitario",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-redes-sociales-logran-lo-que-una-persona-no-puede-hacer-en-solitario"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/nueva-jornada-heroes-del-social-media",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/nueva-jornada-heroes-del-social-media"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/realidad-aumentada-la-convergencia-entre-lo-real-y-lo-virtual",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/realidad-aumentada-la-convergencia-entre-lo-real-y-lo-virtual"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/tendencias-digitales-y-sociales-segun-loic-lemeur",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/tendencias-digitales-y-sociales-segun-loic-lemeur"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/foursquare-esta-creciendo-mas-rapido-que-twitter-y-facebook-en-el-mismo-tiempo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/foursquare-esta-creciendo-mas-rapido-que-twitter-y-facebook-en-el-mismo-tiempo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/informe-del-iab-sobre-la-situacion-actual-del-mobile-internet-en-europa",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/informe-del-iab-sobre-la-situacion-actual-del-mobile-internet-en-europa"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-sacar-provecho-a-facebook-para-tu-negocio-en-omexpo-2011",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-sacar-provecho-a-facebook-para-tu-negocio-en-omexpo-2011"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/menos-palabras-y-mas-hechos-joost-van-nispen-en-omexpo-2011",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/menos-palabras-y-mas-hechos-joost-van-nispen-en-omexpo-2011"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-impacto-de-las-redes-sociales-en-las-marcas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-impacto-de-las-redes-sociales-en-las-marcas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/radiografia-del-perfil-de-los-internautas-espanoles",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/radiografia-del-perfil-de-los-internautas-espanoles"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/5-megatendencias-para-2011-que-cambiaran-nuestra-vida",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/5-megatendencias-para-2011-que-cambiaran-nuestra-vida"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/las-nuevas-tendencias-en-movilidad",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/las-nuevas-tendencias-en-movilidad"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-sobre-la-juventud-y-la-telefonia-movil-en-el-mundo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-sobre-la-juventud-y-la-telefonia-movil-en-el-mundo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/reputacion-online-analisis-y-gestion-por-miguel-del-fresno",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/reputacion-online-analisis-y-gestion-por-miguel-del-fresno"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-consumo-colaborativo-tendencia-mundial-o-simple-moda-pasajera",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-consumo-colaborativo-tendencia-mundial-o-simple-moda-pasajera"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/los-abuelos-tambien-compran-por-internet",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/los-abuelos-tambien-compran-por-internet"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/tendencias-y-usos-de-las-redes-sociales-en-la-pyme-espanola",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/tendencias-y-usos-de-las-redes-sociales-en-la-pyme-espanola"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-consumo-colaborativo-reinventa-no-solo-lo-que-consumimos-sino-la-forma-en-que-consumimos",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-consumo-colaborativo-reinventa-no-solo-lo-que-consumimos-sino-la-forma-en-que-consumimos"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-enamorar-a-tu-audiencia-usando-los-medios-sociales-el-arte-del-engagement",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-enamorar-a-tu-audiencia-usando-los-medios-sociales-el-arte-del-engagement"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/estudio-sobre-el-uso-de-aplicaciones-moviles-en-espana",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/estudio-sobre-el-uso-de-aplicaciones-moviles-en-espana"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-efecto-libelula-como-utilizar-los-medios-sociales-para-provocar-cambio-social",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-efecto-libelula-como-utilizar-los-medios-sociales-para-provocar-cambio-social"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/heroes-del-social-media-gente-corriente-que-hace-cosas-extraordinarias",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/heroes-del-social-media-gente-corriente-que-hace-cosas-extraordinarias"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/seducir-al-consumidor-mediante-el-neuromarketing",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/seducir-al-consumidor-mediante-el-neuromarketing"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-futuro-del-mobile-tagging-codigos-qr-de-barras-y-microsoft-tags",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-futuro-del-mobile-tagging-codigos-qr-de-barras-y-microsoft-tags"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/44-libros-guias-y-manuales-gratuitos-sobre-marketing-y-medios-sociales",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/44-libros-guias-y-manuales-gratuitos-sobre-marketing-y-medios-sociales"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/69-estudios-e-informes-de-2010-sobre-tendencias-de-consumo-y-marketing",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/69-estudios-e-informes-de-2010-sobre-tendencias-de-consumo-y-marketing"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/lecturas-recomendadas",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/lecturas-recomendadas"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/consumo-luego-existo",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/consumo-luego-existo"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/la-sorprendente-verdad-sobre-que-nos-motiva",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/la-sorprendente-verdad-sobre-que-nos-motiva"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/made-to-stick-o-como-hacer-que-una-idea-tenga-exito",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/made-to-stick-o-como-hacer-que-una-idea-tenga-exito"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/sacale-partido-a-internet-de-rene-de-jong",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/sacale-partido-a-internet-de-rene-de-jong"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/predeciblemente-irracionales-dan-ariely",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/predeciblemente-irracionales-dan-ariely"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/como-los-medios-sociales-pueden-hacer-historia-por-clay-shirky",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/como-los-medios-sociales-pueden-hacer-historia-por-clay-shirky"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/historico/el-mundo-groundswell-como-aprovechar-los-movimientos-sociales-espontaneos-de-la-red",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/historico/el-mundo-groundswell-como-aprovechar-los-movimientos-sociales-espontaneos-de-la-red"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://automatizza.es/blog/crm-conectado-seguimiento-comercial",
+      "status": 200,
+      "lang": "es",
+      "canonical": [
+        "https://automatizza.es/blog/crm-conectado-seguimiento-comercial"
+      ],
+      "alternates": {},
+      "robots": [
+        "index, follow"
+      ],
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    }
+  ]
+}
