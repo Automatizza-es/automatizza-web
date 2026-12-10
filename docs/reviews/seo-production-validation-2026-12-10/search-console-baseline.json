@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-10",
+  "property": "sc-domain:automatizza.es",
+  "search_type": "Web",
+  "countries": "all",
+  "devices": "all",
+  "last_available_day": "2026-12-07",
+  "site_3m": {
+    "start": "2026-10-20",
+    "end": "2026-12-07",
+    "clicks": 26,
+    "impressions": 484,
+    "ctr_percent": 5.4,
+    "position": 61.1
+  },
+  "site_28d": {
+    "start": "2026-11-10",
+    "end": "2026-12-07",
+    "clicks": 7,
+    "impressions": 395,
+    "ctr_percent": 1.8,
+    "position": 66.2
+  },
+  "exact_brand_3m": {
+    "query": "automatizza",
+    "clicks": 7,
+    "impressions": 30,
+    "ctr_percent": 23.3,
+    "position": 13.6
+  },
+  "exact_brand_28d": {
+    "query": "automatizza",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr_percent": 0,
+    "position": 25.5
+  },
+  "sitemap": {
+    "state": "Correcto",
+    "last_read": "2026-12-05",
+    "discovered": 201,
+    "live_urls": 202
+  },
+  "requests_confirmed": [
+    {
+      "path": "/",
+      "live_test_time_cet": "11:28",
+      "live_test": "available and indexable",
+      "request": "confirmed"
+    },
+    {
+      "path": "/castelldefels",
+      "live_test_time_cet": "11:31",
+      "live_test": "available and indexable",
+      "request": "confirmed"
+    },
+    {
+      "path": "/servicios/software-a-medida",
+      "live_test_time_cet": "11:33",
+      "live_test": "available and indexable",
+      "request": "confirmed"
+    },
+    {
+      "path": "/servicios/automatizacion-de-procesos",
+      "live_test_time_cet": "11:37",
+      "live_test": "available and indexable",
+      "request": "confirmed"
+    },
+    {
+      "path": "/servicios/inteligencia-artificial-para-empresas",
+      "live_test_time_cet": "11:39",
+      "live_test": "available and indexable",
+      "request": "confirmed"
+    }
+  ]
+}

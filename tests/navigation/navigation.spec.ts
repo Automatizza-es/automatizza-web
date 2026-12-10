@@ -48,9 +48,21 @@ async function rendered(page: Page, path: string, heading: string) {
 }
 const homeHeading = "La tecnología debería adaptarse a ti. No al revés.";
 
+async function rejectOptionalCookies(page: Page) {
+  // Production has real consent UI; isolated builds deliberately disable GA.
+  // Exercise the visitor's choice through the UI, never seed storage or force
+  // clicks through an overlay. Acceptance/withdrawal have separate regressions.
+  if (new URL(page.url()).hostname !== "automatizza.es") return;
+  const banner = page.getByRole("complementary", { name: "Preferencias de cookies" });
+  await expect(banner).toBeVisible();
+  await banner.getByRole("button", { name: "Rechazar cookies", exact: true }).click();
+  await expect(banner).not.toBeVisible();
+}
+
 for (const [path, heading] of [...services, ...projects]) {
   test(`direct access and reload: ${path}`, async ({ page }) => {
     await page.goto(path);
+    await rejectOptionalCookies(page);
     await rendered(page, path, heading);
     await page.reload();
     await rendered(page, path, heading);
@@ -59,6 +71,7 @@ for (const [path, heading] of [...services, ...projects]) {
 for (const [path, heading] of services) {
   test(`homepage → service → back → forward: ${path}`, async ({ page }) => {
     await page.goto("/");
+    await rejectOptionalCookies(page);
     await rendered(page, "/", homeHeading);
     // This existing services list exists on main as well as the SEO branch.
     await page.locator(`main a[href="${path}"]`).first().click();
@@ -71,6 +84,7 @@ for (const [path, heading] of services) {
 }
 test("project navigation commits the corresponding content", async ({ page }) => {
   await page.goto(projects[0][0]);
+  await rejectOptionalCookies(page);
   await rendered(page, ...projects[0]);
   for (const [path, heading] of projects.slice(1)) {
     await page.locator(`main a[href="${path}"]`).click();
@@ -97,6 +111,7 @@ test("an in-flight RSC transition is awaited until the service is visible", asyn
   });
   try {
     await page.goto("/");
+    await rejectOptionalCookies(page);
     await rendered(page, "/", homeHeading);
     await page.locator(`main a[href="${path}"]`).first().click();
     await pending;
@@ -111,6 +126,7 @@ test("an in-flight RSC transition is awaited until the service is visible", asyn
 });
 test("language selection renders all four homepages", async ({ page }) => {
   await page.goto("/");
+  await rejectOptionalCookies(page);
   await rendered(page, "/", homeHeading);
   const languages = [
     ["English", "/en", "en", /technology/i],
@@ -130,6 +146,7 @@ test("language selection renders all four homepages", async ({ page }) => {
 test("mobile menu opens, navigates and closes", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile viewport only");
   await page.goto(services[1][0]);
+  await rejectOptionalCookies(page);
   await rendered(page, ...services[1]);
   const menu = page.locator("details.mobile-navigation");
   await menu.locator("summary").click();
