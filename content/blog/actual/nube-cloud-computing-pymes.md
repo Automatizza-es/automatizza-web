@@ -17,7 +17,7 @@ origen:
 draft: true
 published: false
 publishedAt: null
-scheduledAt: null
+scheduledAt: "2027-01-26"
 updatedAt: null
 kind: actual
 image: 835c9c9668d387ae3fe2.webp

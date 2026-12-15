@@ -3,7 +3,7 @@ titulo: 'Resolver los problemas antes de que ocurran: automatización preventiva
 slug: automatizacion-preventiva-empresas
 meta_title: Automatización preventiva para empresas | Automatizza
 meta_description: Por qué las empresas viven apagando fuegos y cómo los avisos automáticos, los controles y el mantenimiento basado en datos ayudan a anticiparse a los problemas.
-estado: versión final revisada, pendiente de maquetación y publicación
+estado: publicado
 fecha_preparacion: 2026-11-22
 fecha_publicacion: la fecha real de publicación en Automatizza
 orden_publicacion: 2
@@ -14,9 +14,9 @@ origen:
   titulo: 'Upstream: Cómo resolver problemas antes de que ocurran'
   fecha: 2020-05-10
   autora: María José López
-draft: true
-published: false
-publishedAt: null
+draft: false
+published: true
+publishedAt: "2026-12-15"
 scheduledAt: null
 updatedAt: null
 kind: actual

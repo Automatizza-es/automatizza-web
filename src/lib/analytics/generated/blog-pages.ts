@@ -164,5 +164,6 @@ export const blogPageTitles: Record<string, string> = {
   "/blog/historico/predeciblemente-irracionales-dan-ariely": "Predeciblemente irracionales, Dan Ariely | Archivo histórico de Automatizza",
   "/blog/historico/como-los-medios-sociales-pueden-hacer-historia-por-clay-shirky": "Cómo los medios sociales pueden hacer historia, por Clay Shirky | Archivo histórico de Automatizza",
   "/blog/historico/el-mundo-groundswell-como-aprovechar-los-movimientos-sociales-espontaneos-de-la-red": "El mundo Groundswell: Cómo aprovechar los movimientos sociales espontáneos de la red | Archivo histórico de Automatizza",
-  "/blog/crm-conectado-seguimiento-comercial": "CRM conectado y seguimiento comercial | Automatizza"
+  "/blog/crm-conectado-seguimiento-comercial": "CRM conectado y seguimiento comercial | Automatizza",
+  "/blog/automatizacion-preventiva-empresas": "Automatización preventiva para empresas | Automatizza"
 };

@@ -2,9 +2,28 @@
 
 ## Estado de esta entrega
 
-Lanzamiento autorizado el 24 de noviembre de 2026 desde la rama `codex/blog-editorial`: «CRM conectado» es el único artículo marcado como publicado, con fecha 2026-11-24. Los otros cinco actuales siguen en borrador. El 25 de noviembre de 2026 se autoriza publicar los trece históricos conservando fechas originales, autoría y notas; las redirecciones de mjlopezz.com se gestionarán por separado con Claude Code. No hay tareas programadas, base de datos ni CMS.
+Lanzamiento autorizado el 24 de noviembre de 2026 desde la rama `codex/blog-editorial`: «CRM conectado» fue el único artículo marcado como publicado en ese lanzamiento, con fecha 2026-11-24. Los otros cinco actuales quedaron en borrador. El 25 de noviembre de 2026 se autoriza publicar los trece históricos conservando fechas originales, autoría y notas; las redirecciones de mjlopezz.com se gestionarán por separado con Claude Code. No se incorporó entonces ningún programador, base de datos ni CMS. El calendario vigente se describe a continuación.
 
 El proyecto sigue usando Next.js, su cabecera, pie, tipografías, consentimiento y mecanismos SEO. El blog está en español; no se inventan traducciones ni equivalentes hreflang. Las URL definitivas no llevan barra final, igual que el resto de la web; la variante con barra se normaliza automáticamente.
+
+## Publicación quincenal autorizada el 15-12-2026
+
+Eva autoriza publicar hoy «Automatización preventiva» y publicar automáticamente los cuatro artículos actuales restantes cada dos semanas. El artículo de hoy se prepara con fecha 2026-12-15; los cuatro siguientes conservan estado de borrador hasta su ejecución.
+
+La automatización activa de Codex **Publicar blog de Automatizza** (`publicar-blog-de-automatizza`) se ejecuta los martes alternos a las 09:00, hora de Europe/Madrid, para el calendario siguiente. Necesita este ordenador encendido y Codex disponible; no es un cron alojado en Vercel. Si se retrasa, publica como máximo un artículo vencido por ejecución, con la fecha real del despliegue. Comprueba primero lo ya publicado para evitar duplicados.
+
+| Artículo | Fecha prevista |
+|---|---|
+| CRM conectado | Publicado el 24-11-2026 |
+| Automatización preventiva | Publicación autorizada el 15-12-2026 |
+| Datos y cuadros de mando | 29-12-2026 |
+| Aplicaciones web progresivas | 12-01-2027 |
+| Nube para pymes | 26-01-2027 |
+| Analítica web cualitativa | 09-02-2027 |
+
+La autorización incluye revisar fuentes y enlaces, ejecutar las comprobaciones, crear una PR, fusionarla mediante merge normal y verificar el despliegue en producción. No requiere otra aprobación rutinaria para estos cuatro artículos. No autoriza nuevos textos ni publicaciones históricas. Al agotar la cola, la automatización avisa y se pausa.
+
+Antes de la publicación de nube hay que revisar las referencias a los cargos por cambio de proveedor después del 12-01-2027; antes de analítica, las condiciones de consentimiento de las herramientas citadas. Si falla el acceso o el despliegue, se comunica la incidencia sin marcar el artículo como publicado en producción.
 
 ## Dónde editar
 
@@ -70,14 +89,14 @@ updatedAt: null
 
 `draft` y `published` deben ser opuestos. Solo aparece un artículo con `draft: false`, `published: true` y `publishedAt` válida, no futura. `publishedAt` es la fecha real de publicación en Automatizza; nunca se toma la fecha de preparación ni la del original para un artículo actual.
 
-`scheduledAt` es exclusivamente una anotación editorial. No se consulta para publicar, no hay cron y no existe publicación automática. Puede indicarse una fecha prevista:
+`scheduledAt` guarda la fecha editorial prevista. La web no lo usa como disparador ni expone borradores: la automatización de Codex descrita arriba revisa el calendario y ejecuta la publicación y el despliegue. Puede indicarse una fecha prevista:
 
 ```sh
 npm run blog -- schedule crm-conectado-seguimiento-comercial 2026-12-01
 npm run blog -- schedule crm-conectado-seguimiento-comercial clear
 ```
 
-El ejemplo no implica aprobar esa fecha. La entrega deja todas las fechas previstas en `null`.
+El ejemplo no implica aprobar esa fecha. Los cuatro borradores actuales tienen las fechas autorizadas en el calendario vigente.
 
 ## Revisar antes de publicar
 
@@ -110,7 +129,7 @@ El comando cambia únicamente ese Markdown a publicado y fija la fecha del día 
 4. Revisar la preview resultante y comprobar título, canonical, fecha, imagen social, enlaces y sitemap de la compilación de producción.
 5. Hacer merge/desplegar únicamente con autorización. Comprobar después la URL pública y el sitemap.
 
-Orden aprobado y separación inicial propuesta, contada desde la primera publicación que se autorice:
+Orden y separación propuestos originalmente (referencia histórica; las fechas vigentes figuran arriba):
 
 | Orden | Artículo | Intervalo orientativo |
 |---|---|---|
@@ -121,7 +140,7 @@ Orden aprobado y separación inicial propuesta, contada desde la primera publica
 | 5 | Nube para pymes | +56 días |
 | 6 | Analítica web cualitativa | +70 días |
 
-Este calendario no está activado. Cada publicación requiere su revisión y despliegue individual.
+Desde el 15-12-2026, la automatización de Codex realiza la revisión y el despliegue individual siguiendo las fechas del calendario vigente.
 
 ## Actualizar o retirar
 
