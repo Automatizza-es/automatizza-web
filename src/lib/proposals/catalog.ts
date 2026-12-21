@@ -22,7 +22,7 @@ export const essential: Feature[] = [
     title: "Facturación y VeriFactu",
     description: "Crea y envía tus facturas directamente desde Conta.",
     details: ["Numeración y series de facturación.", "Emisión y envío de facturas.", "Facturas rectificativas y recurrentes.", "Adaptación a VERI*FACTU incluida."],
-    note: "La modalidad de facturación y el inicio de la remisión de registros a Hacienda se acordarán con cada empresa y su asesoría, conforme a la normativa vigente.",
+    note: "El plazo legal de adaptación se ha ampliado hasta octubre de 2028. Conta estará preparado para activar VERI*FACTU y enviar los registros a Hacienda cuando lo decidáis.",
     status: "planned",
   },
   {
