@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
       // domain remains indexable; previews (including custom hosts) never are.
       ...(isProductionDeployment() ? { has: [{ type: "host" as const, value: "(?!automatizza\\.es$).*" }] } : {}),
       headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }, {
+      source: "/propuestas/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }, { key: "Cache-Control", value: "private, no-store" }, { key: "Referrer-Policy", value: "no-referrer" }],
     }];
   },
   async redirects() {
