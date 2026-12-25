@@ -2,7 +2,8 @@ import { createHmac, randomBytes } from "node:crypto";
 import { isIP } from "node:net";
 
 import { isPrivacyPolicyReady, privacyPolicy } from "../../content/privacy";
-import { isEmail, validateContact } from "./validation";
+import { DIAGNOSTIC_ORIGIN } from "../campaign";
+import { isEmail, validateContact, validateDiagnostic } from "./validation";
 
 type Environment = Record<string, string | undefined>;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -122,7 +123,8 @@ export function createContactHandler(dependencies: Dependencies = {}) {
     if (!body || typeof body !== "object" || Array.isArray(body)) return json(400, { error: "Revisa los datos del formulario." });
     const data = body as Record<string, unknown>;
     if (typeof data.companyWebsite !== "string" || data.companyWebsite.trim()) return json(400, { error: "No se ha podido validar la solicitud." });
-    const validation = validateContact(data, config.testMode);
+    const diagnostic = data.origen === DIAGNOSTIC_ORIGIN ? validateDiagnostic(data, config.testMode) : undefined;
+    const validation = diagnostic ?? validateContact(data, config.testMode);
     if (!validation.value) return json(400, { error: "Revisa los campos indicados.", errors: validation.errors });
     if (typeof data.submissionId !== "string" || !uuid.test(data.submissionId) || data.policyVersion !== privacyPolicy.version) return json(400, { error: "Actualiza la página antes de volver a enviar el mensaje." });
     const emailWait = consume(`email:${hash(validation.value.email.toLowerCase())}`, 3, time);
@@ -137,13 +139,20 @@ export function createContactHandler(dependencies: Dependencies = {}) {
       if (domain.id !== config.domainId || domain.name?.toLowerCase() !== config.from.split("@")[1].toLowerCase() || domain.status !== "verified" || domain.capabilities?.sending !== "enabled") return json(503, { error: "No podemos enviar tu mensaje ahora. Inténtalo de nuevo más tarde." });
 
       const { name, email, service, message } = validation.value;
+      const campaign = diagnostic?.value;
+      const campaignDetails = campaign ? [
+        `Origen: ${campaign.origen}`,
+        `Portada: ${campaign.portada}`,
+        ...(campaign.company ? [`Empresa: ${campaign.company}`] : []),
+        ...["utm_source", "utm_medium", "utm_campaign"].flatMap(key => key in campaign ? [`${key}: ${campaign[key as keyof typeof campaign]}`] : []),
+      ] : [];
       const response = await providerFetch("https://api.resend.com/emails", {
         method: "POST", cache: "no-store", signal: AbortSignal.timeout(10000),
         headers: { Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json", "Idempotency-Key": `contact/${data.submissionId}` },
         body: JSON.stringify({
           from: `Automatizza <${config.from}>`, to: [config.to], reply_to: email,
-          subject: `${config.testMode ? "[PRUEBA LOCAL] " : ""}Nueva consulta web${service ? ` · ${service}` : ""}`,
-          text: [config.testMode ? "Prueba técnica del formulario de Automatizza · Datos ficticios" : "Nueva solicitud desde el formulario de Automatizza", "", `Nombre: ${name}`, `Email: ${email}`, ...(service ? [`Área: ${service}`] : []), "", "Mensaje:", message, "", config.testMode ? "Prueba con datos ficticios confirmada. La política sigue pendiente; no se registra consentimiento real." : "Privacidad: aceptada expresamente", `Versión de la política: ${privacyPolicy.version}`].join("\n"),
+          subject: `${config.testMode ? "[PRUEBA LOCAL] " : ""}${campaign ? "Nueva solicitud · Diagnóstico de automatización 2027" : `Nueva consulta web${service ? ` · ${service}` : ""}`}`,
+          text: [config.testMode ? "Prueba técnica del formulario de Automatizza · Datos ficticios" : "Nueva solicitud desde el formulario de Automatizza", "", `Nombre: ${name}`, `Email: ${email}`, ...(service ? [`Área: ${service}`] : []), ...campaignDetails, "", "Mensaje:", message, "", config.testMode ? "Prueba con datos ficticios confirmada. La política sigue pendiente; no se registra consentimiento real." : "Privacidad: aceptada expresamente", `Versión de la política: ${privacyPolicy.version}`].join("\n"),
         }),
       });
       if (!response.ok) return json(502, { error: "No se ha podido enviar tu mensaje. Puedes volver a intentarlo o escribirnos por email." });

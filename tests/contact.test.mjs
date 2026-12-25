@@ -248,3 +248,30 @@ test("local-port exception never applies to production, Vercel or cross-site req
   }
   assert.equal(calls.length, 0);
 });
+
+test("the campaign shares the contact endpoint and forwards only validated attribution", async () => {
+  const { handler, calls } = setup();
+  const data = { ...base(), service: "", origen: "diagnostico-2027", portada: "teclado", company: "  Empresa ficticia  ", utm_source: "linkedin", utm_medium: "consulta@example.test", utm_campaign: "enero-2027" };
+  assert.equal((await handler(request({ ...data, companyWebsite: "bot" }))).status, 400);
+  assert.equal((await handler(request({ ...data, portada: "otra" }))).status, 400);
+  assert.equal((await handler(request({ ...data, company: "a".repeat(151) }))).status, 400);
+  assert.equal(calls.length, 0);
+  assert.equal((await handler(request(data))).status, 202);
+  const payload = JSON.parse(calls[1].init.body);
+  assert.match(payload.subject, /Diagnóstico de automatización 2027/);
+  for (const line of ["Origen: diagnostico-2027", "Portada: teclado", "Empresa: Empresa ficticia", "utm_source: linkedin", "utm_campaign: enero-2027"]) {
+    assert.ok(payload.text.split("\n").includes(line), line);
+  }
+  assert.doesNotMatch(payload.text, /utm_medium/);
+});
+
+test("the cover changes at midnight Madrid time and explicit previews win", async () => {
+  const { selectCover } = await compiled("lib/campaign.js");
+  const before = new Date("2027-01-08T22:59:59.999Z");
+  const after = new Date("2027-01-08T23:00:00.000Z");
+  assert.equal(selectCover(undefined, before), "luces");
+  assert.equal(selectCover(undefined, after), "teclado");
+  assert.equal(selectCover("luces", after), "luces");
+  assert.equal(selectCover("teclado", before), "teclado");
+  assert.equal(selectCover(["luces", "teclado"], after), "teclado");
+});

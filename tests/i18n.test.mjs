@@ -27,7 +27,7 @@ test("commercial identity and service links have real translations in every home
 test("published commercial routes resolve directly to their own language",()=>{
  const all=[];
  for(const id of indexableRoutes) for(const [locale,path] of Object.entries(equivalents(id))){assert.ok(path);all.push(path);assert.deepEqual(resolveRoute(path),{id,locale});}
- assert.equal(all.length,37);assert.equal(new Set(all).size,37);
+ assert.equal(all.length,38);assert.equal(new Set(all).size,38);
  assert.equal(equivalents("home").es,"/");assert.equal(languageInfo.pt.tag,"pt-PT");
  for(const path of ["/es","/en/contacto","/fr/contacto","/pt/contact","/en/services","/en/unknown","/fr/contact?email=private@example.test"])assert.equal(resolveRoute(path),null);
 });
@@ -154,4 +154,12 @@ test("calculator and home links retain all four languages",()=>{
  test("Castelldefels is Spanish-only, with no invented equivalents",()=>{
  assert.deepEqual(equivalents("castelldefels"),{es:"/castelldefels"});
  for(const locale of ["en","fr","pt"]){assert.equal(resolveRoute(`/${locale}/castelldefels`),null);assert.equal(localizeHref("/castelldefels",locale),"/castelldefels");}
+});
+
+test("January campaign routes have Spanish-only equivalents", () => {
+  for (const id of ["diagnostico", "factory-match"]) {
+    assert.deepEqual(equivalents(id), { es: `/${id}` });
+    assert.deepEqual(resolveRoute(`/${id}`), { id, locale: "es" });
+    for (const locale of ["en", "fr", "pt"]) assert.equal(resolveRoute(`/${locale}/${id}`), null);
+  }
 });

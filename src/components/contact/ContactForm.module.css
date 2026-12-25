@@ -25,3 +25,27 @@
 .feedback { min-height: 1.5em; margin: -.5rem 0 0; color: var(--color-inverse-muted); font-size: .8125rem; line-height: 1.6; }
 .feedback[role="alert"] { color: var(--color-error-inverse); }
 @media (max-width: 480px) { .row { grid-template-columns: 1fr; } .submit { justify-self: stretch; } }
+
+.campaign { gap: .95rem; }
+.campaign .row { gap: .95rem; }
+.campaign .field { gap: .35rem; }
+.campaign .field input, .campaign .field textarea {
+  border-radius: 6px;
+  border-color: #3d5970;
+  background: #102b40;
+}
+.campaign .field textarea { min-height: 100px; }
+.campaign .field textarea::placeholder { font-size: .875rem; font-style: normal; }
+.campaign .field [aria-invalid="true"] { border-color: var(--color-error-inverse); }
+.campaign .privacySummary { font-size: .75rem; }
+.campaign .submit {
+  gap: .5rem;
+  justify-self: start;
+  border-radius: 24px;
+  background: var(--brand-steel);
+  color: #001b2e;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+}
+.campaign .submit:hover:not(:disabled) { background: #6bb5d8; }
+.campaign .submit:disabled { background: #263f54; color: #e2ebf5; }
