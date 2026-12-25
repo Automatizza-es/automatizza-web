@@ -83,3 +83,14 @@
 /* The Silos photograph stays fixed; only its inset dashboard moves. */
 .section :global(.showcase-card-silos-spain .showcase-stage),
 .section :global(.showcase-card-silos-spain:hover .showcase-stage) { transform: none; transition: none; }
+
+.sector {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+}
+.sector h3 {
+  color: var(--projects-night);
+  font: 600 1.25rem/1.3 var(--font-display), sans-serif;
+}
+.sector p { margin-top: .4rem; line-height: 1.6; }

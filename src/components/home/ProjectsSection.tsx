@@ -8,7 +8,7 @@ import styles from "./ProjectsSection.module.css";
 import { SectionHeading } from "./SectionHeading";
 
 export function ProjectsSection() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section className={`projects-section projects-home ${styles.section}`} id="proyectos" aria-labelledby="projects-title">
       <Container className="editorial-container">
@@ -21,6 +21,12 @@ export function ProjectsSection() {
         />
 
         <ProjectShowcase />
+        {locale === "es" && (
+          <article className={styles.sector}>
+            <h3>Clínicas dentales</h3>
+            <p>Facturas y tareas administrativas de la clínica, sin papeleo.</p>
+          </article>
+        )}
       </Container>
     </section>
   );
