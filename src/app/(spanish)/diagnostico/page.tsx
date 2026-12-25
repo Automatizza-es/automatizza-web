@@ -1,24 +1,25 @@
-import Image from "next/image";
-import Link from "next/link";
-import { CampaignCards, CampaignFooter, CampaignHeader, Eyebrow, FactCard } from "@/components/campaign/CampaignLayout";
+import { CampaignCards, CampaignFaq, CampaignHeading, Eyebrow, FactCard } from "@/components/campaign/CampaignLayout";
 import { CampaignLink } from "@/components/campaign/CampaignLink";
+import { CampaignPhoto, campaignPhotos } from "@/components/campaign/CampaignPhoto";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { EditorialMotion } from "@/components/home/EditorialMotion";
+import { Container } from "@/components/layout/Container";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import { isPrivacyPolicyReady, privacyPolicy } from "@/content/privacy";
-import { DIAGNOSTIC_TITLE, selectCover, type Cover } from "@/lib/campaign";
+import { DIAGNOSTIC_TITLE, selectCover } from "@/lib/campaign";
 import { getContactConfig } from "@/lib/contact/server";
 import { canonicalUrl, pageMetadata } from "@/lib/seo";
+import hero from "@/components/home/HeroSection.module.css";
 import styles from "@/components/campaign/Campaign.module.css";
 
-const photos = {
-  luces: { src: "/images/campana-2027/luces.jpg", alt: "Guirnalda de luces azules que escribe Feliz 2027" },
-  teclado: { src: "/images/campana-2027/teclado.jpg", alt: "Teclado con las teclas Ctrl, C y V desgastadas" },
-};
+const keyboard = campaignPhotos.teclado;
 const headlines = { luces: "Que 2027 trabaje para ti.", teclado: "Que 2027 no se vaya en copiar y pegar." };
 const baseMetadata = pageMetadata("/diagnostico", DIAGNOSTIC_TITLE, "Diagnóstico de automatización gratis para empresas: 30 minutos para descubrir qué automatizar y cuánto tiempo puedes recuperar. Disponible hasta el 31 de enero.");
 export const metadata = {
   ...baseMetadata,
-  openGraph: { ...baseMetadata.openGraph, images: [{ alt: photos.teclado.alt, url: canonicalUrl(photos.teclado.src), width: 2048, height: 760 }] },
-  twitter: { ...baseMetadata.twitter, images: [canonicalUrl(photos.teclado.src)] },
+  openGraph: { ...baseMetadata.openGraph, images: [{ alt: keyboard.alt, url: canonicalUrl(keyboard.src), width: keyboard.width, height: keyboard.height }] },
+  twitter: { ...baseMetadata.twitter, images: [canonicalUrl(keyboard.src)] },
 };
 
 const benefitIcons = [
@@ -50,15 +51,7 @@ const questions = [
   ["¿Tengo que saber ya qué quiero automatizar?", "No. Basta con que nos cuentes qué tareas os quitan más tiempo. Para eso sirve el diagnóstico."],
   ["¿Tiene algún coste o compromiso?", "Ninguno. Si después quieres seguir, te preparamos una propuesta con el alcance y el coste."],
   ["¿Tendré que cambiar mis herramientas?", "Normalmente no. Buscamos conectar las herramientas que ya usáis antes que sustituirlas."],
-];
-
-function CampaignPhoto({ photo, hero = false }: { photo: Cover; hero?: boolean }) {
-  return (
-    <div className={`${styles.photo} ${photo === "luces" ? styles.lights : styles.keyboard} ${hero ? styles.heroPhoto : styles.bannerPhoto}`}>
-      <Image src={photos[photo].src} alt={photos[photo].alt} fill sizes="100vw" preload={hero} />
-    </div>
-  );
-}
+] as const;
 
 export const dynamic = "force-dynamic";
 
@@ -68,76 +61,82 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
   const banner = isLights ? "teclado" : "luces";
   const { ready, testMode } = getContactConfig();
   return (
-    <div className={styles.campaign}>
-      <div className={`${styles.dark} ${isLights ? styles.lightsHero : styles.glow}`}>
-        <CampaignHeader action={<CampaignLink className={styles.button} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar diagnóstico</CampaignLink>} />
-        <main>
-          <section aria-labelledby="diagnostic-title">
-            {isLights && <CampaignPhoto photo={cover} hero />}
-            <div className={`${styles.container} ${styles.heroGrid} ${isLights ? styles.lightsCopy : styles.keyboardCopy}`}>
-              <div>
-                <Eyebrow>{isLights ? "Feliz 2027" : "De vuelta en 2027"}</Eyebrow>
-                <h1 id="diagnostic-title">{isLights ? <>Que 2027 trabaje <span>para ti.</span></> : headlines[cover]}</h1>
-                <p className={styles.heroDescription}><strong>Diagnóstico de automatización 2027:</strong> 30 minutos, gratis y sin compromiso, para descubrir qué procesos de tu empresa merece la pena automatizar y cuánto tiempo podrías recuperar este año.</p>
-                <div className={styles.actions}>
-                  <CampaignLink className={styles.button} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar mi diagnóstico</CampaignLink>
-                  <CampaignLink className={styles.textLink} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro <span aria-hidden="true">→</span></CampaignLink>
-                </div>
+    <div className={styles.campaign} key={cover}>
+      <EditorialMotion />
+      <Header redesign overlayHero homeLinks showLanguage={false} />
+      <main>
+        <section className={styles.hero} aria-labelledby="diagnostic-title">
+          <Container className={`editorial-container ${styles.heroGrid}`}>
+            <div className={styles.heroCopy}>
+              <Eyebrow>Diagnóstico de automatización 2027</Eyebrow>
+              <h1 id="diagnostic-title" className={`${hero.title} ${styles.heroTitle}`}>
+                {isLights ? <>Que 2027 <strong>trabaje para ti.</strong></> : <>Que 2027 no se vaya en <strong>copiar y pegar.</strong></>}
+              </h1>
+              <p className={`${hero.description} ${styles.heroDescription}`}><strong>30 minutos, gratis y sin compromiso</strong>, para descubrir qué procesos de tu empresa merece la pena automatizar y cuánto tiempo podrías recuperar este año.</p>
+              <div className={`${hero.actions} ${styles.actions}`}>
+                <CampaignLink className={`${hero.button} ${hero.primary}`} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar mi diagnóstico <span aria-hidden="true">→</span></CampaignLink>
+                <CampaignLink className={`${hero.button} ${hero.secondary}`} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro</CampaignLink>
               </div>
-              <FactCard title="En resumen" rows={[["Duración", "30 minutos"], ["Coste", "Gratuito"], ["Después", "Resumen por escrito"], ["Disponible", <span key="availability" className={styles.accent}>Hasta el 31 de enero</span>]]} />
             </div>
-            {!isLights && <CampaignPhoto photo={cover} hero />}
-          </section>
-          <section className={styles.section} aria-labelledby="benefits-title">
-            <div className={styles.container}>
-              <Eyebrow>Qué te llevas</Eyebrow>
-              <h2 id="benefits-title" className={styles.narrowTitle}>Una visión clara de por dónde empezar</h2>
-              <CampaignCards cards={benefits} />
-            </div>
-          </section>
-          <section className={`${styles.section} ${styles.lightSection}`} aria-labelledby="steps-title">
-            <div className={styles.container}>
-              <Eyebrow>Cómo funciona</Eyebrow>
-              <h2 id="steps-title">Tres pasos, sin papeleo</h2>
-              <CampaignCards cards={steps} numbered framed={false} />
-            </div>
-          </section>
-          <section className={styles.section} aria-labelledby="projects-title">
-            <div className={styles.container}>
-              <Eyebrow>Proyectos reales</Eyebrow>
-              <h2 id="projects-title">Experiencia en sectores muy distintos</h2>
-              <CampaignCards cards={projects} project />
-              <section className={styles.faq} aria-labelledby="faq-title">
-                <h2 id="faq-title">Preguntas frecuentes</h2>
-                <dl>
-                  {questions.map(([question, answer]) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}
-                </dl>
-              </section>
-            </div>
-          </section>
-          <div className={styles.night}>
-            <CampaignPhoto photo={banner} />
-            <p className={`${styles.container} ${styles.bannerCaption}`}>{headlines[banner]}</p>
-            <section id="reservar" className={`${styles.container} ${styles.reservation}`} aria-labelledby="reservation-title">
-              <div>
+            <CampaignPhoto photo={cover} lead />
+          </Container>
+          <Container className="editorial-container">
+            <FactCard title="En resumen" rows={[["Duración", "30 minutos"], ["Coste", "Gratuito"], ["Después", "Resumen por escrito"], ["Disponible", "Hasta el 31 de enero"]]} />
+          </Container>
+        </section>
+
+        <section className={`${styles.section} ${styles.surface}`} aria-labelledby="benefits-title">
+          <Container className={`editorial-container ${styles.editorialSplit}`}>
+            <CampaignHeading id="benefits-title" eyebrow="Qué te llevas">Una visión clara de por dónde empezar</CampaignHeading>
+            <CampaignCards cards={benefits} />
+          </Container>
+        </section>
+
+        <section className={styles.section} aria-labelledby="steps-title">
+          <Container className="editorial-container">
+            <CampaignHeading id="steps-title" eyebrow="Cómo funciona">Tres pasos, sin papeleo</CampaignHeading>
+            <CampaignCards cards={steps} numbered />
+          </Container>
+        </section>
+
+        <section className={`${styles.section} ${styles.surface}`} aria-labelledby="projects-title">
+          <Container className="editorial-container">
+            <CampaignHeading id="projects-title" eyebrow="Proyectos reales">Experiencia en sectores muy distintos</CampaignHeading>
+            <CampaignCards cards={projects} project />
+          </Container>
+        </section>
+
+        <section className={styles.section} aria-labelledby="faq-title">
+          <Container className={`editorial-container ${styles.editorialSplit}`}>
+            <CampaignHeading id="faq-title" eyebrow="Preguntas frecuentes">Antes de empezar</CampaignHeading>
+            <CampaignFaq questions={questions} />
+          </Container>
+        </section>
+
+        <div className={styles.dark}>
+          <div className={styles.feature}>
+            <Container className={`editorial-container ${styles.featureInner}`}>
+              <CampaignPhoto photo={banner} />
+              <p className={styles.bannerCaption} data-reveal>{headlines[banner]}</p>
+            </Container>
+          </div>
+          <section id="reservar" tabIndex={-1} className={styles.reserveSection} aria-labelledby="reservation-title">
+            <Container className={`editorial-container ${styles.reservation}`}>
+              <div data-reveal>
                 <Eyebrow>Reserva tu diagnóstico</Eyebrow>
                 <h2 id="reservation-title">Empieza 2027 con menos trabajo manual</h2>
                 <p>Déjanos tus datos y te escribimos para buscar un hueco. Disponible hasta el 31 de enero.</p>
                 <p>O escríbenos a <a href="mailto:info@automatizza.es">info@automatizza.es</a></p>
+                <p className={styles.company}>Automatizza · Grain Store Technology, S.L. · Castelldefels, Barcelona</p>
               </div>
-              <ContactForm key={cover} cover={cover} enabled={ready} testMode={testMode} privacyReady={isPrivacyPolicyReady()} policyVersion={privacyPolicy.version} controller={privacyPolicy.legalName} rightsEmail={privacyPolicy.rightsEmail} />
-            </section>
-          </div>
-        </main>
-        <CampaignFooter>
-          <p>Automatizza · Grain Store Technology, S.L. · Castelldefels, Barcelona</p>
-          <nav aria-label="Enlaces legales" className={styles.legal}>
-            <Link href="/aviso-legal">Aviso legal</Link>
-            <Link href="/politica-de-privacidad">Privacidad</Link>
-            <Link href="/politica-de-cookies">Cookies</Link>
-          </nav>
-        </CampaignFooter>
-      </div>
+              <div className={styles.formWrap} data-reveal>
+                <ContactForm cover={cover} enabled={ready} testMode={testMode} privacyReady={isPrivacyPolicyReady()} policyVersion={privacyPolicy.version} controller={privacyPolicy.legalName} rightsEmail={privacyPolicy.rightsEmail} />
+              </div>
+            </Container>
+          </section>
+        </div>
+      </main>
+      <Footer homeLinks />
     </div>
   );
 }

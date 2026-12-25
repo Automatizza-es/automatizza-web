@@ -21,7 +21,7 @@ const navigation = [
   { label: "Contacto", href: "/contacto" },
 ];
 
-export function Header({ redesign = false, homeLinks = false, overlayHero = false }: { redesign?: boolean; homeLinks?: boolean; overlayHero?: boolean }) {
+export function Header({ redesign = false, homeLinks = false, overlayHero = false, showLanguage = true }: { redesign?: boolean; homeLinks?: boolean; overlayHero?: boolean; showLanguage?: boolean }) {
   const { locale, t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -61,7 +61,7 @@ export function Header({ redesign = false, homeLinks = false, overlayHero = fals
         </nav>
 
         <div className={styles.actions}>
-        <LanguageSelector />
+        {showLanguage && <LanguageSelector />}
         <Link className="header-cta" href="/contacto">
           <span>{t("Hablemos")}</span>
           <span aria-hidden="true">→</span>
