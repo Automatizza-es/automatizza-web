@@ -1,3 +1,4 @@
+import { DIAGNOSTIC_TITLE, EVENT_TITLE } from "../campaign";
 import { blogPageTitles } from "./generated/blog-pages";
 import { indexableRoutes, legalRoutes, equivalents, type Locale } from "../i18n/routes";
 import { translator } from "../i18n/translate";
@@ -24,6 +25,7 @@ const pageTitles: Record<string, string> = {
   ...blogPageTitles,
   "/": "Automatizza", "/proyectos": "Proyectos | Automatizza",
   "/castelldefels": "Automatización y software a medida en Castelldefels | Automatizza",
+  "/diagnostico": DIAGNOSTIC_TITLE, "/factory-match": EVENT_TITLE,
   "/contacto": "Contacto | Automatizza",
   "/calculadora": "Calculadora de automatización | Automatizza",
   "/servicios/automatizacion-de-procesos": "Automatización de procesos para empresas | Automatizza",

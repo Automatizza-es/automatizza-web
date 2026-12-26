@@ -495,9 +495,22 @@ async function verify(environment) {
   assert.equal(sitemap.response.status, 200);
   assert.match(sitemap.response.headers.get("content-type"), /(?:application|text)\/xml/);
   const urls = [...sitemap.html.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
-  assert.deepEqual(urls.sort(), production ? [...pages.map(([path]) => pageUrl(path)), pageUrl("/blog"), pageUrl("/blog/historico"), ...publicArticles().map(a => pageUrl(articlePath(a)))].sort() : []);
-  assert.equal(count(sitemap.html, /<xhtml:link\b/g), production ? (pages.length - 1) * 5 + 2 : 0, "only published multilingual sitemap alternatives");
+  assert.deepEqual(urls.sort(), production ? [...pages.map(([path]) => pageUrl(path)), pageUrl("/diagnostico"), pageUrl("/blog"), pageUrl("/blog/historico"), ...publicArticles().map(a => pageUrl(articlePath(a)))].sort() : []);
+  assert.equal(count(sitemap.html, /<xhtml:link\b/g), production ? (pages.length - 1) * 5 + 4 : 0, "only published sitemap alternatives");
   checks += 2;
+  for (const [path, title, permitted, photo] of [
+    ["/diagnostico", "Diagnóstico de automatización 2027 gratis · Automatizza", production, "teclado.png"],
+    ["/factory-match", "Factory Match · Afterwork de lanzamiento de Automatizza", false, "luces.png"],
+  ]) {
+    const { response, html } = await get(path);
+    assert.equal(response.status, 200, path);
+    assert.match(html, /<html lang="es"/);
+    assert.ok(html.includes(`<title>${title}</title>`), path);
+    assert.ok(html.includes(`rel="canonical" href="${pageUrl(path)}"`), path);
+    assert.ok(html.includes(`name="robots" content="${permitted ? "index, follow" : "noindex, nofollow"}"`), path);
+    assert.ok(html.includes(`property="og:image" content="${canonical}/images/campana-2027/${photo}"`), path);
+    checks++;
+  }
   for (const host of ["www.automatizza.es", "automatizza-web.vercel.app"]) {
     const { response } = await get("/contacto?utm_source=seo-test", host);
     assert.equal(response.status, production ? 308 : 200, host);
