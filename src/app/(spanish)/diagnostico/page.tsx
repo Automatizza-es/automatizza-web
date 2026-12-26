@@ -65,22 +65,24 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
       <EditorialMotion />
       <Header redesign overlayHero homeLinks showLanguage={false} />
       <main>
-        <section className={styles.hero} aria-labelledby="diagnostic-title">
-          <Container className={`editorial-container ${styles.heroGrid} ${styles.diagnosticGrid}`}>
-            <div className={styles.heroCopy}>
-              <Eyebrow>Diagnóstico de automatización 2027</Eyebrow>
-              <h1 id="diagnostic-title" className={`${hero.title} ${styles.heroTitle}`}>
-                {isLights ? <>Que 2027 <strong>trabaje para ti.</strong></> : <>Que 2027 no se vaya en <strong>copiar y pegar.</strong></>}
-              </h1>
-              <p className={`${hero.description} ${styles.heroDescription}`}><strong>30 minutos, gratis y sin compromiso</strong>, para descubrir qué procesos de tu empresa merece la pena automatizar y cuánto tiempo podrías recuperar este año.</p>
-              <div className={`${hero.actions} ${styles.actions}`}>
-                <CampaignLink className={`${hero.button} ${hero.primary}`} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar mi diagnóstico <span aria-hidden="true">→</span></CampaignLink>
-                <CampaignLink className={`${hero.button} ${hero.secondary}`} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro</CampaignLink>
-              </div>
-            </div>
+        <section className={`${styles.hero} ${styles.diagnosticHero}`} aria-labelledby="diagnostic-title">
+          <div className={styles.diagnosticStage}>
             <CampaignPhoto photo={cover} lead />
-          </Container>
-          <Container className="editorial-container">
+            <Container className={`editorial-container ${styles.diagnosticCopy}`}>
+              <div className={styles.heroCopy}>
+                <Eyebrow>Diagnóstico de automatización 2027</Eyebrow>
+                <h1 id="diagnostic-title" className={`${hero.title} ${styles.heroTitle}`}>
+                  {isLights ? <>Que 2027 <strong>trabaje para ti.</strong></> : <>Que 2027 no se vaya en <strong>copiar y pegar.</strong></>}
+                </h1>
+                <p className={`${hero.description} ${styles.heroDescription}`}><strong>30 minutos, gratis y sin compromiso</strong>, para descubrir qué procesos de tu empresa merece la pena automatizar y cuánto tiempo podrías recuperar este año.</p>
+                <div className={`${hero.actions} ${styles.actions}`}>
+                  <CampaignLink className={`${hero.button} ${hero.primary}`} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar mi diagnóstico <span aria-hidden="true">→</span></CampaignLink>
+                  <CampaignLink className={`${hero.button} ${hero.secondary}`} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro</CampaignLink>
+                </div>
+              </div>
+            </Container>
+          </div>
+          <Container className={`editorial-container ${styles.diagnosticFacts}`}>
             <FactCard title="En resumen" rows={[["Duración", "30 minutos"], ["Coste", "Gratuito"], ["Después", "Resumen por escrito"], ["Disponible", "Hasta el 31 de enero"]]} />
           </Container>
         </section>

@@ -67,25 +67,57 @@
   content: "";
   pointer-events: none;
 }
-.lights { aspect-ratio: 1.62; }
+.photo.lights { aspect-ratio: 1.62; }
 .lights img { object-position: center 18%; }
-.keyboard { aspect-ratio: 1.8; }
+.photo.keyboard { aspect-ratio: 1.8; }
 .keyboard img { object-position: center bottom; }
-.leadPhoto { aspect-ratio: 1.5; }
+.hero.diagnosticHero { padding-bottom: 0; background: #071724; }
+.diagnosticHero::before { content: none; }
+.diagnosticStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+  padding-block: clamp(8.5rem, 11vw, 11rem) clamp(5rem, 9vw, 8rem);
+}
+.diagnosticCopy .heroCopy { max-width: 540px; }
+.hero .diagnosticCopy .heroTitle { font-size: clamp(2.75rem, 4.65vw, 4.5rem); }
+.diagnosticCopy .heroDescription { color: #e4ecf1; }
+.coverPhoto {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: #071724;
+}
+.coverPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.coverPhoto.lights img { object-position: center 8%; }
+.coverPhoto.keyboard img { object-position: center 83%; }
+.coverPhoto::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(5 18 29 / .6), transparent 16%, transparent 76%, #071724),
+    linear-gradient(90deg, rgb(5 18 29 / .94), rgb(5 18 29 / .88) 27%, rgb(5 18 29 / .55) 44%, transparent 70%);
+  content: "";
+}
+.diagnosticFacts { padding-block: 0 clamp(2.5rem, 5vw, 5rem); }
 
-@media (min-width: 761px) {
-  .diagnosticGrid {
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 3.4vw, 3.5rem);
-    padding-block: clamp(8rem, 10.5vw, 10rem) clamp(2.5rem, 4vw, 4rem);
-  }
-  .diagnosticGrid .heroTitle { font-size: clamp(2.75rem, 4.65vw, 4.5rem); }
-}
-@media (min-width: 1240px) {
-  .diagnosticGrid .leadPhoto { width: calc(100% + clamp(0px, (100vw - 1240px) / 4, 60px)); }
-}
 @media (max-width: 760px) {
-  .leadPhoto.keyboard { aspect-ratio: 1.65; }
+  .diagnosticStage { align-items: start; padding-block: 7rem clamp(15rem, 65vw, 29rem); }
+  .hero .diagnosticCopy .heroTitle { font-size: clamp(2.55rem, 9.5vw, 3.75rem); }
+  .diagnosticCopy .heroCopy { max-width: 460px; }
+  .coverPhoto::after {
+    background: linear-gradient(180deg, rgb(5 18 29 / .8), rgb(5 18 29 / .62) 45%, transparent 72%, rgb(7 23 36 / .1) 90%, #071724);
+  }
+  .coverPhoto.lights img {
+    inset: auto 0 0;
+    height: min(105vw, 65%);
+    object-position: center 12%;
+    mask-image: linear-gradient(180deg, transparent, #000 19%);
+  }
+  .coverPhoto.keyboard img { object-position: 63% bottom; }
 }
 
 .facts dl {
