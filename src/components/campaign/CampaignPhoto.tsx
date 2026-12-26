@@ -13,7 +13,7 @@ export function CampaignPhoto({ photo, lead = false }: { photo: Cover; lead?: bo
   if (lead) {
     return (
       <div className={`${styles.coverPhoto} ${subject}`}>
-        <Image src={src} alt={alt} width={width} height={height} quality={90} sizes="100vw" preload />
+        <Image src={src} alt={alt} width={width} height={height} quality={90} sizes={photo === "luces" ? "(max-width: 760px) 100vw, 64vw" : "100vw"} preload />
       </div>
     );
   }

@@ -104,6 +104,25 @@
 }
 .diagnosticFacts { padding-block: 0 clamp(2.5rem, 5vw, 5rem); }
 
+@media (min-width: 761px) {
+  .diagnosticStage:has(.coverPhoto.lights) .heroCopy { max-width: min(540px, 42vw); }
+  .coverPhoto.lights {
+    background: radial-gradient(ellipse at 74% 44%, #0c2640, #071724 70%);
+  }
+  .coverPhoto.lights img {
+    inset: 50% 0 auto auto;
+    width: min(64%, calc(50% + 200px));
+    height: auto;
+    transform: translateY(-43%);
+    mask-image: linear-gradient(90deg, transparent, #000 16%),
+      linear-gradient(180deg, transparent, #000 11%, #000 81%, transparent);
+    mask-composite: intersect;
+  }
+  .coverPhoto.lights::after {
+    background: linear-gradient(180deg, rgb(5 18 29 / .6), transparent 16%, transparent 82%, #071724);
+  }
+}
+
 @media (max-width: 760px) {
   .diagnosticStage { align-items: start; padding-block: 7rem clamp(15rem, 65vw, 29rem); }
   .hero .diagnosticCopy .heroTitle { font-size: clamp(2.55rem, 9.5vw, 3.75rem); }
