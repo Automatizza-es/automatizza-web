@@ -66,7 +66,7 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
       <Header redesign overlayHero homeLinks showLanguage={false} />
       <main>
         <section className={styles.hero} aria-labelledby="diagnostic-title">
-          <Container className={`editorial-container ${styles.heroGrid}`}>
+          <Container className={`editorial-container ${styles.heroGrid} ${styles.diagnosticGrid}`}>
             <div className={styles.heroCopy}>
               <Eyebrow>Diagnóstico de automatización 2027</Eyebrow>
               <h1 id="diagnostic-title" className={`${hero.title} ${styles.heroTitle}`}>

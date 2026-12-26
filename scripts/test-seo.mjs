@@ -499,8 +499,8 @@ async function verify(environment) {
   assert.equal(count(sitemap.html, /<xhtml:link\b/g), production ? (pages.length - 1) * 5 + 4 : 0, "only published sitemap alternatives");
   checks += 2;
   for (const [path, title, permitted, photo] of [
-    ["/diagnostico", "Diagnóstico de automatización 2027 gratis · Automatizza", production, "teclado.jpg"],
-    ["/factory-match", "Factory Match · Afterwork de lanzamiento de Automatizza", false, "luces.jpg"],
+    ["/diagnostico", "Diagnóstico de automatización 2027 gratis · Automatizza", production, "teclado.png"],
+    ["/factory-match", "Factory Match · Afterwork de lanzamiento de Automatizza", false, "luces.png"],
   ]) {
     const { response, html } = await get(path);
     assert.equal(response.status, 200, path);
