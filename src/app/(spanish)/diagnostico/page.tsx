@@ -127,7 +127,7 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
               <div data-reveal>
                 <Eyebrow>Reserva tu diagnóstico</Eyebrow>
                 <h2 id="reservation-title">Empieza 2027 con menos trabajo manual</h2>
-                <p>Déjanos tus datos y te escribimos para buscar un hueco. Disponible hasta el 31 de enero.</p>
+                <p>El diagnóstico es gratuito y sin compromiso. Déjanos tus datos y te escribimos para buscar un hueco. Disponible hasta el 31 de enero.</p>
                 <p>O escríbenos a <a href="mailto:info@automatizza.es">info@automatizza.es</a></p>
                 <p className={styles.company}>Automatizza · Grain Store Technology, S.L. · Castelldefels, Barcelona</p>
               </div>
