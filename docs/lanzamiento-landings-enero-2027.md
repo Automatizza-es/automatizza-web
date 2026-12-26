@@ -11,11 +11,13 @@ Fecha prevista **30 de diciembre de 2026 a las 10:00, hora de Madrid**. El [PR #
 - **Factory Match.** La URL de inscripción está vacía. La página muestra el aviso de próxima inscripción, permanece en `noindex` y queda fuera del sitemap de producción. Mantener esta configuración hasta confirmar fecha, aforo y URL del evento.
 - **Pruebas.** Lint y build en Node 24. Pasaron contacto, analítica, i18n, datos estructurados, seguridad, runtime, blog, publicación de blog y movimiento. SEO pasó 222 escenarios con builds aislados de producción y preview. Playwright pasó 25 pruebas de navegación y omitió el caso exclusivo de móvil en escritorio según su configuración. La suite de consentimiento pasó las cuatro pruebas en el sitio publicado.
 
-## Analítica pendiente de validación en Google
+## Analítica verificada en el entorno de pruebas
 
-En navegador se verificó la visita a la calculadora con UTM tras aceptar cookies y los tres eventos de Diagnóstico en `dataLayer`, con `portada` y sin valores del formulario. El envío usado para esa comprobación analítica empleó un Resend simulado y se interceptó el script de GTM. La prueba real de correo usa el modo de prueba local y queda excluida de conversiones.
+En el contenedor de producción `GTM-59RBDRPH` se creó el espacio de trabajo **Campaña enero 2027**. La importación añadió cuatro activadores, cuatro etiquetas y una variable. GTM mostró cero modificaciones y cero eliminaciones. El borrador apunta al flujo de producción `G-1Y94M3HZRB` y requiere autorización para publicarse. [Borrador de campaña en GTM](https://tagmanager.google.com/#/container/accounts/6382952044/containers/267359924/workspaces/5)
 
-El script público del contenedor `GTM-59RBDRPH` contiene las reglas conocidas de visita y contacto, y no incluye los nombres de los cuatro eventos de campaña. Hace falta acceso al espacio de trabajo de GTM y a una propiedad GA4 para completar la validación. Preparar las etiquetas en un borrador y probarlas con **Vista previa** de GTM y **DebugView** en una propiedad de prueba siguiendo la [configuración de Tag Assistant del proyecto](gtm-configuration.md#prueba-del-workspace-sin-publicar-ni-desplegar). La preview normal de Vercel tiene la analítica pública desactivada. [Vista previa de GTM](https://support.google.com/tagmanager/answer/6107056?hl=es)
+La comprobación se hizo desde la aplicación local con el contenedor QA `GTM-PX58SXM2` en vista previa y el flujo QA `G-W8FCKV1F52`. Se usó un envío ficticio con Resend simulado. Tag Assistant confirmó un disparo por cada una de las tres interacciones de Diagnóstico y GA4 DebugView recibió un evento de cada tipo. Se abrió `diagnostico_enviado` en DebugView y se comprobó `portada=luces`. Factory Match permanece sin inscripción, por lo que su etiqueta se conserva en el borrador sin probar el clic desde la web. [DebugView de QA](https://analytics.google.com/analytics/web/#/a412289704p571698088/admin/debugview/overview)
+
+En la aplicación también se comprobó la primera visita a la calculadora con UTM tras aceptar cookies y los eventos de Diagnóstico en `dataLayer`, con `portada` y sin valores del formulario. La prueba de correo efectuada en modo de prueba local se excluye de conversiones.
 
 | Activador de evento personalizado | Nombre del evento en GA4 | Parámetros de campaña |
 | --- | --- | --- |
