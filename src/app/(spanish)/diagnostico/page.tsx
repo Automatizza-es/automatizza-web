@@ -74,7 +74,7 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
                 <h1 id="diagnostic-title" className={`${hero.title} ${styles.heroTitle}`}>
                   {isLights ? <>Que 2027 <strong>trabaje para ti.</strong></> : <>Que 2027 no se vaya en <strong>copiar y pegar.</strong></>}
                 </h1>
-                <p className={`${hero.description} ${styles.heroDescription}`}><strong>30 minutos, gratis y sin compromiso</strong>, para descubrir qué procesos de tu empresa merece la pena automatizar y cuánto tiempo podrías recuperar este año.</p>
+                <p className={`${hero.description} ${styles.heroDescription}`}>Descubre qué procesos de tu empresa podrías automatizar, cómo simplificar las tareas repetitivas y cuánto tiempo podrías recuperar.</p>
                 <div className={`${hero.actions} ${styles.actions}`}>
                   <CampaignLink className={`${hero.button} ${hero.primary}`} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar mi diagnóstico <span aria-hidden="true">→</span></CampaignLink>
                   <CampaignLink className={`${hero.button} ${hero.secondary}`} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro</CampaignLink>
@@ -83,7 +83,7 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
             </Container>
           </div>
           <Container className={`editorial-container ${styles.diagnosticFacts}`}>
-            <FactCard title="En resumen" rows={[["Duración", "30 minutos"], ["Coste", "Gratuito"], ["Después", "Resumen por escrito"], ["Disponible", "Hasta el 31 de enero"]]} />
+            <FactCard title="En resumen" rows={[["Duración", "30 minutos"], ["Coste", "Gratuito y sin compromiso"], ["Después", "Resumen por escrito"], ["Disponible", "Hasta el 31 de enero"]]} />
           </Container>
         </section>
 
