@@ -105,23 +105,35 @@
   pointer-events: none;
 }
 
-.lightsLead {
+.lightsFrame {
+  --lights-overlap: clamp(4rem, 11svh, 6.5rem);
   position: relative;
+}
+.lightsFrame + .diagnosticDetails {
+  position: relative;
+}
+.lightsFrame + .diagnosticDetails .heroCopy {
+  text-shadow: 0 1px 14px #071724;
+}
+.lightsLead {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--lights-overlap));
+  isolation: isolate;
   overflow: hidden;
   container-type: size;
   background: radial-gradient(ellipse at 38% 30%, #12334d, #071724 78%);
 }
 .lightsLead img {
   position: absolute;
-  inset: 0;
-  width: min(100%, 215cqh);
+  inset: 0 auto 0 50%;
+  width: min(108%, 207cqh);
   height: 100%;
-  margin-inline: auto;
   object-fit: cover;
-  object-position: center 17%;
+  object-position: center 20%;
+  translate: -50% 0;
 }
 .lightsLead .lightsBackdrop { display: none; }
-@container (aspect-ratio > 2.15) {
+@container (aspect-ratio > 2.07) {
   .lightsLead img {
     mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
   }
@@ -138,6 +150,16 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgb(5 18 29 / .18), transparent 15% 95%, #071724);
+  content: "";
+  pointer-events: none;
+}
+.lightsLead::before {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: var(--lights-overlap);
+  background: linear-gradient(90deg, #071724, rgb(7 23 36 / .6) 35%, transparent 76%);
+  mask-image: linear-gradient(transparent, #000);
   content: "";
   pointer-events: none;
 }
@@ -212,6 +234,7 @@
 }
 @media (max-width: 760px) {
   .hero.diagnosticHero { --diagnostic-photo-min: clamp(132px, 38vw, 235px); }
+  .lightsFrame { --lights-overlap: clamp(1.75rem, 8vw, 2.4rem); }
   .diagnosticDetails { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
   .hero .diagnosticDetails .heroTitle { font-size: clamp(2rem, 9.5vw, 3.75rem); }
   .hero .diagnosticDetails .heroDescription { font-size: 1rem; line-height: 1.5; }

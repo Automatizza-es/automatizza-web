@@ -81,7 +81,11 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
       <Header redesign overlayHero homeLinks showLanguage={false} />
       <main>
         <section className={`${styles.hero} ${styles.diagnosticHero}${isLights ? "" : ` ${styles.keyboardHero}`}`} aria-labelledby="diagnostic-title">
-          {isLights && <CampaignPhoto photo={cover} lead />}
+          {isLights && (
+            <div className={styles.lightsFrame}>
+              <CampaignPhoto photo={cover} lead />
+            </div>
+          )}
           <Container className={`editorial-container ${styles.diagnosticDetails}`}>
             {introduction}
             {summary}
