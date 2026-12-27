@@ -13,6 +13,9 @@ export function CampaignPhoto({ photo, lead = false }: { photo: Cover; lead?: bo
   if (lead) {
     return (
       <div className={`${photo === "luces" ? styles.lightsLead : styles.coverPhoto} ${subject}`}>
+        {photo === "luces" && (
+          <Image className={styles.lightsBackdrop} src={src} alt="" width={width} height={height} quality={90} sizes="100vw" />
+        )}
         <Image src={src} alt={alt} width={width} height={height} quality={90} sizes="100vw" preload />
       </div>
     );

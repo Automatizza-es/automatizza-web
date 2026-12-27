@@ -112,19 +112,36 @@
 .lightsLead {
   position: relative;
   overflow: hidden;
+  container-type: size;
+  background: radial-gradient(ellipse at 38% 30%, #12334d, #071724 78%);
 }
 .lightsLead img {
   position: absolute;
   inset: 0;
-  width: 100%;
+  width: min(100%, 215cqh);
   height: 100%;
+  margin-inline: auto;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 17%;
+}
+.lightsLead .lightsBackdrop { display: none; }
+@container (aspect-ratio > 2.15) {
+  .lightsLead img {
+    mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  }
+  .lightsLead .lightsBackdrop {
+    display: block;
+    width: 100%;
+    opacity: .48;
+    filter: blur(16px);
+    mask-image: none;
+    transform: scale(1.05);
+  }
 }
 .lightsLead::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(5 18 29 / .35), transparent 17%, transparent 82%, #071724);
+  background: linear-gradient(180deg, rgb(5 18 29 / .18), transparent 15% 95%, #071724);
   content: "";
   pointer-events: none;
 }
@@ -142,17 +159,7 @@
 }
 .diagnosticCopy.lightsDetails .heroCopy { max-width: 610px; }
 .lightsDetails .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
   margin-bottom: clamp(.5rem, 1.35svh, 1rem);
-}
-.lightsDetails .eyebrow::before {
-  width: clamp(1.25rem, 3.8vw, 3rem);
-  height: 2px;
-  flex: 0 0 auto;
-  background: var(--brand-steel);
-  content: "";
 }
 @media (min-width: 761px) {
   .hero .lightsDetails .heroTitle { text-wrap: initial; }
