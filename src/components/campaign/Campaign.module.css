@@ -330,7 +330,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(24rem, 47vw, 46rem);
+  min-height: clamp(22rem, 43vw, 42rem);
   overflow: hidden;
   border-bottom: 1px solid rgb(247 248 247 / .14);
   background: var(--brand-night);
@@ -358,7 +358,7 @@
   display: grid;
   align-items: start;
   justify-items: end;
-  padding-block: clamp(4rem, 9vw, 8rem) 2.5rem;
+  padding-block: clamp(3.75rem, 8.25vw, 7.25rem) 2.25rem;
 }
 .bannerCaption {
   max-width: 19ch;
@@ -367,15 +367,15 @@
   letter-spacing: -.045em;
   text-wrap: balance;
 }
-.featureLights { min-height: clamp(24rem, 50vw, 48rem); }
-.featureLights .featurePhoto { object-position: center 20%; }
+.featureLights { min-height: clamp(22rem, 46vw, 44rem); }
+.featureLights .featurePhoto { object-position: center 19%; }
 .featureLights::before {
   background: linear-gradient(0deg, var(--brand-night), rgb(7 23 36 / .65) 12%, transparent 34%);
 }
 .featureLights .featureInner { align-items: end; padding-block: 2rem 1.75rem; }
 .featureLights .bannerCaption { max-width: 21ch; }
 @media (max-width: 760px) {
-  .feature { min-height: clamp(18rem, 82vw, 26rem); scroll-margin-top: 72px; }
+  .feature { min-height: clamp(17rem, 76vw, 24rem); scroll-margin-top: 72px; }
   .featurePhoto { object-position: center bottom; }
   .feature::before {
     background: linear-gradient(0deg, var(--brand-night), rgb(7 23 36 / .84) 22%, transparent 57%);
@@ -383,7 +383,7 @@
   .featureInner, .featureLights .featureInner {
     align-items: end;
     justify-items: start;
-    padding-block: 2rem 1.6rem;
+    padding-block: 2rem 1.4rem;
   }
   .bannerCaption { max-width: 18ch; }
   .featureLights .featurePhoto { object-position: center top; }
