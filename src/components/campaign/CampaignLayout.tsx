@@ -38,9 +38,10 @@ export function CampaignFaq({ questions }: { questions: readonly (readonly [stri
   );
 }
 
-export function FactCard({ title, rows }: { title: string; rows: [string, ReactNode][] }) {
+export function FactCard({ title, rows, showTitle = false }: { title: string; rows: [string, ReactNode][]; showTitle?: boolean }) {
   return (
     <aside className={styles.facts} aria-label={title} data-reveal>
+      {showTitle && <p className={styles.factsTitle}>{title}</p>}
       <dl>
         {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>

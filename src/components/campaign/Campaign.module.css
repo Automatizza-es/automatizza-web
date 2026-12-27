@@ -92,7 +92,6 @@
   background: #071724;
 }
 .coverPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.coverPhoto.lights img { object-position: center 8%; }
 .coverPhoto.keyboard img { object-position: center 83%; }
 .coverPhoto::after {
   position: absolute;
@@ -104,24 +103,81 @@
 }
 .diagnosticFacts { padding-block: 0 clamp(2.5rem, 5vw, 5rem); }
 
-@media (min-width: 761px) {
-  .diagnosticStage:has(.coverPhoto.lights) .heroCopy { max-width: min(540px, 42vw); }
-  .coverPhoto.lights {
-    background: radial-gradient(ellipse at 74% 44%, #0c2640, #071724 70%);
-  }
-  .coverPhoto.lights img {
-    inset: 50% 0 auto auto;
-    width: min(64%, calc(50% + 200px));
-    height: auto;
-    transform: translateY(-43%);
-    mask-image: linear-gradient(90deg, transparent, #000 16%),
-      linear-gradient(180deg, transparent, #000 11%, #000 81%, transparent);
-    mask-composite: intersect;
-  }
-  .coverPhoto.lights::after {
-    background: linear-gradient(180deg, rgb(5 18 29 / .6), transparent 16%, transparent 82%, #071724);
-  }
+.lightsLead {
+  --photo-top: clamp(55px, 5vw, 72px);
+  position: relative;
+  height: clamp(240px, 45vw, 440px);
+  background: #071724;
 }
+.lightsLead img {
+  position: absolute;
+  inset: var(--photo-top) 0 auto;
+  width: min(100%, 790px);
+  height: calc(100% - var(--photo-top));
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: center 18%;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.lightsLead::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(5 18 29 / .72), transparent 23%, transparent 87%, #071724);
+  content: "";
+  pointer-events: none;
+}
+.lightsDetails {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(2.5rem, 5vw, 5rem);
+}
+.hero .lightsDetails .heroTitle {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+}
+.diagnosticCopy.lightsDetails .heroCopy { max-width: 610px; }
+@media (min-width: 761px) {
+  .hero .lightsDetails .heroTitle { text-wrap: initial; }
+}
+.lightsDetails .heroDescription { margin-top: 1.15rem; }
+.lightsDetails .diagnosticReserve { background: #236989; color: #fff; }
+.lightsDetails .diagnosticReserve:hover { background: #1b5975; }
+.lightsDetails .diagnosticCalculator {
+  gap: .35rem;
+  padding-inline: .1rem;
+  border: 0;
+  border-bottom: 2px solid #4a9cc5;
+  border-radius: 0;
+}
+.lightsDetails .diagnosticCalculator:hover { background: transparent; color: #97c5dd; }
+.lightsDetails .facts {
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  border: 1px solid #2e5166;
+  border-radius: .75rem;
+  background: #0a2030;
+}
+.factsTitle {
+  color: #adc5d4;
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.lightsDetails .facts dl { display: block; border: 0; margin-top: .5rem; }
+.lightsDetails .facts dl > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .75rem;
+  padding: .8rem 0;
+}
+.lightsDetails .facts dl > div + div { border-top: 1px solid #2e5166; }
+.lightsDetails .facts dl > div:last-child { padding-bottom: 0; }
+.lightsDetails .facts dt { margin: 0; font-size: .875rem; }
+.lightsDetails .facts dd { font-size: .9375rem; text-align: right; }
+.lightsDetails .facts dl > div:last-child dd { color: #97c5dd; }
 
 @media (max-width: 760px) {
   .diagnosticStage { align-items: start; padding-block: 7rem clamp(15rem, 65vw, 29rem); }
@@ -130,12 +186,8 @@
   .coverPhoto::after {
     background: linear-gradient(180deg, rgb(5 18 29 / .8), rgb(5 18 29 / .62) 45%, transparent 72%, rgb(7 23 36 / .1) 90%, #071724);
   }
-  .coverPhoto.lights img {
-    inset: auto 0 0;
-    height: min(105vw, 65%);
-    object-position: center 12%;
-    mask-image: linear-gradient(180deg, transparent, #000 19%);
-  }
+  .lightsLead img { mask-image: none; }
+  .lightsDetails { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .coverPhoto.keyboard img { object-position: 63% bottom; }
 }
 
