@@ -71,44 +71,40 @@
 .lights img { object-position: center 18%; }
 .photo.keyboard { aspect-ratio: 1.8; }
 .keyboard img { object-position: center bottom; }
-.hero.diagnosticHero { padding-bottom: 0; background: #071724; }
-.diagnosticHero::before { content: none; }
-.diagnosticStage {
-  position: relative;
-  isolation: isolate;
+.hero.diagnosticHero {
+  --diagnostic-photo-min: 230px;
   display: grid;
   min-height: 100svh;
-  align-items: center;
-  padding-block: clamp(8.5rem, 11vw, 11rem) clamp(5rem, 9vw, 8rem);
+  grid-template-rows: minmax(var(--diagnostic-photo-min), 1fr) auto;
+  padding: 80px 0 0;
+  background: #071724;
 }
-.diagnosticCopy .heroCopy { max-width: 540px; }
-.hero .diagnosticCopy .heroTitle { font-size: clamp(2.75rem, 4.65vw, 4.5rem); }
-.diagnosticCopy .heroDescription { color: #e4ecf1; }
-.coverPhoto {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
+.diagnosticHero::before { content: none; }
+.hero.keyboardHero {
+  grid-template-rows: auto minmax(var(--diagnostic-photo-min), 1fr);
+  background: radial-gradient(ellipse at 0 0, #163955, #071724 52%);
+}
+.keyboardLead {
+  position: relative;
   overflow: hidden;
   background: #071724;
 }
-.coverPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.coverPhoto.keyboard img { object-position: center 83%; }
-.coverPhoto::after {
+.keyboardLead img {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgb(5 18 29 / .6), transparent 16%, transparent 76%, #071724),
-    linear-gradient(90deg, rgb(5 18 29 / .94), rgb(5 18 29 / .88) 27%, rgb(5 18 29 / .55) 44%, transparent 70%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 73%;
+}
+.keyboardLead::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #071724, transparent 22% 92%, rgb(7 23 36 / .45));
   content: "";
+  pointer-events: none;
 }
-.diagnosticFacts { padding-block: 0 clamp(2.5rem, 5vw, 5rem); }
 
-.hero.lightsHero {
-  display: grid;
-  min-height: 100svh;
-  grid-template-rows: minmax(230px, 1fr) auto;
-  padding-top: 80px;
-}
 .lightsLead {
   position: relative;
   overflow: hidden;
@@ -145,41 +141,46 @@
   content: "";
   pointer-events: none;
 }
-.lightsDetails {
+.diagnosticDetails {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(280px, 27vw, 360px);
   align-items: end;
   gap: clamp(1.5rem, 5vw, 5rem);
   padding-block: clamp(.85rem, 2.4svh, 1.75rem) clamp(1.1rem, 3svh, 2.25rem);
 }
-.hero .lightsDetails .heroTitle {
+.keyboardHero .diagnosticDetails {
+  padding-top: clamp(1.2rem, 5svh, 3.75rem);
+}
+.keyboardHero .diagnosticDetails .heroCopy { max-width: 720px; }
+.hero .diagnosticDetails .heroTitle {
   font-family: var(--font-display), sans-serif;
   font-size: clamp(2.55rem, min(5vw, 7.3svh), 4.5rem);
   font-weight: 700;
 }
-.diagnosticCopy.lightsDetails .heroCopy { max-width: 610px; }
-.lightsDetails .eyebrow {
+.diagnosticDetails .heroCopy { max-width: 610px; }
+.diagnosticDetails .eyebrow {
   margin-bottom: clamp(.5rem, 1.35svh, 1rem);
 }
 @media (min-width: 761px) {
-  .hero .lightsDetails .heroTitle { text-wrap: initial; }
+  .hero .diagnosticDetails .heroTitle { text-wrap: initial; }
 }
-.hero .lightsDetails .heroDescription {
+.hero .diagnosticDetails .heroDescription {
   max-width: 610px;
+  color: #e4ecf1;
   margin-top: clamp(.55rem, 1.55svh, 1.15rem);
 }
-.hero .lightsDetails .actions { margin-top: clamp(.65rem, 1.65svh, 1.15rem); }
-.lightsDetails .diagnosticReserve { background: #236989; color: #fff; }
-.lightsDetails .diagnosticReserve:hover { background: #1b5975; }
-.lightsDetails .diagnosticCalculator {
+.hero .diagnosticDetails .actions { margin-top: clamp(.65rem, 1.65svh, 1.15rem); }
+.diagnosticDetails .diagnosticReserve { background: #236989; color: #fff; }
+.diagnosticDetails .diagnosticReserve:hover { background: #1b5975; }
+.diagnosticDetails .diagnosticCalculator {
   gap: .35rem;
   padding-inline: .1rem;
   border: 0;
   border-bottom: 2px solid #4a9cc5;
   border-radius: 0;
 }
-.lightsDetails .diagnosticCalculator:hover { background: transparent; color: #97c5dd; }
-.lightsDetails .facts {
+.diagnosticDetails .diagnosticCalculator:hover { background: transparent; color: #97c5dd; }
+.diagnosticDetails .facts {
   padding: clamp(.85rem, 2.15svh, 1.45rem);
   border: 1px solid #2e5166;
   border-radius: .75rem;
@@ -192,55 +193,51 @@
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.lightsDetails .facts dl { display: block; border: 0; margin-top: .5rem; }
-.lightsDetails .facts dl > div {
+.diagnosticDetails .facts dl { display: block; border: 0; margin-top: .5rem; }
+.diagnosticDetails .facts dl > div {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: baseline;
   gap: .75rem;
   padding: clamp(.45rem, 1.1svh, .8rem) 0;
 }
-.lightsDetails .facts dl > div + div { border-top: 1px solid #2e5166; }
-.lightsDetails .facts dl > div:last-child { padding-bottom: 0; }
-.lightsDetails .facts dt { margin: 0; font-size: .875rem; }
-.lightsDetails .facts dd { font-size: .9375rem; text-align: right; }
-.lightsDetails .facts dl > div:last-child dd { color: #97c5dd; }
+.diagnosticDetails .facts dl > div + div { border-top: 1px solid #2e5166; }
+.diagnosticDetails .facts dl > div:last-child { padding-bottom: 0; }
+.diagnosticDetails .facts dt { margin: 0; font-size: .875rem; }
+.diagnosticDetails .facts dd { font-size: .9375rem; text-align: right; }
+.diagnosticDetails .facts dl > div:last-child dd { color: #97c5dd; }
 
 @media (max-width: 900px) {
-  .hero.lightsHero { padding-top: 72px; }
+  .hero.diagnosticHero { padding-top: 72px; }
 }
 @media (max-width: 760px) {
-  .diagnosticStage { align-items: start; padding-block: 7rem clamp(15rem, 65vw, 29rem); }
-  .hero .diagnosticCopy .heroTitle { font-size: clamp(2.55rem, 9.5vw, 3.75rem); }
-  .diagnosticCopy .heroCopy { max-width: 460px; }
-  .coverPhoto::after {
-    background: linear-gradient(180deg, rgb(5 18 29 / .8), rgb(5 18 29 / .62) 45%, transparent 72%, rgb(7 23 36 / .1) 90%, #071724);
-  }
-  .hero.lightsHero { grid-template-rows: minmax(clamp(132px, 38vw, 235px), 1fr) auto; }
-  .lightsDetails { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
-  .hero .lightsDetails .heroTitle { font-size: clamp(2rem, 9.5vw, 3.75rem); }
-  .hero .lightsDetails .heroDescription { font-size: 1rem; line-height: 1.5; }
-  .hero .lightsDetails .actions { gap: .45rem .8rem; }
-  .coverPhoto.keyboard img { object-position: 63% bottom; }
+  .hero.diagnosticHero { --diagnostic-photo-min: clamp(132px, 38vw, 235px); }
+  .diagnosticDetails { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .hero .diagnosticDetails .heroTitle { font-size: clamp(2rem, 9.5vw, 3.75rem); }
+  .hero .diagnosticDetails .heroDescription { font-size: 1rem; line-height: 1.5; }
+  .hero .diagnosticDetails .actions { gap: .45rem .8rem; }
 }
 @media (max-width: 760px) and (max-height: 760px) {
-  .lightsDetails { gap: .65rem; padding-bottom: .7rem; }
-  .hero .lightsDetails .heroDescription { font-size: .9375rem; }
-  .hero .lightsDetails .actions { gap: .35rem .65rem; }
-  .hero .lightsDetails .actions a { gap: .35rem; min-height: 44px; padding: .6rem .65rem; font-size: .8125rem; }
-  .hero .lightsDetails .actions .diagnosticCalculator { padding-inline: .1rem; }
-  .lightsDetails .facts { padding: .7rem .75rem; }
-  .lightsDetails .facts dl {
+  .hero.keyboardHero { --diagnostic-photo-min: 110px; }
+  .keyboardHero .diagnosticDetails { padding-top: .75rem; }
+  .hero.keyboardHero .heroTitle { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+  .diagnosticDetails { gap: .65rem; padding-bottom: .7rem; }
+  .hero .diagnosticDetails .heroDescription { font-size: .9375rem; }
+  .hero .diagnosticDetails .actions { gap: .35rem .65rem; }
+  .hero .diagnosticDetails .actions a { gap: .35rem; min-height: 44px; padding: .6rem .65rem; font-size: .8125rem; }
+  .hero .diagnosticDetails .actions .diagnosticCalculator { padding-inline: .1rem; }
+  .diagnosticDetails .facts { padding: .7rem .75rem; }
+  .diagnosticDetails .facts dl {
     display: grid;
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
     gap: .35rem .65rem;
   }
-  .lightsDetails .facts dl > div {
+  .diagnosticDetails .facts dl > div {
     display: block;
     padding: .35rem 0 0;
   }
-  .lightsDetails .facts dl > div:nth-child(2) { border-top: 0; }
-  .lightsDetails .facts dd { font-size: .875rem; line-height: 1.25; text-align: left; }
+  .diagnosticDetails .facts dl > div:nth-child(2) { border-top: 0; }
+  .diagnosticDetails .facts dd { font-size: .875rem; line-height: 1.25; text-align: left; }
 }
 
 .facts dl {

@@ -69,35 +69,24 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
       <p className={`${hero.description} ${styles.heroDescription}`}>Descubre qué procesos de tu empresa podrías automatizar, cómo simplificar las tareas repetitivas y cuánto tiempo podrías recuperar.</p>
       <div className={`${hero.actions} ${styles.actions}`}>
         <CampaignLink className={`${hero.button} ${hero.primary} ${styles.diagnosticReserve}`} href="#reservar" event="diagnostico_reserva_clic" cover={cover}>Reservar mi diagnóstico <span aria-hidden="true">→</span></CampaignLink>
-        <CampaignLink className={`${hero.button} ${hero.secondary} ${styles.diagnosticCalculator}`} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro{isLights && <span aria-hidden="true"> →</span>}</CampaignLink>
+        <CampaignLink className={`${hero.button} ${hero.secondary} ${styles.diagnosticCalculator}`} href="/calculadora" event="diagnostico_calculadora_clic" cover={cover}>Calcular mi ahorro <span aria-hidden="true">→</span></CampaignLink>
       </div>
     </div>
   );
-  const summary = <FactCard title="En resumen" showTitle={isLights} rows={[["Duración", "30 minutos"], ["Coste", "Gratuito y sin compromiso"], ["Después", "Resumen por escrito"], ["Disponible", "Hasta el 31 de enero"]]} />;
+  const summary = <FactCard title="En resumen" showTitle rows={[["Duración", "30 minutos"], ["Coste", "Gratuito y sin compromiso"], ["Después", "Resumen por escrito"], ["Disponible", "Hasta el 31 de enero"]]} />;
 
   return (
     <div className={styles.campaign} key={cover}>
       <EditorialMotion />
       <Header redesign overlayHero homeLinks showLanguage={false} />
       <main>
-        <section className={`${styles.hero} ${styles.diagnosticHero}${isLights ? ` ${styles.lightsHero}` : ""}`} aria-labelledby="diagnostic-title">
-          {isLights ? (
-            <>
-              <CampaignPhoto photo={cover} lead />
-              <Container className={`editorial-container ${styles.diagnosticCopy} ${styles.lightsDetails}`}>
-                {introduction}
-                {summary}
-              </Container>
-            </>
-          ) : (
-            <>
-              <div className={styles.diagnosticStage}>
-                <CampaignPhoto photo={cover} lead />
-                <Container className={`editorial-container ${styles.diagnosticCopy}`}>{introduction}</Container>
-              </div>
-              <Container className={`editorial-container ${styles.diagnosticFacts}`}>{summary}</Container>
-            </>
-          )}
+        <section className={`${styles.hero} ${styles.diagnosticHero}${isLights ? "" : ` ${styles.keyboardHero}`}`} aria-labelledby="diagnostic-title">
+          {isLights && <CampaignPhoto photo={cover} lead />}
+          <Container className={`editorial-container ${styles.diagnosticDetails}`}>
+            {introduction}
+            {summary}
+          </Container>
+          {!isLights && <CampaignPhoto photo={cover} lead />}
         </section>
 
         <section className={`${styles.section} ${styles.surface}`} aria-labelledby="benefits-title">

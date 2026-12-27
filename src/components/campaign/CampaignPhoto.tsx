@@ -12,7 +12,7 @@ export function CampaignPhoto({ photo, lead = false }: { photo: Cover; lead?: bo
   const subject = photo === "luces" ? styles.lights : styles.keyboard;
   if (lead) {
     return (
-      <div className={`${photo === "luces" ? styles.lightsLead : styles.coverPhoto} ${subject}`}>
+      <div className={`${photo === "luces" ? styles.lightsLead : styles.keyboardLead} ${subject}`}>
         {photo === "luces" && (
           <Image className={styles.lightsBackdrop} src={src} alt="" width={width} height={height} quality={90} sizes="100vw" />
         )}
