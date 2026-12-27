@@ -119,7 +119,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 19%;
+  object-position: center 15%;
 }
 .lightsLead::after {
   position: absolute;
@@ -157,7 +157,10 @@
 @media (min-width: 761px) {
   .hero .lightsDetails .heroTitle { text-wrap: initial; }
 }
-.hero .lightsDetails .heroDescription { margin-top: clamp(.55rem, 1.55svh, 1.15rem); }
+.hero .lightsDetails .heroDescription {
+  max-width: 610px;
+  margin-top: clamp(.55rem, 1.55svh, 1.15rem);
+}
 .hero .lightsDetails .actions { margin-top: clamp(.65rem, 1.65svh, 1.15rem); }
 .lightsDetails .diagnosticReserve { background: #236989; color: #fff; }
 .lightsDetails .diagnosticReserve:hover { background: #1b5975; }
