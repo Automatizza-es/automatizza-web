@@ -80,7 +80,7 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
       <EditorialMotion />
       <Header redesign overlayHero homeLinks showLanguage={false} />
       <main>
-        <section className={`${styles.hero} ${styles.diagnosticHero}`} aria-labelledby="diagnostic-title">
+        <section className={`${styles.hero} ${styles.diagnosticHero}${isLights ? ` ${styles.lightsHero}` : ""}`} aria-labelledby="diagnostic-title">
           {isLights ? (
             <>
               <CampaignPhoto photo={cover} lead />
