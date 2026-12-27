@@ -122,9 +122,9 @@ export default async function DiagnosticoPage({ searchParams }: { searchParams: 
         </section>
 
         <div className={styles.dark}>
-          <div className={styles.feature}>
+          <div id="imagen-campana" className={`${styles.feature}${banner === "luces" ? ` ${styles.featureLights}` : ""}`}>
+            <CampaignPhoto photo={banner} />
             <Container className={`editorial-container ${styles.featureInner}`}>
-              <CampaignPhoto photo={banner} />
               <p className={styles.bannerCaption} data-reveal>{headlines[banner]}</p>
             </Container>
           </div>

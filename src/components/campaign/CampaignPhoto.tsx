@@ -9,10 +9,9 @@ export const campaignPhotos = {
 
 export function CampaignPhoto({ photo, lead = false }: { photo: Cover; lead?: boolean }) {
   const { src, alt, width, height } = campaignPhotos[photo];
-  const subject = photo === "luces" ? styles.lights : styles.keyboard;
   if (lead) {
     return (
-      <div className={`${photo === "luces" ? styles.lightsLead : styles.keyboardLead} ${subject}`}>
+      <div className={photo === "luces" ? styles.lightsLead : styles.keyboardLead}>
         {photo === "luces" && (
           <Image className={styles.lightsBackdrop} src={src} alt="" width={width} height={height} quality={90} sizes="100vw" />
         )}
@@ -21,9 +20,6 @@ export function CampaignPhoto({ photo, lead = false }: { photo: Cover; lead?: bo
     );
   }
   return (
-    <div className={`${styles.photo} ${subject}`} data-reveal>
-      <Image src={src} alt={alt} width={width} height={height} quality={90}
-        sizes="(max-width: 760px) calc(100vw - 32px), 580px" />
-    </div>
+    <Image className={styles.featurePhoto} src={src} alt={alt} width={width} height={height} quality={90} sizes="100vw" />
   );
 }
