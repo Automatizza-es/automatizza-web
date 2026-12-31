@@ -10,6 +10,7 @@ const localDevHosts = Object.values(networkInterfaces()).flatMap((addresses) =>
 const nextConfig: NextConfig = {
   distDir: process.env.NODE_ENV === "development" && process.env.VERCEL !== "1" && process.env.ANALYTICS_TAG_ASSISTANT === "true" ? ".next-tag-assistant" : ".next",
   agentRules: false,
+  images: { qualities: [75, 90] },
   outputFileTracingIncludes: {
     "/blog/[[...path]]": ["./content/blog/**/*"],
     "/revision-blog/[[...path]]": ["./content/blog/**/*"],

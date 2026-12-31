@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const compiled = path => import(pathToFileURL(join(process.env.ANALYTICS_TEST_BUILD, path)));
 const { readConsent, encodeConsent, consentLifetime, analyticsPage } = await compiled("lib/analytics/consent.js");
 const { getAnalyticsConfig, cookiePolicy } = await compiled("lib/analytics/config.js");
-const { trackPage, stopAnalytics, trackContactResult } = await compiled("lib/analytics/browser.js");
+const { trackPage, stopAnalytics, trackContactResult, trackCampaignEvent } = await compiled("lib/analytics/browser.js");
 const ids = { measurementId: "G-1Y94M3HZRB", containerId: "GTM-59RBDRPH" };
 
 const testIds = { measurementId: "G-TESTGA1234", containerId: "GTM-TEST123" };
@@ -647,4 +647,22 @@ test("generated blog allowlist exactly matches the current public editorial inve
     ...publicArticles().map(a => [articlePath(a), a.meta_title]),
   ]);
   assert.deepEqual(blogPageTitles, expected);
+});
+
+test("campaign events require consent and send only the cover and canonical page data", () => {
+  const b = browser();
+  const path = "/diagnostico";
+  window.location.pathname = path;
+  window.location.search = "?portada=luces&email=private%40example.test";
+  trackCampaignEvent("diagnostico_enviado", "luces");
+  assert.equal(window.dataLayer, undefined);
+  assert.equal(trackPage(ids, path, "granted"), true);
+  trackCampaignEvent("diagnostico_enviado", "luces");
+  assert.deepEqual(window.dataLayer.at(-1), {
+    event: "diagnostico_enviado", analytics_consent: "granted", portada: "luces",
+    page_location: "https://automatizza.es/diagnostico", page_title: analyticsPage(path).title, page_referrer: "",
+  });
+  b.deny();
+  trackCampaignEvent("diagnostico_reserva_clic", "luces");
+  assert.ok(!window.dataLayer.some(entry => entry.event === "diagnostico_reserva_clic"));
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ContextualText } from "@/components/links/ContextualText";
 import { localizeHref } from "@/lib/i18n/routes";
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
@@ -88,7 +89,7 @@ export function ReferenceCalculator() {
         <p className={styles["disclaimer"]}><strong>{t("Estimación orientativa, no ahorro garantizado.")}</strong>{t(" El cálculo aplica el porcentaje que tú eliges al tiempo y al coste introducidos. Representa el valor potencial del tiempo recuperado, no necesariamente una reducción directa de gastos o nóminas. No incluye costes de implantación, mantenimiento, licencias, supervisión ni posibles cambios en la carga de trabajo. El resultado real requiere analizar y validar cada proceso.")}</p>
       </div>
     </div>
-    <div className={styles["cta-box"]}><div className={styles["cta-copy"]}><h2>{t("¿Y si empezamos por uno de tus procesos?")}</h2><p>{t("Cuéntanos qué tareas te gustaría simplificar. Analizaremos tu necesidad y valoraremos qué solución puede ayudarte a recuperar tiempo y mejorar tu forma de trabajar.")}</p></div><a className={styles["cta-btn"]} href="mailto:info@automatizza.es?subject=Consulta+sobre+automatizaci%C3%B3n+de+procesos+%E2%80%93+Automatizza&body=Hola%2C+he+utilizado+la+calculadora+y+me+gustar%C3%ADa+valorar+qu%C3%A9+procesos+de+mi+empresa+podr%C3%ADa+automatizar.%0A%0AMi+necesidad+es%3A%0A%0A%0AGracias.">{t("Cuéntanos tu proyecto ")}<span aria-hidden="true">→</span></a></div>
+    <div className={styles["cta-box"]}><div className={styles["cta-copy"]}><h2>{t("¿Y si empezamos por uno de tus procesos?")}</h2><p>{t("Cuéntanos qué tareas te gustaría simplificar. Analizaremos tu necesidad y valoraremos qué solución puede ayudarte a recuperar tiempo y mejorar tu forma de trabajar.")}</p>{locale === "es" && <Link className={styles.diagnosticLink} href="/diagnostico">Reserva tu diagnóstico de automatización 2027 <span aria-hidden="true">→</span></Link>}</div><a className={styles["cta-btn"]} href="mailto:info@automatizza.es?subject=Consulta+sobre+automatizaci%C3%B3n+de+procesos+%E2%80%93+Automatizza&body=Hola%2C+he+utilizado+la+calculadora+y+me+gustar%C3%ADa+valorar+qu%C3%A9+procesos+de+mi+empresa+podr%C3%ADa+automatizar.%0A%0AMi+necesidad+es%3A%0A%0A%0AGracias.">{t("Cuéntanos tu proyecto ")}<span aria-hidden="true">→</span></a></div>
    </>}</section>
 </div>
   );

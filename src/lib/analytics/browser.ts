@@ -164,3 +164,16 @@ export function trackContactResult(outcome: { responseOk: boolean; result: unkno
     return true;
   } catch { return false; } // Measurement must never change a successful form result.
 }
+
+export type CampaignEvent = "diagnostico_enviado" | "diagnostico_reserva_clic" | "diagnostico_calculadora_clic" | "factory_match_reserva_clic";
+
+export function trackCampaignEvent(event: CampaignEvent, cover?: "luces" | "teclado") {
+  try {
+    const session = sessions.get(window);
+    if (!session || window[`ga-disable-${session.measurementId}`]) return;
+    if (!consentIsCurrent()) { stopAnalytics(session.measurementId); return; }
+    const path = window.location.pathname;
+    const page = pageData(path, session.path === path ? session.referrer : "");
+    if (page) window.dataLayer?.push({ event, analytics_consent: "granted", ...page, ...(cover ? { portada: cover } : {}) });
+  } catch { /* Measurement must not interrupt the interaction. */ }
+}

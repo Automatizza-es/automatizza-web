@@ -116,3 +116,11 @@
 .calc-btn,.cta-btn { color:var(--brand-night); }
 .calc-btn:hover,.cta-btn:hover { color:var(--brand-paper); }
 .eyebrow,.icon,.insight .bolt { color:var(--color-accent-text); }
+
+.diagnosticLink {
+  display: inline-block;
+  margin-top: .75rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

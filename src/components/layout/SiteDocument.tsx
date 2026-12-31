@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { ProjectRouteScroll } from "@/components/projects/ProjectRouteScroll";
+import { CampaignAttribution } from "@/components/campaign/CampaignAttribution";
 import { CookieConsent } from "@/components/privacy/CookieConsent";
 import { getAnalyticsConfig } from "@/lib/analytics/config";
 import { isProductionDeployment, siteOrigin } from "@/lib/seo";
@@ -32,6 +33,7 @@ export function SiteDocument({ children, locale }: Readonly<{ children: React.Re
       <body>
         <LocaleProvider locale={locale}>
         <ProjectRouteScroll />
+        <CampaignAttribution />
         {children}
         <CookieConsent {...analytics} />
         </LocaleProvider>

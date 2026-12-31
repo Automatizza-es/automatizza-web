@@ -25,3 +25,17 @@
 .feedback { min-height: 1.5em; margin: -.5rem 0 0; color: var(--color-inverse-muted); font-size: .8125rem; line-height: 1.6; }
 .feedback[role="alert"] { color: var(--color-error-inverse); }
 @media (max-width: 480px) { .row { grid-template-columns: 1fr; } .submit { justify-self: stretch; } }
+
+.campaign { gap: 1.15rem; }
+.campaign .row { gap: 1rem; }
+.campaign .field input, .campaign .field textarea { border-radius: 6px; }
+.campaign .field textarea { min-height: 100px; }
+.campaign .field textarea::placeholder { font-size: .875rem; font-style: normal; }
+.campaign .privacySummary { font-size: .75rem; }
+.campaign .submit {
+  gap: .75rem;
+  justify-self: start;
+  border-radius: 999px;
+  transition: background-color 180ms ease;
+}
+.campaign .submit:hover:not(:disabled) { background: #dceaf0; }
